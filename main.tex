@@ -1,0 +1,91 @@
+% Compile with pdfLaTeX, BibTeX, pdfLaTeX, pdfLaTeX.
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,bookmarksdepth=2]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={Exact Verification of Sigmoid Networks at Zero Margin}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.1em}
+\definecolor{ink}{HTML}{183C56}
+\definecolor{accent}{HTML}{006B65}
+\definecolor{pale}{HTML}{EEF6F6}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\SC}{\mathrm{SC}_{\R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\odds}{\operatorname{odds}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\crit}{\mathsf{Crit}}
+\newcommand{\un}{\mathsf{UNSAT}}
+\newcommand{\safe}{\mathsf{safe}}
+\newcommand{\unsafe}{\mathsf{unsafe}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ttwo}{\mathsf T_2}
+\newcommand{\qm}{\mathcal M}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ebox}{\mathcal B}
+\newcommand{\se}{\mathsf{Sep}}
+\renewcommand{\qed}{\hfill$\square$}
+\newcommand{\ER}{\exists\mathbb R}
+\newcommand{\coER}{\mathrm{co}\text{-}\exists\mathbb R}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\hF}{\widehat F}
+\newcommand{\Reach}{\mathsf{Reach}}
+\begin{document}
+\title{Exact Verification of Sigmoid Networks at Zero Margin}
+\titlerunning{Exact Verification of Sigmoid Networks at Zero Margin}
+\author{Anonymous}
+\authorrunning{Anonymous}
+\institute{}
+\maketitle
+\begin{abstract}
+Can a verifier certify that a sigmoid network never exceeds a threshold
+when it attains that threshold exactly? We study rational networks on
+compact rational boxes with a scalar affine readout. Our algorithm
+searches for a rational counterexample or a finite collection of
+polynomial inequalities on the original gates. Each inequality bounds
+the exponential of an integer combination of preactivations.
+For one hidden layer with no input skip, we prove unconditional termination.
+In this setting, strict, weak and equality reachability are each
+$\ER$-complete, and a shortest explicit rational counterexample to safety
+can require exponentially many bits. For standard layered networks,
+we reduce strict reachability at arbitrary depth to two hidden layers
+in polynomial time, preserving the violating inputs under projection.
+We then characterize completeness of the polynomial inequalities by
+the real Schanuel inequality. The converse already holds for two hidden
+layers without skip connections. The proof uses the depth reduction
+to transfer perturbations of a network at a threshold contact.
+\keywords{Neural network verification \and Reachability \and Real arithmetic}
+\end{abstract}
+\input{intro}
+\input{problem}
+\input{algorithm}
+\input{shallow}
+\input{finite}
+\input{depth}
+\input{converse}
+\input{cost}
+\input{related}
+\input{closing}
+\clearpage
+\bibliographystyle{splncs04}
+\bibliography{references}
+\clearpage
+\appendix
+\renewcommand{\theHsection}{app.\arabic{section}}
+\renewcommand{\theHsubsection}{\theHsection.\arabic{subsection}}
+\section*{Appendices}
+\input{sign}
+\input{precision}
+\input{fixed}
+\input{compiler}
+\input{proofs}
+\input{sos}
+\end{document}

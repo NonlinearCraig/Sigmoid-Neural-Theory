@@ -1,0 +1,105 @@
+\section{Bounds for the One-Layer Construction}\label{app:precision}
+\subsection{Size of the finite cut list}
+We detail the quantitative claim used in Sect.~\ref{sec:shallow}.
+Write~\eqref{eq:scale} as $B(v,\lambda)+Dz\ge r$, with both signs
+of every equality. Except for the two scale bounds, all right sides
+are zero. Clear row denominators by their products, leaving the scale
+rows unchanged. The total of the logarithms of the nonzero row norms
+of $[B\ D]$ is $O(N)$. Indeed, for an original row of length $k$
+counting nonzeros, the logarithm of the cleared norm is bounded by
+the sum of its denominator bit lengths, the maximum numerator bit
+length and $O(1+\log k)$. Each original datum enters only constantly
+many rows. Hadamard's inequality thus bounds every minor by $2^{O(N)}$.
+
+By Farkas' lemma the projection is described by the rows
+$\gamma^\top Dz\ge\gamma^\top r$ for the extreme rays of the cone
+$\{\gamma\ge0:\gamma^\top B=0\}$. On the support of each ray the
+kernel is one-dimensional, since otherwise a small perturbation in
+both signs splits the ray. There is at most one ray per support,
+hence at most $2^{O(N)}$ rays. Cofactors on independent columns
+give nonnegative integer generators with entries at most $2^{O(N)}$.
+Consequently $\|a\|_1\le2^{O(N)}$ and every nonzero right side $d$
+has $|d|\ge\rho$ since it is an integer combination of $1\pm\rho$.
+Rows with zero normal are redundant by nonemptiness.
+
+Put $B_0\ge1$ equal to a bound on all $|t_i|$ with $B_0\le2^{O(N)}$.
+For $|t|\le B_0$ the relative Taylor error is at most
+\[
+      e^{2B_0}\frac{B_0^{h+1}}{(h+1)!}
+         \le e^{2B_0}\left(\frac{eB_0}{h+1}\right)^{h+1}.
+\]
+Choose odd $h$ so that this is below
+$\eta=\rho^2/(8(1+\max_a\|a\|_1))$, using zero for an empty maximum.
+It suffices to take $h+1\ge2eB_0$ and
+$h+1> (2B_0+\log(1/\eta))/\log 2$, hence $h=2^{O(N)}$ suffices.
+The two unary cuts give $|\log u_i-t_i|\le-\log(1-\eta)\le2\eta$.
+The induced error in each row is below $\rho^2/2$ and is absorbed
+by the slack for $d\ne0$. The homogeneous rows use first-order cuts.
+This accounts for both number and degree before eliminating any
+variables. It gives no such bound on the final infeasibility proof.
+
+\subsection{A short existential formula for a narrow interval}\label{app:agm}
+For integer $q\ge4$ put $P=2^q$, $\delta=2^{-P}$. We give a
+rational existential formula of size polynomial in $q$ which, for
+any $u\in[0,1]$, allows $v=e^u$ and implies
+$1\le v\le3$ and $|\log v-u|\le6\delta$. Repeated squaring
+constructs $\delta$ in $q$ steps. Use three copies of the following
+iteration for $v$, $1$ and $1+\delta$. For $t=\delta^2/v$ set
+\[
+ (a_0,b_0)=(1,t),\qquad
+ a_{j+1}=(a_j+b_j)/2,\qquad b_{j+1}^2=a_jb_j,\quad b_{j+1}>0.
+\]
+Let $l=\lceil\log_2(2P+2)\rceil$ and $A(v)=1/a_{2l}$. We claim
+\begin{equation}
+ \left|A(v)-\frac2\pi\log(4v/\delta^2)\right|\le10P\delta^4 .
+ \label{eq:agm}
+\end{equation}
+Gauss' identity and the convergent expansion of the complete elliptic
+integral~\cite[19.8.5, 19.12.1 and 19.12.3]{nist} give
+\[
+ \frac1{\operatorname{AGM}(1,t)}
+ =\frac2\pi\sum_{j\ge0}
+ \left(\frac{\binom{2j}{j}}{4^j}\right)^2t^{2j}
+ \left(\log(1/t)+d_j\right),\qquad
+ d_j=\log4-2(H_{2j}-H_j),
+\]
+where $H_j$ denotes the harmonic number and $H_0=0$.
+Here $0<d_j\le\log4$, since $H_{2j}-H_j<\log2$.
+The tail from $j=1$ is at most
+$(2/\pi)\log(4/t)t^2/(1-t^2)\le5P\delta^4$, and the whole sum is
+below $4P$. The ratios $r_j=a_j/b_j$ satisfy
+\[
+ r_{j+1}\le\sqrt{r_j},\qquad
+ r_{j+1}-1=\frac{(\sqrt{r_j}-1)^2}{2\sqrt{r_j}}\le (r_j-1)^2/8 .
+\]
+Since $r_0\le 3\cdot2^{2P}$, we have $r_l\le2$ and
+$r_{2l}-1\le8^{1-2^l}$. The limit lies between $b_{2l}$ and $a_{2l}$,
+so replacing its reciprocal by $A(v)$ costs at most
+$4P\cdot8^{1-2^l}\le5P\delta^4$. This proves~\eqref{eq:agm}.
+
+Put $D_0(v)=A(v)-A(1)$ and require
+\[
+            1\le v\le3,\qquad
+            |D_0(v)-uD_0(1+\delta)/\delta|\le2\delta.
+\]
+The quantity inside the absolute value differs from
+$(2/\pi)(\log v-u)$ by at most $40P\delta^3+\delta/2<\delta$,
+using $0\le1-\log(1+\delta)/\delta\le\delta/2$.
+Both implications follow. All denominators are positive and all
+constraints after clearing them have rational coefficients.
+For Sect.~\ref{sec:shallow} use $u=1$, $v=E$ and
+$q=C(N+1)+4$. Then $6\delta<\rho$ and $E>1$.
+The constants $\pi$ and $e$ occur only in the analysis.
+
+\paragraph{The sign test at depth one.}
+For completeness, the same geometric argument also proves termination
+of~\eqref{eq:tie} at depth one. At $M=0$ take $L$ as in the proof of
+Theorem~\ref{thm:algorithm}. On each closed face the free-coordinate
+stationarity equations are polynomials in $y$ alone, since the
+preactivations are affine in $x$. Apply~\eqref{eq:base} to that face
+with the additional polynomial conditions on $y$ from the second
+query. Its falsity at $e$ persists near $e$ by transcendence and
+quantifier elimination. Apply~\eqref{eq:scale} on that face, and take
+the union of the finitely many lists. A row valid on a face is used
+only in analyzing candidates on that face. Its Taylor cut is valid
+everywhere. This argument needs no uniform bound on the chosen $L$.

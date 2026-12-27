@@ -1,0 +1,206 @@
+\section{A Converse for Two Hidden Layers Without Skips}\label{sec:converse}
+
+Can one prove termination of this particular algorithm by exploiting
+the restricted form of network specifications alone? We give a converse
+that keeps the output scalar and affine. The construction is a reduction
+between mathematical statements. It requires no algorithm for finding a
+counterexample to $\SC$.
+
+\begin{theorem}[Characterization]\label{thm:equiv}
+The following assertions are equivalent.
+\begin{enumerate}
+\item The real Schanuel inequality holds.
+\item The finite exclusion assertion of Theorem~\ref{thm:exclusion} holds.
+\item Every network with $M=0$ has a finite cut certificate for $F\le0$.
+\item Item 3 holds for layered networks with two hidden layers, even if we add $\crit$ and one-sided derivative
+conditions at maximizers to the violation query.
+\end{enumerate}
+These statements are also equivalent to termination of Algorithm~1 on all inputs, or just on layered networks with two hidden layers.
+\end{theorem}
+
+Theorems~\ref{thm:exclusion} and~\ref{thm:algorithm} give the forward
+implications. An algorithm that terminates at a tie must have obtained
+a finite certificate. We prove the difficult implication from item 4
+to item 1. First we obtain a scalar network with input skips that
+admits a positive perturbation. We then remove the skips while
+preserving the perturbation. The projection equivalence
+in~\eqref{eq:project} alone says nothing about spurious solutions.
+
+\subsection{An isolated contact from an arithmetic counterexample}
+Suppose $\SC$ fails. Choose a rationally independent witness of least length
+$t^*\in\R^l$ and put $p=(t^*,\sigma(t^*))$. The field $\Q(p)$ has
+transcendence degree $l-1$ by minimality, using the first $l-1$ entries.
+Let $P$ be rational polynomial generators of the vanishing ideal of $p$.
+Its real locus $V$ is smooth of dimension $l-1$ at $p$ and
+$T_pV=\ker \dd P(p)$. Here and below, smoothness is local. Passing to
+the real algebraic base field preserves the tangent rank by separability.
+
+Lemma~\ref{lem:diff} applied to the first $l-1$ coordinates uses only
+shorter tuples. Their $\dd H_i$ form a basis of the cotangent space
+of $V$ at $p$. By the inverse function theorem, in a small closed
+rational box $B$ about $p$,
+\begin{equation}
+      V\cap B\cap\Gamma_{[l-1]}=\{p\}.                          \label{eq:iso}
+\end{equation}
+In particular, the Jacobian of
+$(t,\eta)\mapsto P(t,\sigma(t+\eta e_l))$ has full column rank at
+$(t^*,0)$. Indeed, a kernel vector $(v,\xi)$ induces the tangent vector
+$(v,\operatorname{diag}(\sigma'(t^*))(v+\xi e_l))$ in $T_pV$.
+All the first $l-1$ differentials kill it. It is therefore zero,
+forcing $v=0$ and $\xi=0$.
+
+\subsection{Compiling the contact into a network}
+We first allow affine input skips and give the algebra of the gadgets
+in Appendix~\ref{app:gadget}. Auxiliary variables are new, independent
+\emph{inputs} of the constructed network. No equations on these inputs
+are part of its specification. They will be enforced at a maximizer by
+the readout itself.
+
+\paragraph{First layer.}
+Write $Y_z=\sigma(z)$ for a gate reading an input coordinate. One can
+express a multiplication as a list of affine residuals in inputs and
+first-layer outputs. For instance, for an affine value $v$ choose
+a small rational $\lambda>0$, introduce seven new inputs and use the
+differences between the two sides of
+\begin{equation}
+\begin{aligned}
+ Y_a&=1/4+\lambda v,& Y_b&=1/4-\lambda v,& c&=a+b,\\
+ Y_d&=1/2-3Y_c,&Y_h&=2/3,&e&=d+h,\\
+ w&=(3Y_e-1)/(16\lambda^2).
+\end{aligned}                                                    \label{eq:square}
+\end{equation}
+At zero residuals $w=v^2$. The auxiliary Jacobian is triangular and
+invertible locally. Polarization gives multiplication. Compiling $P$
+in this way gives residuals $L$ in $d_0$ inputs $X$, with $L(X^*)=0$.
+
+\paragraph{A compatible perturbation.}
+Choose a $\Q$-linear functional $\ell$ on the span of the reference
+preactivations, with $\ell(t_i^*)=0$ for $i<l$ and $\ell(t_l^*)=1$.
+Extend it as more gates are introduced. In a perturbed network, a gate
+with reference preactivation $\tau$ evaluates $\sigma(t+\eta\ell(\tau))$.
+The formal $t$ is still computed by the original affine row from the
+perturbed predecessors. The additions $c=a+b$ and $e=d+h$ in
+\eqref{eq:square} are preserved in the shifted arguments by linearity.
+Consequently elimination of the auxiliary inputs gives exactly the
+perturbed polynomial map of Sect.~\ref{sec:converse}. Writing
+\[
+       J=\partial_X L_0(X^*),\qquad b=\partial_\eta L_\eta(X^*)|_{\eta=0},
+\]
+we have $\operatorname{rank}[J\ b]=d_0+1$.
+
+\paragraph{A readout that detects the perturbation.}
+Select $d_0+1$ rows with nonzero augmented determinant. Their signed
+cofactors in the last column form a vector $c$ with
+$c^\top J=0$ and $c^\top b\ne0$, extending it by zero elsewhere.
+The cofactors are rational polynomials in first-layer values because
+$\sigma'=Y(1-Y)$. Compile them as before and add new inputs
+$h_i^\pm$ with residuals defining $Y_{h_i^\pm}=1/4\pm\mu c_i$ for
+a small rational $\mu>0$. Let $Z$ include all inputs, and $R$ all
+first-layer residuals, including $L$. The Jacobian $R_Z$ has full
+column rank by triangular elimination.
+
+Using only second-layer gates, set
+\begin{align}
+ D(h,L)&=\sigma(h+L)-\sigma(h-L),\nonumber\\
+ B_0&=\sum_i\big[D(h_i^+,L_i)-D(h_i^-,L_i)\big],\nonumber\\
+ Q_0&=\sum_j\big[\sigma(1+R_j)+\sigma(1-R_j)-2\sigma(1)\big],
+ &F&=B_0+KQ_0 .                                               \label{eq:pen}
+\end{align}
+At the reference point $\dd B_0=2\mu c^\top\dd L$, including the
+perturbation parameter. The two shifted gates in each difference have
+identical reference arguments. Their direct shifts cancel. Moreover,
+$\dd Q_0=0$ and
+$\nabla_Z^2Q_0=2\sigma''(1)R_Z^\top R_Z\prec0$.
+Thus $F=0$, $\nabla_ZF=0$ and $\partial_\eta F\ne0$ there.
+The perturbed readout has a nonzero first variation even though
+all input derivatives vanish. A sufficiently large integer $K$
+makes the true Hessian negative definite. On a small rational box the reference input is the unique
+maximizer, in its interior. All parameters of the actual network are
+rational. Neither $\ell$ nor the reference input is a network parameter.
+
+\paragraph{Perturbation at a contact.}
+Choose the sign of $\eta$ giving positive output at the reference input.
+Any direction $a$ tight at the reference satisfies $a^\top\tau=0$,
+hence $\sum_i a_i\ell(\tau_i)=0$. The perturbed odds still satisfy
+its exponential identity. All other fixed cuts have strict slack in
+the limit. We now apply this argument to an ordinary layered network.
+
+\subsection{Transferring the perturbation through depth reduction}\label{sec:transport}
+The new gates create new integer relations. We identify a limiting
+point of the compiled graph and preserve every relation tight there.
+
+\paragraph{Encoding raw inputs.}
+Write the preceding network in $T=\tanh$ coordinates. A preactivation
+$\tau$ becomes $\tau/2$, and its shift becomes
+$\eta\ell(\tau/2)$ by rational linearity. Replace every raw coordinate
+$Z_j$ by $B\,T(w_j)$ for a rational $B>\|Z^*\|_\infty+1$.
+Let $w_j^*=\operatorname{arctanh}(Z_j^*/B)$ and take a small rational box around
+$w^*$ mapped inside the old box. This is possible since $Z^*$ was
+interior. The resulting network $f$ has a unique maximum zero at $w^*$.
+All raw inputs now enter through the first layer $h(w)=T(w)$.
+The remaining rows may use $h$ and any predecessors, as permitted in
+Sect.~\ref{sec:depth}. Apply that construction. The output $G$ has
+two ordinary hidden layers and maximum zero. Our reference input is
+\[
+                    \xi^*=(w^*,t^*(w^*),0).
+\]
+
+\paragraph{Shifts commute with the differences.}
+Extend $\ell$ rationally to the span of all reference preactivations,
+including the new ones. At each $T$ gate of the compiled network
+add $\eta\ell(\tau)$ to its formal argument, with $\tau$ its
+\emph{fixed} argument at $\xi^*$. Denote the resulting function by
+$G_\eta$. Use the resulting gate values with the original formal affine rows. Put $d_i=\ell(t_i^*(w^*))$.
+At the reference, $t_i,t_i+s,t_i-s$ and all arguments
+of the $i$th second-layer difference block equal $t_i^*(w^*)$.
+Thus~\eqref{eq:gates} is evaluated with centers
+$t_i+\eta d_i$ and $z_i+\eta d_i$, where $z_i$ uses the shifted
+parents. All scale generators and the last penalty have reference
+argument zero. Both output differences have reference center $U$,
+since the reference readout is zero. They use the same shift
+$\eta\ell(U)$. Consequently, uniformly for small $\eta$,
+\begin{equation}
+ G_\eta=-s^5S_\eta+s^6\psi_\eta(\hF_\eta)+O(s^7),\qquad S_\eta\ge0,
+                                                               \label{eq:shift}
+\end{equation}
+where $\hF_\eta$ is the readout on shifted parents,
+$S_\eta=\sum_i J(t_i+\eta d_i,z_i+\eta d_i)$ and
+$\psi_\eta$ uses $U+\eta\ell(U)$ in place of $U$.
+It is still increasing on $[-R,R]$ and vanishes at zero.
+The uniform remainder follows from the same strip estimate as
+in Appendix~\ref{app:compiler}.
+
+Choose the sign of $\eta$ as above. At
+$w_j=w_j^*-\eta\ell(w_j^*)$, the shifted first layer supplies
+exactly $Z^*/B$. Choose $t_i=z_i$ recursively with the shifted
+parents, so $S_\eta=0$ and $\hF_\eta$ is the positive perturbed
+source value at $Z^*$. The scale $s$ can now be chosen sufficiently
+small and positive to make $G_\eta>0$.
+
+\paragraph{Locating the perturbed maximizers.}
+Let $\xi_\eta$ maximize $G_\eta$. Every limit point as $\eta\to0$
+has $s=0$, by uniform convergence and the strict upper bound
+in~\eqref{eq:sand} at $s>0$. Since $G_\eta=0$ at scale zero,
+the maximizing scales are positive. Divide~\eqref{eq:shift} first
+by $s^5$ to get $S_\eta\to0$, then by $s^6$ and use $S_\eta\ge0$
+to get $\liminf\psi_\eta(\hF_\eta)\ge0$. At a limit point all
+guesses are therefore correct and $f(w)\ge0$. Uniqueness forces
+$w=w^*$ and $t=t^*(w^*)$, so $\xi_\eta\to\xi^*$.
+The strict choice of $R$ ensures interior guesses at the limit.
+As $w^*$ is interior and the maximizing scales tend to zero through
+positive values, all maximizing inputs are eventually interior.
+
+Finally translate back to logistic gates. Each argument doubles, and
+its shift still equals $\eta\ell$ applied to its doubled reference
+argument. Writing $\tau$ for the logistic reference arguments, we have
+$\log U_a=a^\top t_{\rm formal}+\eta\ell(a^\top\tau)$.
+Every direction tight at $\xi^*$ has total shift zero, and every
+other fixed cut retains strict slack. The maximizing
+assignments satisfy formal stationarity because all shifts are
+constant in the inputs. They pass any fixed finite list for sufficiently
+small $\eta$ while giving positive output. This contradicts item~4
+and proves Theorem~\ref{thm:equiv}. \hfill$\square$
+
+The converse is specific to~\eqref{eq:rule}. It imposes no necessity
+claim on other decision procedures. Appendix~\ref{app:logic} records
+an equivalent bounded universal statement for exponential fields.

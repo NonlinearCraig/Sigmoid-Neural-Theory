@@ -1,0 +1,179 @@
+\section{Why Finite Refinement Suffices at Zero Margin}\label{sec:finite}
+
+For a deeper network, changing the exponential base also changes the
+inputs of later layers. We replace the polytope argument of
+Sect.~\ref{sec:shallow} by a local analysis of the points where a
+strict violation can approach the graph.
+
+Write $\SC$ for the following real form of Schanuel's inequality.
+For every $\Q$-linearly independent tuple $(s_1,\ldots,s_l)$ in $\R$,
+\[
+       \trd_{\Q}\Q(s_1,\ldots,s_l,e^{s_1},\ldots,e^{s_l})\ge l .
+\]
+Here transcendence degree is the maximum number of algebraically
+independent elements. We first state the result for a set of candidate
+assignments. It is important that this set can be open on part of its
+boundary.
+
+\begin{theorem}[Finite exclusion]\label{thm:exclusion}
+Assume $\SC$. Let $S$ be rational semialgebraic, with coordinates
+$(t,y)$ and possibly further real coordinates. Suppose $\cl S$ is
+compact and contained in $0<y_i<1$ for all indexed gates. If
+$S\cap\Gamma_J=\varnothing$, finitely many cuts~\eqref{eq:rule}
+supported on $J$ exclude $S$.
+\end{theorem}
+
+For a compact $S$ this follows from the uniform unary bounds. For
+nonclosed $S$, the obstruction is its \emph{contact set}
+$K=\cl S\cap\Gamma_J$. Every contact is a genuine graph point, so no
+valid cut can remove it. We first find directions along which the cuts
+are tight at the contacts. We then use their orders to exclude points of
+$S$ approaching those contacts.
+
+\subsection{Finding the directions}
+
+We use a differential consequence of $\SC$. Let $k$ be the real
+algebraic numbers. The algebraic locus of a tuple $p$ over $k$ is the
+zero set of all $k$-polynomials vanishing at $p$. It is smooth at its
+generic point $p$ in characteristic zero. In the following lemma one
+takes its real smooth germ at that point.
+
+\begin{lemma}[Transversality]\label{lem:diff}
+Suppose $p\in\Gamma_J$ and the numbers $t_j(p)$, $j\in J$, are
+$\Q$-linearly independent. On the tangent space at $p$ of its algebraic
+locus, the map
+\[
+               H=(\log u_j-t_j)_{j\in J}
+\]
+has surjective differential. This uses $\SC$ only for tuples of length
+at most $|J|$.
+\end{lemma}
+\begin{proof}
+Put $L=k(p)$. A field derivation $D:L\to L$ over $k$ gives a
+tangent vector $Dp$, by differentiating each polynomial identity.
+The ordinary differential of $H_j$ on this vector equals
+$Du_j/u_j-Dt_j$, since $u_j$ is a rational function of the coordinates.
+The algebraic differentials $\dd u_j/u_j-\dd t_j$ are independent over
+$L$ by the differential independence argument for exponential
+fields~\cite{kirby,scproof}. For clarity, Appendix~\ref{app:diff}
+proves the precise finite-length version needed here. Duality with
+derivations supplies tangent vectors with independent images.
+\qed
+\end{proof}
+
+\begin{lemma}[Finite contact cover]\label{lem:contact}
+Under the assumptions of Theorem~\ref{thm:exclusion}, if $J\ne\varnothing$
+there is a finite set $A$ of nonzero integer directions supported on $J$
+such that $K\subseteq\bigcup_{a\in A}\{s_a=0\}$.
+\end{lemma}
+\begin{proof}
+We first construct continuous approximations to small pieces of $\cl S$
+from within $S$. For $q\in\cl S$ and $0<\rho<1$, there exists $z\in S$
+such that $\|z-q\|<\rho$. Apply CAD over $k$ in the order $q,\rho,z$
+to this relation, also respecting $\cl S$ and $\rho=0,1$.
+Over each base cell $D\subseteq\cl S$, the first open band above zero
+has the form $0<\rho<r(q)$ for a positive continuous function $r$.
+A cell of the relation projects onto this whole band. Selecting its
+successive coordinates, using sections or continuous interior points of
+intervals, gives a continuous $P(q,\rho)\in S$ on the band with
+$\|P(q,\rho)-q\|<\rho$.
+
+Take $p\in D\cap K$. Suppose the preactivations indexed by $J$ are
+rationally independent there. A neighborhood of $p$ in its algebraic
+locus lies in $D$. Indeed, in a sign description of $D$ over $k$,
+polynomials vanishing at $p$ vanish throughout the locus, while
+the others keep their signs locally. By Lemma~\ref{lem:diff} the
+submersion theorem gives a continuous local section $q(w)\in D$
+with $H(q(w))=w$ on a small closed ball $B$ centered at zero in
+$\R^{|J|}$. Its image is compact. We can choose a single $\rho>0$
+smaller than every $r(q(w))$ and small enough that
+\[
+                w\longmapsto w-H(P(q(w),\rho))
+\]
+maps $B$ into itself. This follows from uniform continuity of $H$ on
+a compact neighborhood of the image. A Brouwer fixed point yields
+$H(P(q(w),\rho))=0$, contradicting $S\cap\Gamma_J=\varnothing$.
+
+Thus every point of $K$ lies on some integer hyperplane. To pass
+from countably many to finitely many, observe that $K$ is compact
+semianalytic. It admits a finite decomposition into connected real
+analytic manifolds~\cite[Prop.~2.10 and Cor.~2.11]{bm}. On each
+manifold, Baire's theorem gives a hyperplane with nonempty relative
+interior. The analytic identity principle extends its equation to the
+entire manifold. Collect one direction per piece.
+\qed
+\end{proof}
+
+\subsection{Trading order for one fewer graph equation}
+\begin{proof}[Theorem~\ref{thm:exclusion}]
+Induct on $|J|$. If $J=\varnothing$, then $S$ is empty. If $K$ is
+empty, compactness and unary convergence suffice. Otherwise obtain
+$A$ from Lemma~\ref{lem:contact}. Cover $S$ by the rational
+semialgebraic sets
+\[
+ S_a=S\cap\{|s_a|\le |s_b|\text{ for every }b\in A\},
+             \qquad a\in A .
+\]
+This choice by minimum matters. At every point of $\cl{S_a}\cap\Gamma_J$
+some $s_b$ vanishes, so $s_a$ itself vanishes there.
+
+Fix $a$ and choose $j$ with $a_j\ne0$. Put $J'=J\setminus\{j\}$ and
+$K_a=\cl{S_a}\cap\Gamma_{J'}$. We first reason on $K_a$, where only
+one of the graph equations indexed by $J$ is missing. If $K_a$ is empty,
+apply induction immediately. Otherwise define $E=U_a-e^{s_a}$. On $K_a$,
+\[
+ E=0\quad\Longrightarrow\quad (u_je^{-t_j})^{a_j}=1
+ \quad\Longrightarrow\quad u_j=e^{t_j}
+ \quad\Longrightarrow\quad s_a=0 .
+\]
+The first implication uses the remaining true gates, the second uses
+positive odds, and the third uses the minimum construction. The
+\L{}ojasiewicz inequality on the compact semianalytic set $K_a$
+gives constants $c,\theta>0$ with
+\begin{equation}
+                       |E|\ge c|s_a|^\theta .                    \label{eq:loj}
+\end{equation}
+Both functions have compact subanalytic graphs there, as required
+by~\cite[Thm.~6.4]{bm}.
+
+Choose odd $h$ with $h+1>\theta$. Near $s_a=0$ the two cuts for $a$
+and $-a$ imply
+\[
+            T_h(s_a)\le U_a\le 1/T_h(-s_a),\qquad
+            |E|\le C |s_a|^{h+1}
+\]
+for some constant $C$. Thus~\eqref{eq:loj} excludes every sufficiently
+small nonzero $s_a$ on $K_a$. At zero these cuts force $E=0$, which
+would restore the full graph and is impossible in $S_a$ itself.
+The remaining part of $K_a$ with $|s_a|$ bounded away from zero is
+compact and disjoint from $\Gamma_J$, so finitely many unary cuts
+exclude it. Intersect $S_a$ with all cuts just chosen. The result is
+rational semialgebraic and disjoint from $\Gamma_{J'}$. Apply induction
+and take the union of the finitely many cut lists. Neither the contact
+cover nor $\theta$ needs to be computed by the algorithm.
+\qed
+\end{proof}
+
+\begin{theorem}[Exact verification]\label{thm:algorithm}
+Under $\SC$, Algorithm~1 terminates on every network in
+Sect.~\ref{sec:pre}. The extension in~\eqref{eq:tie} terminates
+and returns the sign of $M$. Every answer is sound independently of $\SC$.
+\end{theorem}
+\begin{proof}
+A finite initial unary stage confines the gate values to a compact
+subinterval of $(0,1)$, by Lemma~\ref{lem:basic}. For $M\le0$, take
+$S$ to be the assignments at this stage with $F>0$. Apply
+Theorem~\ref{thm:exclusion} to all gates. By nesting, some stage includes
+or implies all required cuts. The separation loop cannot exit with a
+model at that stage. The strict cases were proved in Sect.~\ref{sec:algo}.
+
+For the three-way test, the true stationary points on each closed face
+form a compact semianalytic set. On each connected smooth stratum the
+derivative along any path is zero. Hence there are only finitely many
+stationary values, even if there are infinitely many stationary points.
+When $M=0$, choose a rational $L<0$ above all negative stationary values
+and then a rational input $q$ with $f(q)>L$. Uniform convergence proves
+the first test of~\eqref{eq:tie} eventually. Finite exclusion applies to
+the second after the same initial trimming. Both tests then succeed.
+\qed
+\end{proof}

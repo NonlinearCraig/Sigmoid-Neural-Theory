@@ -1,0 +1,32 @@
+\section{Related Work}\label{sec:related}
+\paragraph{Decision problems.}
+Verisig~\cite[Prop.~3.1, Cor.~3.2 and Thm.~3.3]{verisig} gives
+a reduction to the real exponential field, conditional decidability
+via Macintyre and Wilkie~\cite{mw}, and an exponential substitution
+for a single hidden layer. We retain the base as a variable to treat
+rational data in the binary model. Wurm~\cite{wurm} singles out logistic reachability
+after establishing broader hardness results. We obtain hardness already for one hidden layer,
+a box and a scalar readout. The matching upper bound uses the
+absence of a direct input term in that readout. Isac et al.~\cite[Thm.~1]{isac} relate
+decidability to the real exponential field for a richer activation
+language. Our equivalence concerns a fixed proof rule.
+We state $\SC$ explicitly to expose both implications. See~\cite{scproof}
+for a recent manuscript and associated formalization.
+
+\paragraph{Refinement and exactness.}
+Verisig~2.0~\cite{verisig2} uses preconditioned Taylor models.
+Wu et al.~\cite{wu} refine abstractions to exclude spurious assignments,
+and GenBaB~\cite{genbab} branches on general nonlinearities.
+A prescribed optimization gap~\cite{taylor}, a nonzero-margin
+guarantee~\cite{ising}, or satisfiability of a weakened
+formula~\cite{delta,dreal} leaves open how to certify the tie
+in~\eqref{eq:small}. Our question concerns finite proofs at the threshold itself.
+In particular, convergence of a sequence of certified optima does
+not imply that any one finite relaxation rules out every violation.
+
+\paragraph{Proof systems.}
+Mascarenhas et al.~\cite{cpp} formalize proof rules for transcendental arithmetic. Our cuts instantiate odd Taylor axioms for
+exponential fields~\cite{kov} on combinations of preactivations.
+Finite exclusion identifies sufficient constraints. Combining them
+is a separate problem in polynomial verification~\cite{newton,stengle,putinar},
+illustrated in Appendix~\ref{app:sos}.

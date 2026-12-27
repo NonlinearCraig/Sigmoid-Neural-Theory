@@ -1,0 +1,203 @@
+\section{The Degree of a Direct Polynomial Proof}\label{app:sos}
+This appendix investigates a different cost from Theorem~\ref{thm:degree}.
+Once valid inequalities have been chosen, how hard is it to combine them
+to prove safety? We give an example in which every chosen inequality has
+bounded degree, yet the degree needed to combine them grows. We specify
+the generators since changing them changes the answer.
+
+Write $\qm(g)$ for the quadratic module
+$\sigma_0+\sum_j g_j\sigma_j$, with each $\sigma_j$ a sum of
+polynomial squares with positive rational weights. With equalities we
+add arbitrary polynomial multiples of their left sides. Degree is the
+maximum degree of any complete summand before cancellation. Lower bounds
+below also hold for real coefficients. The standard strict positivity
+theorem~\cite{putinar} does not settle membership at a zero. See~\cite{bs,optimal} for degree bounds on the cube. Here we vary
+dimension, penalty and additive slack on one network family.
+
+\subsection{A network whose proof reduces to the cube}
+Let $n\ge3$ be odd, $x\in[-1,1]^n$, $S=\sum_i x_i$, $u=S/n$,
+$a=1/n$ and $D_i=1-x_i^2$. Put $P(v)=\sigma(4+v)+\sigma(4-v)$,
+$\alpha=1/8$, $\beta=1/1024$. For rational $\delta\ge0$ and
+$0\le\eps\le1/2$ consider the $2n+6$ gates in
+\[
+ F_{\delta,\eps}=\frac{n^2}{\alpha}[P(u)-P(a)]
+    -\frac{1+\delta}{\beta}\sum_i[P(x_i)-P(1)]-\eps .
+\]
+Each occurrence of $P$ in the polynomial system denotes a pair of gate
+variables. The constant pairs are shared. Besides the box rows $D_i$,
+take exactly the following generators and one Boolean equality:
+\[
+ L_i=P(x_i)-P(1)-\beta D_i,\qquad
+ G=P(a)-P(u)+\alpha b(a^2-u^2),\qquad b^2=b .
+\]
+This presentation may also include the affine rows and $y,1-y,y(1-y)$
+for each gate. The selection variable $b$ is existential. There are
+no sign guards on it. To verify validity, write
+\[
+ \phi(q)=P(\sqrt q)=1+\frac{\sinh4}{\cosh4+\cosh\sqrt q}.
+\]
+On $[0,1]$, the derivative of $\cosh\sqrt q$ lies between $1/2$
+and $3/4$. Using $19<\sinh4<\cosh4<41$ gives
+$2\beta<-\phi'<\alpha$. Take $b=1$ for $u^2\le a^2$ and zero
+otherwise. Every true graph point admits such an extension.
+
+\begin{theorem}\label{thm:par}
+The true maximum is $-\eps$. For $\delta+\eps>0$ the least degree
+of a direct representation of $-F_{\delta,\eps}$ in the specified
+quadratic module modulo the Boolean equality is
+\[
+                  \Theta\!\left(n+(\delta+\sqrt\eps)^{-1/2}\right)
+\]
+with absolute constants. At $\delta=\eps=0$ there is no such representation.
+\end{theorem}
+\paragraph{Reduction to the cube.}
+Let $H_{\delta,\eps}=S^2-1+(1+\delta)\sum_iD_i+\eps$. Since $H_{0,0}$
+is multi-affine and nonnegative on the vertices by odd parity, it is
+nonnegative on the cube. Modulo $b^2=b$,
+\begin{align}
+ -F_{\delta,\eps}
+   &=\frac{n^2}{\alpha}G+\frac{1+\delta}{\beta}\sum_iL_i+
+        b^2 H_{\delta,\eps}
+       +(1-b)^2\left[(1+\delta)\sum_iD_i+\eps\right].           \label{eq:bridge}
+\end{align}
+Applying this with $\eps=0$ proves safety, and vertices with
+$S=\pm1$ attain zero. Shifting the output yields the claimed maximum.
+Any degree-$d$ cube certificate gives a network certificate of degree
+at most $\max(4,d+2)$.
+
+Conversely, substitute $b=1$, $P(1)=P(a)=3/2$,
+$P(x_i)=3/2+\beta D_i$, $P(u)=3/2+\alpha(a^2-u^2)$ and split
+each sum equally between its gates. This is a substitution into a
+polynomial identity. The gate values need not be true.
+It kills $L_i,G$ and maps $-F$ to $H_{\delta,\eps}$.
+The gate boxes have bounded-degree representations under the substitution,
+using $1-u^2=\sum_iD_i/n+\sum_{i<j}(x_i-x_j)^2/n^2$ and
+$y(1-y)=y(1-y)^2+(1-y)y^2$. Thus a degree-$d$ network certificate
+gives a cube certificate of degree at most $2d+4$. We establish the
+matching cube bounds in the next two subsections.
+
+\subsection{An upper bound uniform in all three parameters}
+For a sign prefix $v$ put $w_v=\prod_{j\le |v|}(1+v_jx_j)/2$.
+For the empty prefix this product is one. The identity
+\[
+ (T+x)^2-1=\sum_{\eta=\pm1}\left(\frac{1+\eta x}{2}\right)^2
+   [(T+\eta)^2-1]+(1-x^2)(T^2/2-1)
+\]
+successively fixes $x_1,\ldots,x_n$. Let $A_i=(1+x_i^2)/2$ and
+$T_{i,v}=\sum_{j<i}v_j+\sum_{j>i}x_j$. It follows that
+\[
+ H_{0,0}=\sum_{|v|=n}\left[\left(\sum_j v_j\right)^2-1\right]w_v^2+
+   \frac12\sum_i D_i\sum_{|v|=i-1} w_v^2 T_{i,v}^2+C ,
+\]
+where $C=\sum_iD_i-2+2\prod_i A_i$. The displayed sums belong
+to $\qm(D)$ with degree at most $2n$. To decompose $C$, apply the
+integral Taylor remainder to $p(t)=\prod_i(1-tD_i/2)$ at $t=0$.
+Since $C=2(p(1)-p(0)-p'(0))$, expanding the undifferentiated factors
+gives, with $x_I=\prod_{i\in I}x_i$,
+\[
+ C=\sum_{|I|\le n-2} c_{|I|}x_I^2\!
+       \sum_{\substack{i,j\notin I\\i\ne j}}D_iD_j,\qquad
+ c_s=\frac12\int_0^1(1-t)(t/2)^s(1-t/2)^{n-2-s}\,\dd t .
+\]
+The pairs are ordered. The weights are positive rationals and
+$\sum_s\binom ns c_s\le\frac12\int_0^1(1-t)/(1-t/2)^2\,\dd t\le1$.
+
+For each $i$ and a power of two $m$, start with
+$E_1=x_i,R_1=D_i,Q_1=0$ and double by
+\[
+ E_{2m}=2E_m^2-1,\qquad R_{2m}=R_m E_m^2,\qquad
+ Q_{2m}=Q_m+m^2R_m^2 .
+\]
+Induction gives $Q_m+R_m=D_i$ and $1-m^2R_m=E_m^2$.
+Here $Q_m$ is a sum of squares and $R_m$ is $D_i$ times a square.
+Write $Q_i,R_i,E_i$ for these quantities at the chosen common $m$,
+now indexed by coordinate. Products involving at least one $Q$ already
+belong to the module. For $W_I=\sum_{i\notin I}R_i$ the remaining
+ordered products equal $W_I^2-\sum_{i\notin I}R_i^2$.
+
+If $\delta\ge1/m^2$, use for each negative term
+\[
+ D_i/m^2-x_I^2 R_i^2=(Q_i+R_iE_i^2)/m^2+R_i^2(1-x_I^2)\in\qm(D).
+\]
+The last factor has a telescoping representation. The weight sum bounds
+the total cost per coordinate. Alternatively, if $\eps\ge1/(4m^4)$,
+complete the square
+\[
+ W_I^2-\sum_{i\notin I}R_i^2+\frac1{4m^4}
+    =\left(W_I-\frac1{2m^2}\right)^2+
+             \frac1{m^2}\sum_{i\notin I}R_iE_i^2.
+\]
+After multiplication by $x_I^2$, add $(1-x_I^2)/(4m^4)$.
+Again the total weight is at most one. The least dyadic $m\ge1$
+meeting either condition gives a cube proof of degree at most
+$2n+4m-4$, establishing the upper bound.
+
+\subsection{Dimension and boundary lower bounds}
+First restrict the cube certificate to Boolean vertices and let
+$z_i=(1+x_i)/2$. On the Boolean quotient define the Grigoriev
+functional $\mathcal E$ by
+\[
+  \mathcal E\left[\prod_{i\in I}z_i\right]=
+       \prod_{j=0}^{|I|-1}\frac{n/2-j}{n-j}.
+\]
+It kills $(\sum_i z_i-n/2)p$ for $\deg p<n$ by expansion on monomials.
+It is nonnegative on squares of polynomials of degree at most
+$(n-1)/2$ by the symmetric square decomposition
+of~\cite[Apps.~B--C]{lee}. In detail, symmetrizing such a square
+gives a sum of univariate squares times products of the factors
+$(r-j)(n-r-j)$, $0\le j<(n-1)/2$, evaluated here at $r=n/2$.
+These factors are positive. Every $D_i$ vanishes on the quotient.
+Since $\mathcal E[H_{\delta,\eps}]=-1+\eps<0$, degree $n-1$ cannot
+suffice.
+
+For the second bound fix $n-2$ Boolean coordinates summing to $-1$.
+The two remaining variables give
+\[
+ 2(1-x)(1-y)+\delta(D_x+D_y)+\eps
+   =\|g_0\|^2+D_x\|g_1\|^2+D_y\|g_2\|^2 ,
+\]
+where $D_x=1-x^2$, $D_y=1-y^2$ and the vectors $g_i$ have polynomial
+entries of degree at most $d\ge1$. Put $h=1/(4d^2)$. For any such
+vector polynomial on $[0,1]$, its supremum norm is at most twice
+its supremum norm on $[0,1-h]$. Apply Markov's derivative inequality
+to each unit projection to get the factor $2d^2$ for the derivative
+on $[0,1]$, then extend over the omitted interval. This works in
+each coordinate and is independent of the number of squares.
+
+Write $a'=1-x$, $b'=1-y$, $t=\sqrt\delta$, $e_0=\sqrt\eps$.
+On the positive quadrant of the cube,
+$\|g_0\|\lesssim\sqrt{a'b'}+t(\sqrt{a'}+\sqrt{b'})+e_0$,
+where all implicit constants are absolute. Apply the extension estimate
+to $(g_0(x,1)-g_0(1,1))/a'$ and its counterpart in $y$.
+For the mixed derivative apply it twice to the rectangular difference
+divided by $a'b'$. Each quotient is a polynomial. At $(1,1)$ this yields
+\[
+ \|g_0\|\le e_0,\quad
+ \|g_{0,x}\|+\|g_{0,y}\|\lesssim dt+d^2e_0,\quad
+ \|g_{0,xy}\|\lesssim d^2+d^3t+d^4e_0 .
+\]
+On $a'\ge h$, bound $\|g_1\|^2$ by the left side divided by $D_x$.
+Extension to $x=1$ gives
+$\|g_1(1,y)\|\lesssim(1+dt)\sqrt{b'}+t+de_0$.
+Applying the same difference-quotient estimate to this edge yields
+$\|g_1(1,1)\|\lesssim t+de_0$ and
+$\|g_{1,y}(1,1)\|\lesssim d+d^2t+d^3e_0$. Exchange coordinates for $g_2$.
+The mixed derivative at the vertex now satisfies
+\[
+ 2=2\langle g_{0,x},g_{0,y}\rangle+2\langle g_0,g_{0,xy}\rangle
+   -4\langle g_1,g_{1,y}\rangle-4\langle g_2,g_{2,x}\rangle
+   \lesssim H+H^2,\qquad H=dt+d^2e_0 .
+\]
+Therefore $d=\Omega((\delta+\sqrt\eps)^{-1/2})$, with a contradiction
+if both parameters vanish. Together with the dimension bound and
+\eqref{eq:bridge} this completes Theorem~\ref{thm:par}.
+
+\paragraph{Why this does not contradict finite exclusion.}
+At $\delta=\eps=0$ the polynomial $H_{0,0}$ has a preordering
+representation by multilinear interpolation with vertex weights
+$\prod_i(1+v_i x_i)/2$. This permits products of different
+generators. Alternatively, strengthening each $L_i$ by replacing
+$\beta$ with $2\beta$ is valid by the derivative bound. With the
+readout unchanged, the coefficient of $\sum D_i$ in the cube proof
+then doubles. The upper bound with $m=1$ applies. The obstruction in
+Theorem~\ref{thm:par} is specific to the chosen direct proof system.

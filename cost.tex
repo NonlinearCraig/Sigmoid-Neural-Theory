@@ -1,0 +1,98 @@
+\section{How Large Must a Joint Cut Be?}\label{sec:cost}
+
+A natural implementation might cap the support of $a$ at two or three
+gates and increase only the Taylor order. This can lose completeness even when a finite proof exists.
+Measure the degree of a certificate here by the maximum total degree
+of a cut~\eqref{eq:rule} as written in independent $t,y$ variables,
+before using the affine equations or introducing product variables.
+It equals $\|a\|_1+h$. This measure excludes the subsequent cost of
+proving polynomial infeasibility. We minimize over arbitrary finite
+certificates. Algorithm~1 can use a higher degree because its schedule
+increases the direction radius and Taylor order together.
+
+\begin{theorem}[Sharp cut degree]\label{thm:degree}
+For every $n\ge3$ there is a rational two-hidden-layer network with skips, $3n+1$
+gates and $O(n^2)$ parameter bits. Its maximum is zero, attained at
+a unique nondegenerate interior point. Every finite safety certificate
+contains a direction restricting on the first $n$ gates to a nonzero
+integer multiple of $(2^{i-1})_{i=1}^n$. The minimum possible maximum cut degree is
+exactly $2^n$. This result does not require $\SC$.
+\end{theorem}
+
+\paragraph{Building a prescribed relation.}
+Let $p_1,\ldots,p_{n-1}$ be consecutive primes starting at $2$. Set
+$a_i=2^{i-1}$ and
+\[
+  u_1^*=p_1^2,\quad u_i^*=p_i^2/p_{i-1}\ (1<i<n),\quad
+  u_n^*=1/p_{n-1},\qquad r_i=\frac{u_i^*}{1+u_i^*},\quad
+  x_i^*=\log u_i^* .
+\]
+Then $b^\top x^*=0$ for integer $b$ precisely when $2b_i=b_{i+1}$
+for all $i<n$, by unique factorization. Adding a rational constant
+to the relation forces that constant to vanish, since the exponential
+of a nonzero algebraic number is transcendental.
+
+Take $R=2n+2$, $d=2^{-2R-2}$, $A=2^{n-1}$ and $K=128A/d^3$.
+On $[-R,R]^n$ set $y_i=\sigma(x_i)$, $v_i=y_i-r_i$,
+$z_i^\pm=\sigma(2\pm v_i)$ and $c=\sigma(2)$. Use the affine readout
+\begin{equation}
+ B=a^\top x-\sum_i\frac{a_i v_i}{r_i(1-r_i)},\quad
+ F=B+K\sum_i(z_i^++z_i^--2c).                                \label{eq:hard}
+\end{equation}
+Bertrand's postulate gives $p_i\le2^i$, so $x^*$ is interior.
+The combined readout bias needs at most $O(n^2)$ bits, all other
+nonzero parameters at most $O(n)$ bits each.
+
+\paragraph{Matching upper bound.}
+Two unary cuts, $U_c\ge T_1(2)=3$ and
+$1/U_c\ge T_5(-2)=1/15$ with $U_c=\odds(c)$, give
+$3/4\le c\le15/16$. Two order-three comparisons per pair give
+\begin{equation}
+          2c-z_i^+-z_i^-\ \ge\ v_i^2/128.                    \label{eq:pair}
+\end{equation}
+Indeed, $\odds(c)/\odds(z_i^\pm)\ge T_3(\mp v_i)$ bounds each
+$z_i^\pm$ from above. The single long cut $C((a,0),1)$ gives
+$a^\top x\le\prod_i\odds(y_i)^{a_i}-1$. Its constant and linear
+terms at $r$ cancel those of $B$. More precisely, for
+$L=(2^n-1)2^{2n}$ and $p=\max_i|v_i|$,
+\begin{equation}
+                    B\le48L^3p^2 .                             \label{eq:long}
+\end{equation}
+Appendix~\ref{app:bounds} derives both estimates by rational inequalities
+on the whole box. Since $K/128>48L^3$, these cuts imply
+$F\le-(K/128-48L^3)\|y-r\|^2$. Equality holds on the true graph at
+$x^*$. The map $x\mapsto y$ has invertible derivative there, proving
+uniqueness and negative definiteness of the Hessian. The largest degree
+used is $\max(6,5,2^n)=2^n$.
+
+\paragraph{Necessity.}
+At $x^*$ replace only $y_1$ by $\sigma(x_1^*-\eta)$ and recompute
+the second layer, leaving the formal preactivation $x_1^*$ unchanged.
+At $\eta=0$ the derivative of $B$ in this change is $1$ and that of
+the paired terms is zero. Thus $F>0$ for small $\eta>0$. At the
+limit the preactivations are $(x^*,2,\ldots,2)$. A direction $(b,e)$
+tight there must have $b\in\Z a$ and $\sum e_i=0$ by the prime
+relations. If no required nonzero multiple occurs, every tight direction
+in the list has $b=0$ and hence remains exact. All other cuts keep
+strict slack. This gives a spurious strict violation, proving the
+lower bound. If stationary conditions are included, take maximizers
+of the perturbed networks as in Sect.~\ref{sec:converse}. \hfill$\square$
+
+\paragraph{Changing the certificate language.}
+Write $g(y)=\log(y/(1-y))$. On $[d,1-d]$, $|g''|\le2/d^2$.
+The true $y_i$ and $r_i$ lie in this interval, and
+$\sum_i a_i g(r_i)=0$. Taylor expansion at the rational anchors gives
+the valid polynomial inequality $G=d^{-2}\sum_i a_i v_i^2-B\ge0$.
+Writing $G_i=2c-z_i^+-z_i^- -v_i^2/128$, we obtain
+\begin{equation}
+         -F=G+K\sum_iG_i+\sum_i(K/128-a_i/d^2)v_i^2 .           \label{eq:short}
+\end{equation}
+All coefficients of the squares are positive. Thus a verifier
+that checks these extra inequalities has a quadratic certificate of
+polynomial bit length. The degree lower bound depends on the allowed inequalities.
+
+The degree of a sum-of-squares proof after fixing valid constraints
+is a separate cost. Appendix~\ref{app:sos} gives a sharp
+$\Theta(n+(\delta+\sqrt\eps)^{-1/2})$ bound on a one-hidden-layer
+family with penalty $\delta$, maximum $-\eps$ and $\delta+\eps>0$.
+At $\delta=\eps=0$ the specified quadratic module admits no direct proof.

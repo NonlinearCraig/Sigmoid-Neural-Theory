@@ -1,0 +1,88 @@
+\section{Introduction}\label{sec:intro}
+A classifier should give a designated label at least as large a score
+as a competing label throughout an input box. Let $M$ be the largest
+advantage of the competitor. Any input with positive advantage refutes
+the specification. A negative upper bound proves it. If the labels tie
+at a single input and the competitor loses everywhere else, however,
+every interval $[-2^{-k},2^{-k}]$ encloses the optimum and none settles
+the question. What can a verifier return as a proof in this case?
+
+For ReLU networks, a finite choice of activation phases reduces the
+problem to linear constraints~\cite{reluplex}. A logistic sigmoid
+$\sigma(t)=e^t/(1+e^t)$ admits no finite semialgebraic graph description
+on an interval of positive length. Indeed, a semialgebraic graph of empty interior satisfies
+a nonzero polynomial relation. Such a relation would give,
+after clearing denominators, a nontrivial identity
+$\sum_j p_j(t)e^{jt}=0$. Analytic continuation and division by the
+largest exponential rule this out as $t\to+\infty$. This also excludes
+a description by existential real auxiliaries, by closure under
+projection~\cite{bpr}. A safety proof can ask for less. It only needs
+a finite relaxation that excludes the particular set of violations.
+
+\paragraph{The proof rule.}
+If $y_i=\sigma(t_i)$ then its odds $u_i=y_i/(1-y_i)$ satisfy
+\[
+                  \prod_i u_i^{a_i}=\exp(a^\top t)
+                  \qquad(a\in\Z^m).
+\]
+We bound the right-hand side below by an odd Taylor polynomial.
+Positive denominators turn the result into a rational polynomial
+inequality. Where $a^\top t=0$, the inequalities for $a$ and $-a$
+force an exact product identity. This can happen at just the unknown
+maximizer. Section~\ref{sec:pre} gives a four-gate example where
+four first-order cuts prove safety and every finite collection of
+single-gate cuts fails.
+
+\paragraph{The role of depth.}
+Verisig~\cite{verisig} used exponential substitution for one hidden layer
+and related general verification to the real exponential field.
+Wurm~\cite[extended version, Sect.~5]{wurm} asked how logistic
+reachability relates to the existential theory of the reals.
+We consider both the complexity of deciding a threshold and the
+existence of a finite proof in the gate variables. They are linked
+by the effect of varying the exponential base.
+
+\begin{table}[t]
+\caption{Results for a rational box and a scalar readout. The first three
+rows concern ordinary layered networks. The last row also allows skips.}
+\label{tab:map}
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Hidden layers & Question & Guarantee\\
+\midrule
+One & Reach $>,\ge,=$ separately & $\ER$-complete\\
+One & Certify $M\le0$ & Finite cuts of degree $2^{O(N)}$\\
+Two & Reach $>$ & Captures arbitrary depth\\
+Any & Algorithm 1 always halts & Equivalent to $\SC$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With one hidden layer, changing the base scales all preactivations
+together. We show that the truth of a reachability query is stable
+under a small common scaling, even at equality. This gives two ways
+to verify a network. One encodes the base by a short existential
+formula. The other uses the geometry of scaled preactivations to
+select first-order joint cuts. Higher orders are needed only for
+individual gates. We prove matching hardness and quantify how long a
+rational counterexample can be (Sect.~\ref{sec:shallow}).
+
+At arbitrary depth, we characterize termination using the real
+Schanuel inequality $\SC$, stated in Sect.~\ref{sec:finite}.
+The forward argument finds finitely many integer relations covering
+all contacts and trades Taylor order for one fewer graph equation.
+The converse has to respect the architecture. We first give a
+polynomial-time reduction of strict reachability to two ordinary
+hidden layers (Sect.~\ref{sec:depth}). It preserves each violating
+input under projection. A second argument shows that the reduction
+also carries specially chosen perturbations through the construction.
+This yields the converse for two layers even without skips
+(Sect.~\ref{sec:converse}). None of the complexity classifications,
+the reduction, or the soundness of any answer uses $\SC$.
+
+Finally, Sect.~\ref{sec:cost} exhibits a family with input skips for
+which the optimal maximum cut degree is exactly $2^n$ with $3n+1$
+gates. This measures the cost of the proof rule. It is distinct from
+the bit length of a violating input and from the cost of checking
+the final polynomial query.

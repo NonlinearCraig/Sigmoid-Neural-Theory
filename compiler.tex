@@ -1,0 +1,139 @@
+\section{The Two-Layer Construction and Its Error Bounds}\label{app:compiler}
+\subsection{The sign function and residual}
+For $w=U+v$, $|v|\le R$, we have $w\ge2$ and
+$T'''(w)=(1-T(w)^2)(6T(w)^2-2)$. Since
+$e^{-2w}\le1-T(w)^2\le4e^{-2w}$,
+\[
+ e^{-2(U+R)}\le\psi'(v)\le16e^{-2(U-R)}\le e^{-3R}/K.
+\]
+Also $|T''(w)|\le8e^{-2w}$, giving $|\psi|\le1$.
+For~\eqref{eq:J} start with $P_0(u)=u$ and use
+$P_{j+1}(u)=(1-u^2)P'_j(u)$, so $T^{(j)}=P_j\circ T$.
+Substitution of $P_2(u)=-2u(1-u^2)$,
+$P_3(u)=(1-u^2)(6u^2-2)$ and
+$P_5(u)=(1-u^2)(16-120u^2+120u^4)$ gives the factorization.
+For $|z|\le R$, $1-q^2\ge e^{-2R}$ and
+$1+2pq+q^2\ge(1-|q|)^2\ge e^{-4R}$. The bounds on $S$ follow.
+
+\subsection{The actual gates}\label{app:gates}
+For steps which are linear combinations of first-layer outputs use
+\[
+ \calD_k(z;a_1,\ldots,a_k)=2^{-k}
+ \sum_{\epsilon\in\{-1,1\}^k}\left(\prod_j\epsilon_j\right)
+ T\left(z+\sum_j\epsilon_ja_j\right).
+\]
+Each summand is one second-layer unit. In the Taylor expansion all
+powers of each step must be odd. If $a_j=c_js^{d_j}+O(s^{d_j+2})$
+with $d_j\ge1$, then the leading contribution is
+$T^{(k)}(z)(\prod_jc_j)s^{\sum_jd_j}$, with error of order at least
+$2+\sum_jd_j$, also when some $c_j=0$.
+
+Set $L_j=T(js)$ for $1\le j\le4$. Define
+\[
+\begin{aligned}
+ V_1&=L_1, & V_3&=(2L_1-L_2)/2,\\
+ V_5&=(5L_1-4L_2+L_3)/16,&
+ V_7&=(14L_1-14L_2+6L_3-L_4)/272,\\
+ A_i&=(T(t_i+s)-T(t_i-s))/2,&
+ B_i&=T(t_i+s)+T(t_i-s)-2T(t_i).
+\end{aligned}
+\]
+The expansion $T(s)=s-s^3/3+2s^5/15-17s^7/315+O(s^9)$ gives
+$V_j=s^j+O(s^{j+2})$, $A_i=sT'(t_i)+O(s^3)$ and
+$B_i=s^2T''(t_i)+O(s^4)$. Use
+\begin{equation}
+\begin{aligned}
+ H_i={}&64\calD_1(z_i;V_5)-60\calD_2(z_i;B_i,V_3)
+            -20\calD_3(z_i;V_1,V_1,V_3)\\
+       &+60\calD_3(z_i;A_i,V_1,V_3)+\calD_5(z_i;V_1,V_1,V_1,V_1,V_1),\\
+ W={}&\calD_2(U+\hF;V_3,V_3)-\calD_2(U;V_3,V_3),\\
+ G={}&-\sum_i H_i+W-D\,T(V_7).
+\end{aligned}                                                     \label{eq:gates}
+\end{equation}
+The five differences need at most $2+4+6+8+6=26$ units after
+combining repeated steps. $W$ needs six and the last term one.
+Each second-layer argument is affine in first-layer outputs alone.
+Expanding the affine rows and converting via $T(z)=2\sigma(2z)-1$
+requires polynomially many rational operations. Each sum has denominator
+bit length at most the sum of those of its terms. The difference formula
+has constant size and the integers in Sect.~\ref{sec:depth} have
+polynomial bit length, giving the claimed bit complexity.
+
+\subsection{A uniform analytic estimate}
+Fix the real $x,t$ and let $s$ be complex. If $|\operatorname{Im}w|
+\le\pi/4$, then $|T(w)|\le1$ and $|T'(w)|\le2$ by
+$|\cosh(a+ib)|^2=\sinh^2a+\cos^2 b$. For $|s|\le1/16$,
+$|V_1|,|V_3|,|V_5|,|V_7|,|A_i|,|B_i|$ are bounded respectively
+by $2,4,2,1,2,4$ times $|s|$ by integrating $T'$.
+The imaginary part of every second-layer argument is at most
+$10/16<\pi/4$. The holomorphic function $-\sum H_i+W$ has modulus
+at most $205m+2$ on the disk. Its terms through degree six are
+$-s^5 S+s^6\psi(\hF)$. Cauchy's estimate bounds the remaining
+tail for $0\le s\le2^{-20}$ by
+\[
+ 2(205m+2)16^7s^7\le Ds^7/4 .
+\]
+Oddness gives $|T(V_7)-s^7|\le 2\cdot16^9s^9\le s^7/8$.
+Combining the estimates proves~\eqref{eq:three}. These bounds also
+apply with real shifts of the centers as in Sect.~\ref{sec:transport},
+because the strip bounds do not depend on the real parts.
+
+\subsection{Positive maxima and the remaining complexity question}\label{app:scale}
+For each $x$,~\eqref{eq:sand} gives
+$\sup_{t,\,0<s\le 2^{-20}}G(x,t,s)/s^6=\psi(f(x))$.
+Let $H=\max G$ and $b_+=\max(0,\psi(M))$. Then
+\[
+              \frac{b_+^7}{2(4D)^6}\le H\le(4/D)^6 b_+^7.
+\]
+Indeed a positive value forces $s<4b_+/D$, and the true continuation
+at a maximizer with scale $b_+/(4D)$ gives the lower bound.
+For $M>0$ we have $b_+\le M$.
+
+It follows that a bound $M>0\Rightarrow M\ge2^{-2^{p(N)}}$ for
+some fixed polynomial $p$ holds for all layered networks if and only
+if it holds for two hidden layers. The forward implication is by
+inclusion. In the reverse direction take a seventh root and use the
+polynomial size of the reduction. This equivalence applies only
+to the positive side.
+
+Such a bound would imply $\ER$-completeness of strict reachability at
+arbitrary layered depth. To see membership, choose a nonnegative
+integer polynomial majorant for $p$, let $g=2^{-2^{p(N)}}$, and
+apply Appendix~\ref{app:agm} at each gate to $u=|z|/2^k$, where
+$|z|\le2^k$ for all rows on the box with predecessors in $[0,1]$.
+A polynomially bounded integer $k$ follows from the row sums and
+box endpoints. From an admissible $v$ compute $w=v^{2^k}$ by
+squaring, then use $w/(1+w)$ or $1/(1+w)$ according to the sign of $z$.
+Every true gate is feasible. Since $\sigma$ is 1-Lipschitz,
+each local error is at most $6\cdot 2^k\delta$. For an absolute
+weight row-sum bound $A\ge1$ including the readout and depth $L$,
+forward propagation bounds the readout error by
+$6\cdot2^k(1+A)^{L+1}\delta$. Choose $q$ polynomially large so that
+this is below $g/4$. The approximate query $\hF>g/2$ then gives
+both implications. Hardness follows from Theorem~\ref{thm:one},
+adding a sign-preserving $T$ gate if exactly two layers are required.
+No positive separation bound at depth two is assumed elsewhere.
+
+\subsection{A two-layer family over a fixed finite alphabet}
+Start at $a_0=1/2$ and iterate $n\ge2$ times
+\[
+ a_j=\phi(a_{j-1}),\qquad
+ \phi(v)=T(v)-T(2v)/2=T(v)^3/(1+T(v)^2).
+\]
+Two units suffice per step, with an unused input. Since
+$0<\phi(v)<v^3$ for $v>0$, we have $0<a_n<2^{-3^n}$.
+In this example the non-strict row bound $R=3$ suffices, as the
+interior condition used in Sect.~\ref{sec:transport} is unnecessary.
+For any guessed pair, $|\hat a_j|\le3/2$ and
+$|\hat a_j-\phi(\hat a_{j-1})|\le3r/2$. On $|v|\le3/2$,
+$0\le\phi'(v)=T'(v)-T'(2v)\le1-e^{-6}$. Summing the geometric
+series gives $|\hat a_n-a_n|\le(3/2)e^6r<2048r$.
+Use $K=2048$, $U=24$. Split $D\,T(V_7)$ into $m+1$ equal terms
+with coefficient $2^{39}$. Use $T(v)=\sigma(2v)-\sigma(-2v)$
+to avoid an accumulated output bias. The remaining rows have bounded
+fan-in, and the coefficients come from a fixed finite rational set.
+Both the gate and nonzero edge counts are $O(n)$.
+By~\eqref{eq:sand}, $0<\max G<2^{-3^n}$ and every violation has
+$0<s<4a_n/D$. Normalizing $s=2^{-20}u$ gives $0<u<2^{-3^n}$,
+so that a rational violating input needs at least $3^n$ denominator
+bits in this coordinate.

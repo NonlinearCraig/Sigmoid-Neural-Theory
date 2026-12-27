@@ -1,0 +1,84 @@
+\subsection{A refinement algorithm over real closed fields}\label{sec:algo}
+
+
+At stage $k\ge1$, let $h_k=2k-1$ and
+$D_k=\{a\in\Z^m:0<\|a\|_1\le k\}$. Write $R_k$ for $\ebox$ conjoined
+with $C(a,h_k)$ for all $a\in D_k$. The relaxation $V_k$ keeps only
+$a=\pm e_i$. We use both orientations. A single orientation would lose
+upper bounds on the odds.
+
+\begin{lemma}\label{lem:basic}
+The sets $R_k$ are nested and contain the true graph. On $V_k$ the
+maximum absolute local error $|y_i-\sigma(t_i)|$ tends uniformly to zero.
+Consequently the readout error $|F(x,y)-f(x)|$ also tends uniformly to zero.
+\end{lemma}
+\begin{proof}
+For odd $h$,
+$T_{h+2}(s)-T_h(s)=s^{h+1}(1+s/(h+2))/(h+1)!$.
+If this is negative, $s<-h-2$ and each consecutive even--odd pair in
+$T_h(s)$ has negative sum. The old inequality is then automatic because
+$U_a>0$. This proves nesting. Soundness follows from~\eqref{eq:rule}.
+On $\ebox$ all preactivations are bounded by a computable rational
+constant. Eventually $T_{h_k}$ is positive throughout this interval and
+\[
+              T_{h_k}(t_i)\le u_i\le1/T_{h_k}(-t_i).
+\]
+Both endpoints converge uniformly to $e^{t_i}$. Applying
+$u\mapsto u/(1+u)$ proves the local claim. Topological induction using
+$|\sigma'|\le1/4$ and the fixed affine weights propagates it to $F$.
+\qed
+\end{proof}
+
+Take an effective dense sequence $q_1,q_2,\ldots$ of rational inputs
+in $X$, for example successive dyadic grids including endpoints.
+Use $\se(p,k)$ to return a direction in $D_k$ whose order-$h_k$ cut
+fails at the current model $p$, or $\bot$ if none exists.
+A finite search implements this specification. Appendix~\ref{sec:sep}
+gives a cheaper test in terms of the number of polynomial evaluations.
+
+\begin{figure}[tb]
+\hrule
+\smallskip
+\textbf{Algorithm 1}\quad Exact threshold verification
+\smallskip\hrule\smallskip
+\begin{tabbing}
+\qquad\=\quad\=\quad\=\quad\=\kill
+1\> $P\gets\ebox$\\
+2\> \textbf{for} $k=1,2,\ldots$ \textbf{do}\\
+3\>\> \textbf{for} $j=1,\ldots,k$ \textbf{do}\\
+4\>\>\> \textbf{if} $\un(V_k\land x=q_j\land F\le0)$ \textbf{return} $(\unsafe,q_j,k)$\\
+5\>\> $P\gets P\land V_k$\\
+6\>\> \textbf{loop}\\
+7\>\>\> \textbf{if} $\un(P\land F>0)$ \textbf{return} $(\safe,P)$\\
+8\>\>\> $p\gets$ an algebraic model of $P\land F>0$\\
+9\>\>\> $a\gets\se(p,k)$\\
+10\>\>\> \textbf{if} $a=\bot$ \textbf{break} \quad\emph{advance to the next stage}\\
+11\>\>\> $P\gets P\land C(a,h_k)$
+\end{tabbing}
+\hrule
+\end{figure}
+
+The input test on line 4 certifies the entire fiber over $q_j$.
+For a real violation, continuity gives a rational witness with positive
+margin, and Lemma~\ref{lem:basic} eventually certifies it. A model on line 8 is used solely to find a cut. At any fixed stage
+each added cut removes the current model, and a cut already present
+cannot be violated again. Hence the loop terminates after finitely
+many additions. If it exits on line 10, the model satisfies the full
+$R_k$. If $M<0$, uniform convergence alone precludes such an exit for
+large $k$. Sections~\ref{sec:shallow} and~\ref{sec:finite} address $M=0$.
+
+
+\paragraph{Certifying a tie.}
+We can also return the sign of $M$. Let $\crit$ require that, on
+some closed face containing $x$, every free partial derivative
+vanishes. Formal differentiation uses $\sigma'(t_i)=y_i(1-y_i)$.
+For a negative answer test $\un(R_k\land F\ge0)$. For zero, fairly
+try rational $L<0$ and samples $q\in X\cap\Q^d$ until both
+\begin{equation}
+ V_k\land x=q\land F\le L,\qquad
+ R_k\land\crit\land F\ge L\land F\ne0                         \label{eq:tie}
+\end{equation}
+are unsatisfiable. The first proves $M>L$. The second forces the
+maximizer to have value zero. Keep testing the positive branch
+in parallel. Appendix~\ref{sec:tie} gives the full schedule and a
+six-cut proof for~\eqref{eq:small}.

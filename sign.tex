@@ -1,0 +1,95 @@
+\section{Model Separation and Exact Ties}\label{sec:sep}
+\subsection{Separation by cancellation}
+Expanding every power in every direction before examining a model
+can be expensive. The following observation lets us compare linear
+forms first. All statements in this subsection concern a single model
+with positive odds and a single odd order $h$.
+
+\begin{lemma}[Same-sign sums]\label{lem:sum}
+When $s_a s_b\ge0$, the cuts $C(a,h)$ and $C(b,h)$
+imply $C(a+b,h)$ at the model, where a zero direction is read as a tautology.
+\end{lemma}
+\begin{proof}
+For nonnegative $s_a,s_b$ the product of the two Taylor polynomials
+contains all terms of $T_h(s_a+s_b)$ and other nonnegative terms.
+For nonpositive arguments put $P(t)=T_h(-t)$ for $t\ge0$.
+The even Taylor polynomial $T_{h-1}(-t)$ is positive by the remainder
+formula, so $P$ decreases. If $P(x+y)\le0$ the desired bound is automatic.
+Otherwise $\log P$ is concave on $[0,x+y]$ since
+\[
+            (\log P)'(t)=-1-\frac{t^h}{h!\,P(t)}
+\]
+is nonincreasing. As $P(0)=1$, concavity gives
+$\log P(x)+\log P(y)\ge\log P(x+y)$. Use $U_{a+b}=U_aU_b$.
+\qed
+\end{proof}
+
+Consequently positive integer multiples of a primitive vector offer no extra strength
+at the same order. More generally, a shortest violated direction of
+norm greater than one cannot be decomposed into two shorter directions
+with exponents of the same weak sign. This leads to the following exact
+separation procedure.
+
+\begin{proposition}\label{prop:sep}
+For $m\ge1$, one call of $\se(p,k)$ needs at most
+$2(4m+1)^m(1+\lceil\log_2 k\rceil)$ cut evaluations, in addition to
+linear comparisons and selection of representatives.
+\end{proposition}
+\begin{proof}
+Process shells $R/2<\|a\|_1\le R$ in increasing order for
+$R=1,2,4,\ldots,2^{\lceil\log_2 k\rceil}$, always intersected with $D_k$.
+Group the vectors in a shell by the tuple
+\[
+  \left(\left\lfloor 2ma_i/R\right\rfloor\right)_{i=1}^m
+      \quad\text{and by whether }s_a<0 .
+\]
+In each nonempty group select a vector $b$ minimizing $|s_b|$. Test only
+its cut and return it if violated. For any other member $a$,
+$\|a-b\|_1<R/2$. The directions $b$ and $a-b$ have exponents of the
+same weak sign. If the earlier shells passed, Lemma~\ref{lem:sum} proves
+the cut for $a$. This proves the procedure by induction and counting
+the possible groups gives the bound.
+\qed
+\end{proof}
+
+The groups depend on the current preactivations. Reusing a previously
+selected representative as the sole test at a new model would invalidate
+the argument. Representatives can be selected by streaming the integer
+vectors and comparing algebraic numbers. This implementation still visits
+all vectors. The bound counts evaluations involving powers, not total
+running time. One can always use the smaller of the shell bound and
+$|D_k|$, or try inexpensive directions first.
+
+\subsection{Distinguishing strict safety from a tie}\label{sec:tie}
+For a strict specification, a maximum of zero is a violation.
+The predicate $\crit$ in~\eqref{eq:tie} can be written by requiring
+for each coordinate either an endpoint or a zero formal derivative.
+Every true maximizer satisfies it, even on a lower-dimensional box.
+
+At stage $k$, keep the positive test of Algorithm~1. Return negative
+if $R_k\land F\ge0$ is unsatisfiable. Enumerate negative rational
+numbers $L$ and samples $q\in X\cap\Q^d$ fairly, retrying all earlier pairs.
+Return zero if both queries in~\eqref{eq:tie} are unsatisfiable for one pair.
+The first test forces $f(q)>L$, so the maximum must occur above $L$.
+The second forces every such maximum to equal zero. The first query
+must omit $\crit$ since $q$ need not be stationary. Full-stage queries
+can use the same finite separation loop with their respective predicates.
+
+\paragraph{Returning to the irrational tie.}
+In~\eqref{eq:tie} we may strengthen $\crit$ by requiring at a lower
+endpoint that the corresponding derivative be nonpositive, and at an
+upper endpoint that it be nonnegative. Fixed coordinates have no such
+test. In~\eqref{eq:small} add to the four cuts the reverse of the first
+and last, both at order one. Now the formal derivative of $F$ is
+$w(1-w)/128$ times
+\[
+ -36p(1-p)+50q(1-q)=
+ \frac{-2z(z-2)(2z-1)(9z^2+10z+9)}{(1+z)^2(1+z^2)^2}.
+\]
+At $x=0$ the two unary cuts force $z=1$, so the derivative is positive.
+At $x=1$ we have $z\ge2$, so the upper-endpoint condition requires
+$z=2$. In the interior the same value follows from stationarity.
+Thus $H=0$ on all remaining candidates and the final opposite cuts
+give $w=r$. The second query of~\eqref{eq:tie} is empty. The first
+is immediate with $L=-1$ and sample input $0$ because $w-r>-1$. Six cuts
+certify the tie without evaluating the network at $\log 2$.

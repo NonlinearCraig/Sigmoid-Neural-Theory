@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,gate/.style={draw=ink,thick,rounded corners=2pt,fill=pale,minimum width=9mm,minimum height=6mm,inner sep=2pt},arr/.style={->,draw=ink,line width=.52pt},font=\small]
+\node (x) at (.08,0) {$x$};
+\node[gate] (p) at (1.30,.62) {$p$};
+\node[gate] (q) at (1.30,-.62) {$q$};
+\node[draw=ink,circle,inner sep=1.7pt] (h) at (2.76,0) {$H$};
+\node[gate] (w) at (4.13,0) {$w$};
+\node[gate] (r) at (4.13,-1.02) {$r$};
+\node (out) at (5.40,-.50) {$F$};
+\node (const) at (2.76,-1.02) {$1$};
+\draw[arr] (x)--(p);\draw[arr] (x)--node[below left=-1pt,font=\scriptsize]{$2$}(q);
+\draw[arr] (p)--node[above right=-2pt,font=\scriptsize]{$-36$}(h);
+\draw[arr] (q)--node[below right=-2pt,font=\scriptsize]{$25$}(h);
+\draw[arr] (h)--(w);\draw[arr] (const)--(r);
+\draw[arr] (w)--node[above right=-2pt,font=\scriptsize]{$+$}(out);
+\draw[arr] (r)--node[below right=-2pt,font=\scriptsize]{$-$}(out);
+\draw[black!30] (6.08,-1.35)--(6.08,1.1);
+\begin{scope}[shift={(7.23,.43)},x=4.1cm,y=1.02cm]
+\draw[black!65,->] (0,-1.65)--(0,.40) node[above,font=\scriptsize]{$H$};
+\draw[black!65,->] (0,0)--(1.09,0) node[right,font=\scriptsize]{$x$};
+\draw[dashed,black!45] (.693147,0)--(.693147,-1.47);
+\draw[black!35] (1,0)--(1,-.40);
+\draw[accent,line width=1.05pt,domain=0:1,samples=80,smooth,variable=\t] plot (\t,{4-36/(1+exp(-\t))+25/(1+exp(-2*\t))});
+\fill[accent] (.693147,0) circle(1.8pt);
+\node[above,font=\scriptsize] at (.693147,0) {$\log 2$};
+\node[above,font=\scriptsize] at (1,0) {$1$};
+\node[left,font=\scriptsize] at (0,-1.5) {$-1.5$};
+\node[left,font=\scriptsize] at (0,0) {$0$};
+\end{scope}
+\end{tikzpicture}

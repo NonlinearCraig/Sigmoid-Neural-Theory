@@ -1,0 +1,173 @@
+\section{One Hidden Layer}\label{sec:shallow}
+
+Suppose $t=Wx+b$ and $F=c_0+c^\top y$. In particular, the readout
+has no direct input term. Put $X=[\alpha,\beta]$ with vector endpoints.
+We will use the same change of base for two different purposes.
+
+\begin{theorem}[One hidden layer]\label{thm:one}
+For a layered network with one hidden layer the following hold.
+\begin{enumerate}
+\item Algorithm~1 terminates unconditionally. If $M\le0$, a certificate
+exists with $2^{O(N)}$ cuts of degree at most $2^{O(N)}$. All multigate cuts in this certificate can use Taylor order one.
+\item Each of $\Reach_>$, $\Reach_{\ge}$ and $\Reach_=$ is
+$\ER$-complete. Safety is $\coER$-complete.
+\item Over instances of size at most $N$, the smallest nonzero $|M|$
+is $2^{-2^{\Theta(N)}}$. Among unsafe instances the worst-case length
+of a shortest explicit rational violating input is $2^{\Theta(N)}$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Stability of the threshold under a change of base}
+For $E>1$, let $\Phi(E,r)$ describe the attainable readouts at base
+$E$. It existentially quantifies $P_i,V_j>0$ and $y_j$ subject to
+\begin{equation}
+\begin{aligned}
+ E^{\alpha_i}\le P_i\le E^{\beta_i},\qquad
+ V_j&=E^{b_j}\prod_i P_i^{W_{ji}},\\
+ (1+V_j)y_j&=V_j,\qquad r=c_0+c^\top y .
+\end{aligned}                                                     \label{eq:base}
+\end{equation}
+Indeed $P_i=E^{x_i}$ ranges over exactly the displayed interval.
+With $E=e^\lambda$, this describes precisely $y=\sigma(\lambda t)$
+for $t\in WX+b$. The equality $r=F$ uses only the gate outputs.
+
+For each rational power $R=B^{p/q}$ impose positivity and $R^q=B^p$,
+moving negative powers across the equation. Repeated squaring with
+separate products for each occurrence uses $O(N)$ auxiliary variables
+and constant degree. Clearing a common exponent denominator across
+an entire row would obscure this bound.
+
+\begin{lemma}[Stability and separation]\label{lem:base}
+There is an effective integer $C>0$ such that for
+$\rho=2^{-2^{C(N+1)}}$ each of the three queries
+$\exists r\,(\Phi(e^\lambda,r)\land r\bowtie0)$ has constant truth
+value on $|\lambda-1|\le\rho$. Moreover, $M\ne0$ implies $|M|\ge\rho$.
+\end{lemma}
+\begin{proof}
+Replace $a\ge0$ by $a=v^2$ and $a>0$ by $av^2=1$ with fresh variables.
+Clear denominators and sum the squares of all equations. We obtain
+one bounded-degree integer polynomial with polynomial coefficient
+bit length and $O(N)$ quantified variables. Apply single-block
+quantifier elimination~\cite[Thm.~4.1]{gm} separately to $\Phi(E,r)$
+and to each threshold query with $E$ free. The resulting polynomials
+have degree and coefficient bit length at most $2^{O(N)}$.
+
+Discard identically zero polynomials. Each nonzero univariate
+polynomial $P$ in $E$ from a threshold query satisfies
+$|P(e)|\ge\exp(-2^{O(N)})$ by the transcendence measure
+in~\cite[Table~1, $e^\eta$ with $\eta=1$]{gm}. Its derivative on
+$[2,3]$ is bounded by $\exp(2^{O(N)})$. Hence all signs persist
+throughout the stated interval for large enough $C$.
+
+At the endpoint $M$ some bivariate polynomial must vanish at $(e,M)$,
+since otherwise every sign persists beyond $M$. Transcendence of $e$
+ensures this polynomial remains nonzero as a polynomial in $r$.
+Its nonzero coefficients have absolute values between
+$\exp(-2^{O(N)})$ and $\exp(2^{O(N)})$ by the same bounds. Remove
+powers of $r$ and apply the Cauchy root bound to the reversed
+polynomial. Enlarging $C$ gives the claim.\qed
+\end{proof}
+
+\subsection{From stability to a finite list of directions}
+Let $A=WX+b$ and thicken it only by a common scaling,
+\[
+ A_\rho=\{\lambda t:t\in A,\ 1-\rho\le\lambda\le1+\rho\}.
+\]
+This is a rational polytope, as witnessed by the linear description
+\begin{equation}
+ z=Wv+\lambda b,\qquad \lambda\alpha\le v\le\lambda\beta,\qquad
+ 1-\rho\le\lambda\le1+\rho .                                    \label{eq:scale}
+\end{equation}
+Use a projected description $a^\top z\ge d$ with integer normals,
+writing equalities in both orientations. We show that a finite list
+of cuts forces $z=(\log u_j)_j$ into $A_\rho$. These logarithms are
+used only in the proof.
+
+If $d=0$, then $a^\top t\ge0$ for all $t\in A$. A single order-one
+cut gives $U_a\ge1+a^\top t\ge1$, hence $a^\top z\ge0$.
+If $d\ne0$, both $(1-\rho)t$ and $(1+\rho)t$ satisfy the row. Thus
+\[
+              a^\top t-d\ge \rho |d|/(1+\rho).
+\]
+Uniform unary convergence now suffices for every such row, because
+$\log u_j\to t_j$ uniformly. This works also for lower-dimensional polytopes. Appendix~\ref{app:precision} bounds the number and norm
+of the normals and the required unary order by $2^{O(N)}$.
+
+For a safe network, Lemma~\ref{lem:base} excludes a positive readout
+at every point of $A_\rho$ after applying $\sigma$ coordinatewise.
+Since $y_j=\sigma(z_j)$, the cuts certify safety. Nesting eventually
+makes Algorithm~1 enforce all of them. For unsafe networks the rational
+sample test suffices. This proves item~1. The proof also explains the
+readout restriction. The input realizing $z$ in~\eqref{eq:scale} can
+differ from the current relaxed input.
+
+\paragraph{A fixed list for one layer.}
+The coefficient matrix of~\eqref{eq:scale} is independent of $\rho$.
+Compute the projection normals by the extreme rays in
+Appendix~\ref{app:precision}, retaining all nonzero normals regardless
+of the right side. Add their order-one cuts once. Keep the sample
+test of Algorithm~1 and increase only the unary order, checking
+safety after each increase. This procedure needs neither $C$ nor
+$\rho$. It may enumerate exponentially many directions.
+
+\subsection{A polynomial reduction in each direction}
+\paragraph{Membership.}
+Conjoin~\eqref{eq:base} and $r\bowtie0$ with a polynomial-size
+rational formula allowing $E=e$ and forcing $|\log E-1|\le\rho$
+by arithmetic--geometric means (Appendix~\ref{app:agm}).
+Lemma~\ref{lem:base} makes every admitted base equivalent, even
+for equality. No quantifier elimination is performed by the reduction.
+
+\paragraph{Hardness.}
+Complement biquadratic nonnegativity~\cite[full version,
+Thm.~2.3]{bdj} and negate the form. Testing positivity somewhere
+of a homogeneous quartic $P$ on $[-1,1]^d$ is thus $\ER$-hard by
+scaling. Polarize $P=\sum_j c_j\ell_j^4$ with $\|\ell_j\|_1\le4$.
+For $T(v)=\tanh v=2\sigma(2v)-1$ use
+\[
+ C_k(v)=2^{-k}\sum_{j=0}^k(-1)^j\binom kj T(1/4+(k-2j)v).
+\]
+Let $h=1/128$. At $h\ell_j(x)$ the fourth difference has leading
+term $a_4 h^4\ell_j(x)^4$, $a_4=T^{(4)}(1/4)>0$. The error is at
+most $16000|h\ell_j(x)|^6$, and $C_6(hx_i)\le-h^6x_i^6$.
+Appendix~\ref{app:fixed} derives both bounds. Add to each
+$c_j C_4(h\ell_j)$ a penalty
+$16000\cdot4^6 |c_j|\sum_{i\in\mathrm{supp}(\ell_j)} C_6(hx_i)$.
+The resulting one-layer readout $f$ satisfies
+\[
+ f(0)=0,\qquad f(x)\le a_4h^4P(x),\qquad
+ f(\alpha x)=a_4h^4\alpha^4P(x)+O(\alpha^6).
+\]
+Thus the polynomial-size network is positive somewhere exactly when
+$P$ is. From this network of size $S$ subtract a constant gate
+$\sigma(-2^{C(S+1)+1})$. Its bias has $O(S+1)$ bits and its value
+lies strictly below the separation bound at the original size $S$.
+A yes instance stays positive somewhere and becomes negative at zero,
+so a segment contains a zero. A no instance becomes strictly negative.
+
+\subsection{The cost of a rational counterexample}
+A Lipschitz bound in the maximum norm is
+$L=1+\sum_j|c_j|\|W_{j\cdot}\|_1\le2^{O(N)}$. For $M>0$ round a
+maximizer to a dyadic grid of mesh below $M/(2L)$ and clip to the box.
+Lemma~\ref{lem:base} gives a total of $2^{O(N)}$ bits for the explicit
+numerator--denominator pairs.
+
+For matching lower bounds, let $A=2^m$ on $[0,1]$ and use five gates,
+\[
+ f_A(x)=\sigma(x-A)-\sigma(-A)+
+         \sigma(1+x/2)+\sigma(1-x/2)-2\sigma(1).
+\]
+Let $a,b$ be the minimum and maximum of $-\sigma''/4$ on $[1/2,3/2]$.
+Both are positive. Using $e^{-A}/4\le\sigma'\le e^{1-A}$ on
+$[-A,1-A]$ and the central difference remainder gives
+\[
+             e^{-A}x/4-bx^2\le f_A(x)\le e^{1-A}x-ax^2 .
+\]
+Take $x=e^{-A}/(8b)$ for large $A$ and maximize the upper quadratic.
+Thus $\max f_A=\Theta(e^{-2A})$. Every violation has
+$0<x<e^{1-A}/a$ and needs $\Omega(A)$ denominator bits.
+The size is $\Theta(m)$, proving item~3. Appendix~\ref{app:fixed}
+gives a fixed
+alphabet with exponentially many
+denominator bits in the number of gates. These are bounds on explicit
+fractions and leave open the cost of other witness representations.

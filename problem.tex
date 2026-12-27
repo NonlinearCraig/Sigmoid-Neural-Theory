@@ -1,0 +1,119 @@
+\section{Threshold Verification by Polynomial Cuts}\label{sec:pre}
+A network has inputs $x$ in a nonempty compact box $X\subseteq\R^d$
+with rational endpoints. Its $m$ sigmoid gates are in topological order.
+For rational affine maps $\ell_i$ and $F$, write
+\[
+ t_i=\ell_i(x,y_1,\ldots,y_{i-1}),\qquad
+ y_i=\sigma(t_i)=\frac{e^{t_i}}{1+e^{t_i}},\qquad
+ f(x)=F(x,y(x)).
+\]
+We allow a gate to read the inputs and any earlier gate. The readout
+can use the same coordinates. Ordinary layered networks are a special
+case. Subtracting a rational threshold from the readout gives the task
+\[
+       \text{decide whether }M=\max_{x\in X} f(x)\le0 .
+\]
+All variables range over the reals. A rational network denotes exact
+rational parameters, regardless of how they were obtained. Continuity
+and compactness ensure that $M$ is attained.
+
+\paragraph{Depth and encoding.}
+A \emph{layered} network reads only the preceding layer, starting
+with the input, and its readout uses only the last hidden layer.
+We count hidden layers. We specify separately when a result allows
+skips. The bit size $N$ counts explicit binary numerators, denominators,
+indices, architecture and interval endpoints. We allow fixed coordinates.
+Write $\Reach_{\bowtie}$ for $\exists x\in X:\ f(x)\bowtie0$.
+Safety is the complement of $\Reach_>$. We use polynomial-time many-one
+reductions and write $\ER$ for the class reducible to existential
+sentences over the ordered real field with integer coefficients.
+
+\paragraph{Lifting the network.}
+Treat $x,t,y$ as independent variables. Let $\ebox$ consist of the input
+box, the affine equations for $t$ and the open bounds $0<y_i<1$. Put
+$u_i=\odds(y_i)=y_i/(1-y_i)$. For $J\subseteq[m]=\{1,\ldots,m\}$ let
+$\Gamma_J$ be the set defined by $u_j=e^{t_j}$ for $j\in J$.
+The exact violation query is
+$\ebox\land\Gamma_{[m]}\land F>0$. A relaxation replaces the graph
+equations by necessary conditions. We call a set \emph{rational
+semialgebraic} if it is defined by a finite Boolean combination of
+polynomial sign conditions with rational coefficients. The empty-set
+test $\un$ for this class is decidable by real algebraic methods
+such as cylindrical algebraic decomposition (CAD)~\cite{bpr}.
+An unsatisfiable relaxation proves safety. A satisfying assignment of
+the relaxation can be spurious.
+
+\paragraph{Joint polynomial cuts.}
+Let $a\in\Z^m\setminus\{0\}$ be a direction and $h\ge 1$ an odd integer.
+Define
+\[
+ s_a=\sum_i a_i t_i,\quad
+ U_a=\prod_i u_i^{a_i},\quad
+ T_h(s)=\sum_{k=0}^h\frac{s^k}{k!},\quad
+ N_a=\prod_i y_i^{a_i^+}(1-y_i)^{a_i^-},
+\]
+where $a_i^\pm=\max(\pm a_i,0)$. Our only primitive cut is
+\begin{equation}
+      C(a,h)\quad N_a-N_{-a}T_h(s_a)\ge0 .                    \label{eq:rule}
+\end{equation}
+Because $N_{-a}>0$, this is $U_a\ge T_h(s_a)$. On the true graph
+$U_a=e^{s_a}$. The Taylor remainder has even order $h+1$ and positive
+exponential factor. Thus every cut is valid, and it is strict on the
+true graph whenever $s_a\ne0$. We call $C(a,h)$ \emph{unary} when
+$a$ has one nonzero coordinate. A certificate for safety consists of
+finitely many cuts and a proof of emptiness of the resulting rational
+violation query. Replaying the query with an exact real-arithmetic
+procedure is one way to check it.
+
+\subsection{A tie at an irrational input}\label{sec:example}
+Consider the following two-layer network on $[0,1]$, shown in
+Fig.~\ref{fig:net}. The intermediate affine expression $H$ abbreviates
+part of the fourth preactivation.
+\begin{equation}
+\begin{aligned}
+ p&=\sigma(x), &q&=\sigma(2x), &H&=4-36p+25q,\\
+ r&=\sigma(1), &w&=\sigma(1+H/128), &F&=w-r.
+\end{aligned}                                                     \label{eq:small}
+\end{equation}
+
+\begin{figure}[t]
+\centering
+\input{network}
+\caption{The same input determines both first-layer gates. The plot shows
+their affine combination $H$ as a function of $x$. The second layer
+compares two sigmoids whose arguments coincide only at the contact.}
+\label{fig:net}
+\end{figure}
+
+\paragraph{Why independent refinement can run forever.}
+At $x_*=\log 2$, the first two gates take values $2/3$ and $4/5$.
+Hence $H=0$ and $w=r=\sigma(1)$. Fix any finite collection of unary cuts
+and keep every coordinate fixed except $w$. Each cut involving $w$ has
+strict slack, since its exponent at this point is a nonzero integer.
+A sufficiently small increase of $w$ therefore leaves all cuts valid and
+makes $F>0$. This perturbation respects even the exact first-layer relation
+$\odds(q)=\odds(p)^2$. It also respects the formal stationarity equation
+because the derivative of $H$ at the contact is zero. No finite increase
+in unary Taylor orders cures this failure.
+
+\paragraph{Four polynomial inequalities suffice.}
+Use $C(e_1,1)$, where $e_i$ is a unit vector, to infer
+$z=\odds(p)\ge 1+x\ge1$. The two opposite cuts on $(2,-1,0,0)$,
+both of order one, force $\odds(q)=z^2$ because $2x-2x=0$.
+Elimination now gives the exact factorization
+\begin{equation}
+ H=4-\frac{36z}{1+z}+\frac{25z^2}{1+z^2}
+       =-\frac{(z-2)^2(7z-1)}{(1+z)(1+z^2)}\le0 .              \label{eq:factor}
+\end{equation}
+The last cut uses $(0,0,1,-1)$ at order one. It yields
+$r(1-w)\ge(1-r)w(1-H/128)$, so $r\ge w$. Thus $M\le0$.
+On the true graph, $x_*$ is the unique maximizer.
+The certificate of safety never needs to name $x_*$.
+The direction $(2,-1,0,0)$ exploits a global affine identity.
+The final comparison is tight only at the optimum on the true graph.
+
+The first three cuts already solve the one-hidden-layer problem
+$H\le0$. Section~\ref{sec:shallow} explains why first-order joint
+cuts suffice alongside unary bounds for \emph{every} such problem.
+The comparison of $r$ and $w$ illustrates the additional issue at
+depth two. Its exponent depends on the unknown first-layer outputs.
