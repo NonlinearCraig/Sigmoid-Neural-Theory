@@ -1,6 +1,6 @@
 # Exact Verification of Sigmoid Networks at Zero Margin
 
-[Manuscript](main.tex) · [Four-gate example](problem.tex) · [Verification algorithm](algorithm.tex) · [Build instructions](#build-the-paper)
+[**Read the paper (PDF)**](paper.pdf) · [LaTeX source](main.tex) · [Four-gate example](problem.tex) · [Verification algorithm](algorithm.tex) · [Build instructions](#build-the-paper)
 
 Can a classifier ever give a competing label a higher score than the designated label? Let $f(x)$ be the competitor's advantage. Safety means $M=\max_{x\in X} f(x)\le 0$. If the labels tie at just one input, then $M=0$. Even arbitrarily narrow bounds that straddle zero leave the question open.
 
@@ -43,7 +43,7 @@ In the [four-gate example](problem.tex), the network touches zero only at $x=\lo
 
 ## Manuscript status
 
-This repository contains the LaTeX sources of a theoretical draft. The [closing section](closing.tex) records the draft's review status and AI disclosure.
+This repository contains the manuscript and LaTeX sources of a theoretical draft. The [closing section](closing.tex) records the draft's review status and AI disclosure.
 
 ## Build the paper
 
