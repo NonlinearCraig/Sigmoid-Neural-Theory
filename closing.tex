@@ -1,20 +1,13 @@
 \section{Conclusion}\label{sec:conclusion}
-For one hidden layer, a common change of base explains both why a
-short existential formula decides the threshold and why finite cuts
-certify it. At two layers, strict reachability already captures
-arbitrary layered depth, and completeness of the cuts already implies
-the real Schanuel inequality. Two quantitative questions remain.
-Is there a fixed polynomial $p$ such that
-$M>0$ implies $M\ge2^{-2^{p(N)}}$ for all layered networks with
-two hidden layers? Can one bound the
-directions and orders needed for a zero-margin proof at that depth?
+A finite list of joint cuts proves safety exactly when $\Ttwo$
+proves the corresponding specification. For one hidden layer
+without skips the affine rows determine a finite list of directions
+in advance. Can we bound the necessary directions and orders for
+two hidden layers? Theorem~\ref{thm:degree} shows how much the
+answer can depend on the available proof rules. On the unsafe side,
+Corollary~\ref{cor:gap} reduces the open positive-margin bound for
+layered networks to the same depth.
 
-\paragraph{Data Availability.}
-All proofs and constructions appear in this paper and its appendices.
-Checking them requires no dataset or software artifact.
-
-\paragraph{AI Declaration.}
-OpenAI ChatGPT (GPT-6, Codex) assisted in deriving and checking
-proofs, combining the manuscripts, drafting text and reviewing
-references. The authors retain responsibility for the work.
-Human review of the generated arguments and text is pending in this draft.
+\paragraph{AI assistance.}
+OpenAI ChatGPT (GPT-6, Codex) assisted with derivations, proof checks,
+writing and reference review. The authors are responsible for the paper.

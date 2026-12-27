@@ -1,0 +1,55 @@
+\section{The Multiplication and Cofactor Constructions}\label{app:gadget}
+\paragraph{Choosing the reference input.}
+Polynomials in the generators of the ideal in~\eqref{eq:iso} have
+rational coefficients. Express each by a finite arithmetic circuit using
+affine operations and squaring, since $4uv=(u+v)^2-(u-v)^2$.
+Introduce the inputs of~\eqref{eq:square} separately at each square.
+At its reference argument choose a positive rational $\lambda$ so that
+$|\lambda v^*|<1/4$. If all seven residuals vanish and
+$\zeta=16\lambda^2v^2$, multiplying odds gives
+\[
+       Y_c=\frac{1-\zeta}{10-2\zeta},\qquad
+       Y_d=\frac{1+\zeta}{5-\zeta},\qquad
+       Y_e=\frac{1+\zeta}{3}.
+\]
+Indeed $\exp(c)=\exp(a)\exp(b)$ and $\exp(e)=\exp(d)\exp(h)$. The last residual now
+gives $w=v^2$. Every inverse sigmoid needed to define a reference
+coordinate has argument in $(0,1)$ for $0\le\zeta<1$.
+In the order $a,b,c,d,h,e,w$, the auxiliary diagonal consists of
+four positive sigmoid derivatives and three units, up to row signs.
+
+\paragraph{Preserving products after shifting.}
+For each auxiliary addition, such as $c=a+b$, both the variable values
+on the zero-residual locus and their reference values satisfy the
+addition. Therefore
+\[
+  c+\eta\ell(c^*)=(a+\eta\ell(a^*))+(b+\eta\ell(b^*)).
+\]
+The multiplication of odds is exact under the perturbation even though
+the auxiliary inputs may change. The implicit function theorem applied
+to the triangular block eliminates the auxiliary inputs locally and
+analytically. In the kernel of the augmented Jacobian, the first input
+coordinates and $\eta$ must then solve the linearized polynomial test
+of Appendix~\ref{app:transfer}. They vanish, and triangular invertibility
+forces the remaining coordinates to vanish as well.
+
+\paragraph{The readout derivative.}
+The cofactor construction uses only the old Jacobian $J$. Each
+additional computation of a cofactor has its own triangular block.
+The affine proxy for a cofactor is required to equal its true value only
+when its defining residuals vanish. At $L=0$ one has
+$\partial_hD=0$ and $\partial_LD=2\sigma'(h)$. If
+$Y_\pm=1/4\pm\mu c_i$, then
+$Y_+(1-Y_+)-Y_-(1-Y_-)=\mu c_i$. Thus only the values of the
+cofactors at the reference point enter the derivative of $B_0$.
+All arguments in a penalty pair, including the constant center,
+equal $1$ at that point. The common direct shift cancels there as well.
+Choosing
+\[
+    2K|\sigma''(1)|\,\sigma_{\min}(R_Z)^2>
+                         \|\nabla_Z^2B_0\|_{\rm op}
+\]
+suffices. By continuity the Hessian stays negative definite on a small
+closed rational box, also for small perturbations. The counterexample
+would thus survive a formal second-order necessary test at interior
+maximizers.

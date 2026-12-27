@@ -1,25 +1,5 @@
-\section{How Large Must a Joint Cut Be?}\label{sec:cost}
-
-A natural implementation might cap the support of $a$ at two or three
-gates and increase only the Taylor order. This can lose completeness even when a finite proof exists.
-Measure the degree of a certificate here by the maximum total degree
-of a cut~\eqref{eq:rule} as written in independent $t,y$ variables,
-before using the affine equations or introducing product variables.
-It equals $\|a\|_1+h$. This measure excludes the subsequent cost of
-proving polynomial infeasibility. We minimize over arbitrary finite
-certificates. Algorithm~1 can use a higher degree because its schedule
-increases the direction radius and Taylor order together.
-
-\begin{theorem}[Sharp cut degree]\label{thm:degree}
-For every $n\ge3$ there is a rational two-hidden-layer network with skips, $3n+1$
-gates and $O(n^2)$ parameter bits. Its maximum is zero, attained at
-a unique nondegenerate interior point. Every finite safety certificate
-contains a direction restricting on the first $n$ gates to a nonzero
-integer multiple of $(2^{i-1})_{i=1}^n$. The minimum possible maximum cut degree is
-exactly $2^n$. This result does not require $\SC$.
-\end{theorem}
-
-\paragraph{Building a prescribed relation.}
+\section{Proof of Theorem~\ref{thm:degree}}\label{sec:cost}
+\subsection{Construction and optimality}
 Let $p_1,\ldots,p_{n-1}$ be consecutive primes starting at $2$. Set
 $a_i=2^{i-1}$ and
 \[
@@ -58,7 +38,7 @@ $L=(2^n-1)2^{2n}$ and $p=\max_i|v_i|$,
 \begin{equation}
                     B\le48L^3p^2 .                             \label{eq:long}
 \end{equation}
-Appendix~\ref{app:bounds} derives both estimates by rational inequalities
+Subsection~\ref{app:bounds} derives both estimates by rational inequalities
 on the whole box. Since $K/128>48L^3$, these cuts imply
 $F\le-(K/128-48L^3)\|y-r\|^2$. Equality holds on the true graph at
 $x^*$. The map $x\mapsto y$ has invertible derivative there, proving
@@ -76,23 +56,43 @@ relations. If no required nonzero multiple occurs, every tight direction
 in the list has $b=0$ and hence remains exact. All other cuts keep
 strict slack. This gives a spurious strict violation, proving the
 lower bound. If stationary conditions are included, take maximizers
-of the perturbed networks as in Sect.~\ref{sec:converse}. \hfill$\square$
+of the perturbed networks as in Appendix~\ref{app:transfer}. \hfill$\square$
 
-\paragraph{Changing the certificate language.}
-Write $g(y)=\log(y/(1-y))$. On $[d,1-d]$, $|g''|\le2/d^2$.
-The true $y_i$ and $r_i$ lie in this interval, and
-$\sum_i a_i g(r_i)=0$. Taylor expansion at the rational anchors gives
-the valid polynomial inequality $G=d^{-2}\sum_i a_i v_i^2-B\ge0$.
-Writing $G_i=2c-z_i^+-z_i^- -v_i^2/128$, we obtain
-\begin{equation}
-         -F=G+K\sum_iG_i+\sum_i(K/128-a_i/d^2)v_i^2 .           \label{eq:short}
-\end{equation}
-All coefficients of the squares are positive. Thus a verifier
-that checks these extra inequalities has a quadratic certificate of
-polynomial bit length. The degree lower bound depends on the allowed inequalities.
+\subsection{Bounds for the upper certificate}\label{app:bounds}
 
-The degree of a sum-of-squares proof after fixing valid constraints
-is a separate cost. Appendix~\ref{app:sos} gives a sharp
-$\Theta(n+(\delta+\sqrt\eps)^{-1/2})$ bound on a one-hidden-layer
-family with penalty $\delta$, maximum $-\eps$ and $\delta+\eps>0$.
-At $\delta=\eps=0$ the specified quadratic module admits no direct proof.
+\paragraph{The paired gates.}
+For a fixed pair put $v=v_i$, $b=1-c$, and
+$D_\pm=1+bv^2/2\pm b(v+v^3/6)$. These are positive since
+$|v|\le1$ and $1/16\le b\le1/4$. Clearing the two order-three
+comparisons gives $z_i^+\le c/D_-$, $z_i^-\le c/D_+$. Consequently
+\[
+  2c-z_i^+-z_i^-\ \ge\
+  \frac{2cbv^2}{D_+D_-}
+       \left(\frac12+\frac{bv^2}4-b(1+v^2/6)^2\right).
+\]
+The bracket is at least $23/144$ and $D_+D_-\le81/64$. The coefficient is thus at least $23/1944>1/128$, proving~\eqref{eq:pair}.
+
+\paragraph{The long cut.}
+Let $m_0=2^n-1$, $W=2^{2n}$ and $L=m_0W$. We have
+$1/r_i,1/(1-r_i),R\le W$ by the bounds on the primes.
+The anchor product equals one. Hence the odds product of the first
+layer in direction $a$ equals $P/Q$ with
+\[
+      P=\prod_i(1+v_i/r_i)^{a_i},\qquad
+      Q=\prod_i(1-v_i/(1-r_i))^{a_i}.
+\]
+Let $P_1,Q_1$ be the linear parts. For $T=P_1-Q_1$ we have
+\[
+           T=\sum_i\frac{a_i v_i}{r_i(1-r_i)},\qquad B=a^\top x-T.
+\]
+If $Lp\le1/4$, expansion as products of $m_0$ linear factors gives
+$|P-1-P_1|,|Q-1-Q_1|\le\sum_{j\ge2}(Lp)^j\le2L^2p^2$.
+Also $|Q-1|\le2Lp$, $Q\ge1/2$ and $|T|\le2Lp$.
+The long cut implies
+\[
+      B\le P/Q-1-T\le(4L^2p^2+|T||Q-1|)/Q\le16L^2p^2 .
+\]
+If $Lp>1/4$, simply use $B\le m_0 R+2L\le3L<48L^3p^2$.
+This proves~\eqref{eq:long}. All bounds apply to the relaxation, so no
+premise that the current first-layer variables are true gate values
+entered the upper bound.

@@ -1,4 +1,4 @@
-\section{Threshold Verification by Polynomial Cuts}\label{sec:pre}
+\section{Threshold Verification and Joint Cuts}\label{sec:pre}
 A network has inputs $x$ in a nonempty compact box $X\subseteq\R^d$
 with rational endpoints. Its $m$ sigmoid gates are in topological order.
 For rational affine maps $\ell_i$ and $F$, write
@@ -61,9 +61,9 @@ $U_a=e^{s_a}$. The Taylor remainder has even order $h+1$ and positive
 exponential factor. Thus every cut is valid, and it is strict on the
 true graph whenever $s_a\ne0$. We call $C(a,h)$ \emph{unary} when
 $a$ has one nonzero coordinate. A certificate for safety consists of
-finitely many cuts and a proof of emptiness of the resulting rational
-violation query. Replaying the query with an exact real-arithmetic
-procedure is one way to check it.
+finitely many cuts whose conjunction with $\ebox\land F>0$ is empty.
+A checker reconstructs each cut from $(a,h)$ and tests the resulting
+query for emptiness over the reals.
 
 \subsection{A tie at an irrational input}\label{sec:example}
 Consider the following two-layer network on $[0,1]$, shown in
@@ -92,8 +92,8 @@ and keep every coordinate fixed except $w$. Each cut involving $w$ has
 strict slack, since its exponent at this point is a nonzero integer.
 A sufficiently small increase of $w$ therefore leaves all cuts valid and
 makes $F>0$. This perturbation respects even the exact first-layer relation
-$\odds(q)=\odds(p)^2$. It also respects the formal stationarity equation
-because the derivative of $H$ at the contact is zero. No finite increase
+$\odds(q)=\odds(p)^2$. Even imposing the chain rule with $\sigma'(t)=y(1-y)$
+would leave the derivative of $F$ zero, since $H'(x_*)=0$. No finite increase
 in unary Taylor orders cures this failure.
 
 \paragraph{Four polynomial inequalities suffice.}

@@ -2,11 +2,14 @@
 \documentclass[runningheads]{llncs}
 \usepackage[T1]{fontenc}
 \usepackage{mathptmx}
-\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{amsmath,amssymb,graphicx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \usepackage[hidelinks,bookmarksdepth=2]{hyperref}
-\hypersetup{pdfauthor={Yuxiang Zhao, Tianqi Zhao, Ting Gan},pdftitle={Exact Verification of Sigmoid Networks at Zero Margin}}
+\hypersetup{pdfauthor={Yuxiang Zhao, Tianqi Zhao, Ting Gan},
+  pdftitle={Complete Verification of Sigmoid Networks by Joint Polynomial Cuts},
+  pdfsubject={Exact threshold verification of feedforward sigmoid networks},
+  pdfkeywords={sigmoid networks, verification, real arithmetic, polynomial cuts}}
 \urlstyle{same}
 \setlength{\emergencystretch}{1.1em}
 \definecolor{ink}{HTML}{183C56}
@@ -16,6 +19,7 @@
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\N}{\mathbb N}
+\newcommand{\Ttwo}{\mathsf{T}_2}
 \newcommand{\SC}{\mathrm{SC}_{\R}}
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\trd}{\operatorname{trdeg}}
@@ -25,57 +29,63 @@
 \newcommand{\un}{\mathsf{UNSAT}}
 \newcommand{\safe}{\mathsf{safe}}
 \newcommand{\unsafe}{\mathsf{unsafe}}
-\newcommand{\sgn}{\operatorname{sgn}}
-\newcommand{\Ttwo}{\mathsf T_2}
-\newcommand{\qm}{\mathcal M}
-\newcommand{\eps}{\varepsilon}
 \newcommand{\ebox}{\mathcal B}
 \newcommand{\se}{\mathsf{Sep}}
 \renewcommand{\qed}{\hfill$\square$}
 \newcommand{\ER}{\exists\mathbb R}
 \newcommand{\coER}{\mathrm{co}\text{-}\exists\mathbb R}
 \newcommand{\calD}{\mathcal D}
-\newcommand{\calB}{\mathcal B}
 \newcommand{\hF}{\widehat F}
 \newcommand{\Reach}{\mathsf{Reach}}
 \begin{document}
-\title{Exact Verification of Sigmoid Networks at Zero Margin}
-\titlerunning{Exact Verification of Sigmoid Networks at Zero Margin}
+\title{Complete Verification of Sigmoid Networks\texorpdfstring{\\}{} by Joint Polynomial Cuts}
+\titlerunning{Complete Verification of Sigmoid Networks}
 \author{Yuxiang Zhao\inst{1} \and Tianqi Zhao\inst{2} \and Ting Gan\inst{1}}
 \authorrunning{Y. Zhao, T. Zhao, and T. Gan}
 \institute{School of Computer Science, Wuhan University, Wuhan, China\\
-\email{\href{mailto:yuxiangzhao@whu.edu.cn}{yuxiangzhao@whu.edu.cn},
+\email{\normalfont\href{mailto:yuxiangzhao@whu.edu.cn}{yuxiangzhao@whu.edu.cn},
 \href{mailto:ganting@whu.edu.cn}{ganting@whu.edu.cn}}
 \and Zhongguancun Laboratory, Beijing, China\\
-\email{\href{mailto:zhaotq@zgclab.edu.cn}{zhaotq@zgclab.edu.cn}}}
+\email{\normalfont\href{mailto:zhaotq@zgclab.edu.cn}{zhaotq@zgclab.edu.cn}}}
 \maketitle
 \begin{abstract}
-Can a verifier certify that a sigmoid network never exceeds a threshold
-when it attains that threshold exactly? We study rational networks on
-compact rational boxes with a scalar affine readout. Our algorithm
-searches for a rational counterexample or a finite collection of
-polynomial inequalities on the original gates. Each inequality bounds
-the exponential of an integer combination of preactivations.
-For one hidden layer with no input skip, we prove unconditional termination.
-In this setting, strict, weak and equality reachability are each
-$\ER$-complete, and a shortest explicit rational counterexample to safety
-can require exponentially many bits. For standard layered networks,
-we reduce strict reachability at arbitrary depth to two hidden layers
-in polynomial time, preserving the violating inputs under projection.
-We then characterize completeness of the polynomial inequalities by
-the real Schanuel inequality. The converse already holds for two hidden
-layers without skip connections. The proof uses the depth reduction
-to transfer perturbations of a network at a threshold contact.
-\keywords{Neural network verification \and Reachability \and Real arithmetic}
+We study exact threshold verification for feedforward sigmoid neural
+networks with rational parameters, a scalar affine readout and a
+compact rational input box. To the best of our knowledge, we propose the first sound and
+complete verification algorithm specifically designed for sigmoid
+neural networks of arbitrary depth, with guaranteed termination
+even at zero margin.
+The algorithm returns either a rational input at which the output
+exceeds the threshold or a finite set of polynomial inequalities
+proving that no such input exists. Both answers can be checked using
+only rational polynomial constraints.
+
+At a threshold tie, single-gate Taylor bounds can admit spurious
+violations at every finite order. Our cuts relate several gates at
+once. We prove that completeness of these cuts, even for two hidden
+layers without skips, is equivalent to the real Schanuel inequality.
+It is also equivalent to the ability of the exponential field axioms
+with odd Taylor lower bounds to prove every true bounded universal
+sentence.
+
+For networks of arbitrary depth, strict, weak and equality
+reachability are each $\ER$-hard, and safety is $\coER$-hard.
+The bounds hold at every fixed positive depth. With one hidden
+layer and no skips, reachability is $\ER$-complete for all three
+comparisons and safety is $\coER$-complete.
+For layered networks, we also reduce strict reachability to two
+hidden layers in polynomial time while preserving the set of
+violating inputs under projection.
+\keywords{Neural network verification \and Polynomial cuts \and Real arithmetic}
 \end{abstract}
 \input{intro}
 \input{problem}
 \input{algorithm}
-\input{shallow}
 \input{finite}
+\input{shallow}
 \input{depth}
 \input{converse}
-\input{cost}
+\input{degree}
 \input{related}
 \input{closing}
 \clearpage
@@ -85,11 +95,12 @@ to transfer perturbations of a network at a threshold contact.
 \appendix
 \renewcommand{\theHsection}{app.\arabic{section}}
 \renewcommand{\theHsubsection}{\theHsection.\arabic{subsection}}
-\section*{Appendices}
 \input{sign}
+\input{diff}
 \input{precision}
-\input{fixed}
 \input{compiler}
-\input{proofs}
-\input{sos}
+\input{logicproof}
+\input{transport}
+\input{gadget}
+\input{cost}
 \end{document}

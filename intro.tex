@@ -1,88 +1,74 @@
 \section{Introduction}\label{sec:intro}
-A classifier should give a designated label at least as large a score
-as a competing label throughout an input box. Let $M$ be the largest
-advantage of the competitor. Any input with positive advantage refutes
-the specification. A negative upper bound proves it. If the labels tie
-at a single input and the competitor loses everywhere else, however,
-every interval $[-2^{-k},2^{-k}]$ encloses the optimum and none settles
-the question. What can a verifier return as a proof in this case?
+Consider a classifier whose predicted label must score at least as
+high as a competing label throughout an input box. Write $f(x)$ for
+the competitor's advantage and $M$ for its maximum. A single input
+with $f(x)>0$ refutes the specification. If $M<0$, a sufficiently
+accurate upper bound proves it. But what if the scores tie at exactly
+one input and the competitor loses everywhere else? An upper bound
+of $2^{-k}$ is compatible with a violation for every finite $k$.
 
-For ReLU networks, a finite choice of activation phases reduces the
-problem to linear constraints~\cite{reluplex}. A logistic sigmoid
-$\sigma(t)=e^t/(1+e^t)$ admits no finite semialgebraic graph description
-on an interval of positive length. Indeed, a semialgebraic graph of empty interior satisfies
-a nonzero polynomial relation. Such a relation would give,
-after clearing denominators, a nontrivial identity
-$\sum_j p_j(t)e^{jt}=0$. Analytic continuation and division by the
-largest exponential rule this out as $t\to+\infty$. This also excludes
-a description by existential real auxiliaries, by closure under
-projection~\cite{bpr}. A safety proof can ask for less. It only needs
-a finite relaxation that excludes the particular set of violations.
+This difficulty arises even in a network of four sigmoid gates.
+In Sect.~\ref{sec:example} the two final gates receive equal
+preactivations at $x=\log 2$. At that input, every finite collection
+of the individual Taylor bounds we study allows one output to increase
+slightly while the other stays fixed. Four inequalities suffice to
+prove safety once we allow comparisons between gates. The proof uses
+only rational coefficients, even though the maximizing input is
+irrational.
 
-\paragraph{The proof rule.}
-If $y_i=\sigma(t_i)$ then its odds $u_i=y_i/(1-y_i)$ satisfy
+\paragraph{What a finite proof must capture.}
+A ReLU verifier can split each gate into finitely many linear
+phases~\cite{reluplex}. The logistic function
+$\sigma(t)=e^t/(1+e^t)$ has no semialgebraic graph on any nontrivial
+interval. Indeed, such a graph would satisfy a nonzero polynomial
+relation~\cite{bpr}. Clearing denominators would give an identity
+$\sum_j p_j(t)e^{jt}=0$ with some $p_j$ nonzero. Analytic continuation
+and division by the largest exponential contradict this as
+$t\to+\infty$. Our verifier instead asks which consequences of the
+gate equations suffice to rule out the particular set $f>0$.
+
+For $y_i=\sigma(t_i)$, the odds $u_i=y_i/(1-y_i)$ satisfy
 \[
-                  \prod_i u_i^{a_i}=\exp(a^\top t)
-                  \qquad(a\in\Z^m).
+               \prod_i u_i^{a_i}=\exp(a^\top t)
+                     \qquad(a\in\Z^m).
 \]
-We bound the right-hand side below by an odd Taylor polynomial.
-Positive denominators turn the result into a rational polynomial
-inequality. Where $a^\top t=0$, the inequalities for $a$ and $-a$
-force an exact product identity. This can happen at just the unknown
-maximizer. Section~\ref{sec:pre} gives a four-gate example where
-four first-order cuts prove safety and every finite collection of
-single-gate cuts fails.
+An odd Taylor polynomial bounds the right side from below. Clearing
+positive denominators gives a \emph{joint polynomial cut}. When
+$a^\top t=0$, opposite directions force an exact product identity
+at any Taylor order. The relation may hold only at an unknown
+maximizer. The central question is whether finitely many directions
+and orders always suffice.
 
-\paragraph{The role of depth.}
-Verisig~\cite{verisig} used exponential substitution for one hidden layer
-and related general verification to the real exponential field.
-Wurm~\cite[extended version, Sect.~5]{wurm} asked how logistic
-reachability relates to the existential theory of the reals.
-We consider both the complexity of deciding a threshold and the
-existence of a finite proof in the gate variables. They are linked
-by the effect of varying the exponential base.
 
-\begin{table}[t]
-\caption{Results for a rational box and a scalar readout. The first three
-rows concern ordinary layered networks. The last row also allows skips.}
-\label{tab:map}
-\centering\small
-\begin{tabular}{@{}lll@{}}
-\toprule
-Hidden layers & Question & Guarantee\\
-\midrule
-One & Reach $>,\ge,=$ separately & $\ER$-complete\\
-One & Certify $M\le0$ & Finite cuts of degree $2^{O(N)}$\\
-Two & Reach $>$ & Captures arbitrary depth\\
-Any & Algorithm 1 always halts & Equivalent to $\SC$\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-With one hidden layer, changing the base scales all preactivations
-together. We show that the truth of a reachability query is stable
-under a small common scaling, even at equality. This gives two ways
-to verify a network. One encodes the base by a short existential
-formula. The other uses the geometry of scaled preactivations to
-select first-order joint cuts. Higher orders are needed only for
-individual gates. We prove matching hardness and quantify how long a
-rational counterexample can be (Sect.~\ref{sec:shallow}).
-
-At arbitrary depth, we characterize termination using the real
-Schanuel inequality $\SC$, stated in Sect.~\ref{sec:finite}.
-The forward argument finds finitely many integer relations covering
-all contacts and trades Taylor order for one fewer graph equation.
-The converse has to respect the architecture. We first give a
-polynomial-time reduction of strict reachability to two ordinary
-hidden layers (Sect.~\ref{sec:depth}). It preserves each violating
-input under projection. A second argument shows that the reduction
-also carries specially chosen perturbations through the construction.
-This yields the converse for two layers even without skips
-(Sect.~\ref{sec:converse}). None of the complexity classifications,
-the reduction, or the soundness of any answer uses $\SC$.
-
-Finally, Sect.~\ref{sec:cost} exhibits a family with input skips for
-which the optimal maximum cut degree is exactly $2^n$ with $3n+1$
-gates. This measures the cost of the proof rule. It is distinct from
-the bit length of a violating input and from the cost of checking
-the final polynomial query.
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{A sound and complete verification algorithm.}
+To the best of our knowledge, Algorithm~1 is the first verification
+algorithm designed specifically for sigmoid neural networks of
+arbitrary depth that is sound, complete and guaranteed to terminate
+even at zero margin (Theorem~\ref{thm:algorithm}). It returns either
+a rational counterexample or a finite safety certificate. The key
+to termination is Theorem~\ref{thm:exclusion}. Even when spurious
+violations approach a point where the network attains the threshold,
+finitely many joint cuts exclude all of them.
+\item \textbf{What the verifier can prove.}
+For each specification, finite cuts suffice exactly when the
+exponential field axioms with odd Taylor lower bounds prove safety.
+Globally, completeness of these cuts is equivalent to the real
+Schanuel inequality and to completeness of those axioms for bounded
+universal sentences. Two hidden layers without skips already force
+both conclusions (Sect.~\ref{sec:converse}).
+\item \textbf{Complexity and depth.}
+Strict, weak and equality reachability are $\ER$-hard at every
+positive depth, even without skips. Safety is $\coER$-hard.
+For one hidden layer without skips we prove matching upper bounds,
+answering Wurm's question~\cite{wurm} for this architecture
+(Sect.~\ref{sec:shallow}). For layered networks we reduce strict
+reachability to two hidden layers in polynomial time, preserving
+the violating inputs under projection (Sect.~\ref{sec:depth}).
+\item \textbf{The cost of a certificate.}
+For a family with $3n+1$ gates, every certificate needs a cut of
+degree at least $2^n$, and this bound is tight. Two additional
+rules give quadratic certificates for the same family
+(Sect.~\ref{sec:degree}).
+\end{enumerate}

@@ -1,32 +1,43 @@
 \section{Related Work}\label{sec:related}
-\paragraph{Decision problems.}
-Verisig~\cite[Prop.~3.1, Cor.~3.2 and Thm.~3.3]{verisig} gives
-a reduction to the real exponential field, conditional decidability
-via Macintyre and Wilkie~\cite{mw}, and an exponential substitution
-for a single hidden layer. We retain the base as a variable to treat
-rational data in the binary model. Wurm~\cite{wurm} singles out logistic reachability
-after establishing broader hardness results. We obtain hardness already for one hidden layer,
-a box and a scalar readout. The matching upper bound uses the
-absence of a direct input term in that readout. Isac et al.~\cite[Thm.~1]{isac} relate
-decidability to the real exponential field for a richer activation
-language. Our equivalence concerns a fixed proof rule.
-We state $\SC$ explicitly to expose both implications. See~\cite{scproof}
-for a recent manuscript and associated formalization.
+\paragraph{Decidability and verification in Verisig.}
+Ivanov et al.~\cite[Prop.~3.1 and Cor.~3.2]{verisig} reduce deep
+sigmoid verification to the real exponential field. Their
+decidability result follows from Macintyre and Wilkie~\cite{mw}
+and the Schanuel inequality proved in~\cite{scproof}. Composing
+the reduction with the general decision procedure covers exact
+ties as well.
 
-\paragraph{Refinement and exactness.}
-Verisig~2.0~\cite{verisig2} uses preconditioned Taylor models.
-Wu et al.~\cite{wu} refine abstractions to exclude spurious assignments,
+The algorithm implemented in Verisig follows a different route.
+It uses Flow* to overapproximate reachable sets~\cite[Sect.~4.4]{verisig}.
+Verisig~2.0 uses preconditioned Taylor models. Both tools can return
+\emph{Unknown} in closed-loop verification when the enclosure is too
+coarse~\cite[Table~2]{verisig2}. For the network threshold problem
+studied here, Algorithm~1 always terminates with a checkable
+$\safe$ or $\unsafe$ answer. Its termination proof establishes that
+a finite set of cuts suffices at zero margin.
+
+\paragraph{Complexity.}
+Isac et al.~\cite[Thm.~1]{isac} establish an equivalence of decision
+problems for a richer language of activations and specifications.
+For one hidden layer, Verisig~\cite[Thm.~3.3]{verisig} assumes
+rationality of certain exponentiated biases and box endpoints.
+Rational parameters alone do not ensure this. Stability at the base
+$e$ lets us handle binary rational data and obtain the matching
+$\ER$ upper bound for all three comparisons.
+
+\paragraph{Refinement and precision.}
+Wu et al.~\cite{wu} refine abstractions to remove spurious assignments,
 and GenBaB~\cite{genbab} branches on general nonlinearities.
-A prescribed optimization gap~\cite{taylor}, a nonzero-margin
-guarantee~\cite{ising}, or satisfiability of a weakened
-formula~\cite{delta,dreal} leaves open how to certify the tie
-in~\eqref{eq:small}. Our question concerns finite proofs at the threshold itself.
-In particular, convergence of a sequence of certified optima does
-not imply that any one finite relaxation rules out every violation.
+A prescribed optimization gap~\cite{taylor}, asymptotic
+completeness~\cite{ising} or satisfiability of a weakened
+formula~\cite{delta,dreal} can leave the tie in~\eqref{eq:small}
+unresolved. Theorem~\ref{thm:exclusion} explains why a finite
+relaxation can exclude all strict violations at such a tie.
 
-\paragraph{Proof systems.}
-Mascarenhas et al.~\cite{cpp} formalize proof rules for transcendental arithmetic. Our cuts instantiate odd Taylor axioms for
-exponential fields~\cite{kov} on combinations of preactivations.
-Finite exclusion identifies sufficient constraints. Combining them
-is a separate problem in polynomial verification~\cite{newton,stengle,putinar},
-illustrated in Appendix~\ref{app:sos}.
+\paragraph{Proof rules.}
+Kovalyov~\cite[Thm.~3.1(i)]{kov} proves completeness for universal
+formulas using one exponential $E(x)$, with $x$ unbounded.
+Our bounded result permits several arguments and nested exponentials.
+Theorem~\ref{thm:instance} also identifies which instances of the
+Taylor axioms suffice for a fixed specification. This complements
+work on formal proof rules for transcendental arithmetic~\cite{cpp}.

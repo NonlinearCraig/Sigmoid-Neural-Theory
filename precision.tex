@@ -94,7 +94,7 @@ The constants $\pi$ and $e$ occur only in the analysis.
 \paragraph{The sign test at depth one.}
 For completeness, the same geometric argument also proves termination
 of~\eqref{eq:tie} at depth one. At $M=0$ take $L$ as in the proof of
-Theorem~\ref{thm:algorithm}. On each closed face the free-coordinate
+Proposition~\ref{prop:tie}. On each closed face the free-coordinate
 stationarity equations are polynomials in $y$ alone, since the
 preactivations are affine in $x$. Apply~\eqref{eq:base} to that face
 with the additional polynomial conditions on $y$ from the second
@@ -103,3 +103,34 @@ quantifier elimination. Apply~\eqref{eq:scale} on that face, and take
 the union of the finitely many lists. A row valid on a face is used
 only in analyzing candidates on that face. Its Taylor cut is valid
 everywhere. This argument needs no uniform bound on the chosen $L$.
+
+\subsection{From quartic forms to sigmoid gates}\label{app:quartic}
+For each monomial of degree four use the polarization identity
+\[
+ \prod_{i=1}^4 t_i=\frac{1}{2^4\,4!}
+ \sum_{\epsilon\in\{\pm1\}^4}\left(\prod_i\epsilon_i\right)
+       \left(\sum_i\epsilon_i t_i\right)^4 .
+\]
+The $t_i$ may repeat. This expands each monomial into at most sixteen
+fourth powers of linear forms with coefficient norm at most four.
+For the differences $C_k$ of Sect.~\ref{sec:shallow}, repeated
+integration gives
+\[
+ C_k(v)=v^k\mathbb E\left[T^{(k)}\left(1/4+v\sum_{i=1}^k U_i\right)\right]
+\]
+with independent $U_i$ uniform on $[-1,1]$. For $k=4$ and
+$v=h\ell_j(x)$, or $k=6$ and $v=h x_i$, all arguments lie in
+$[1/8,3/8]$. Writing $p=T(t)$ gives
+\[
+ T^{(4)}=8p(1-p^2)(2-3p^2),\qquad
+ T^{(6)}=-16p(1-p^2)(45p^4-60p^2+17).
+\]
+Since $1/16<p<3/8$, we have $a_4>0$ and $-2000\le T^{(6)}\le-1$.
+The linear term in the Taylor expansion of $T^{(4)}$ averages to
+zero. Using $|\sum_{i=1}^4U_i|\le4$ bounds the fourth-difference
+error by $16000|v|^6$. The sixth difference is at most $-v^6$.
+Since
+$|\ell_j(x)|^6\le4^6\sum_{i\in\mathrm{supp}(\ell_j)}|x_i|^6$,
+each penalty dominates the corresponding error. Each summand uses
+a constant number of rational sigmoid gates because
+$T(t)=2\sigma(2t)-1$. All coefficients have polynomial bit length.

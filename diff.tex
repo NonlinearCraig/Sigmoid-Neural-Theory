@@ -1,0 +1,59 @@
+\section{Differential Independence at Bounded Tuple Length}\label{app:diff}
+We give details of the finite-length version of
+Lemma~\ref{lem:diff}. The argument uses the exponential differential
+forms studied in~\cite{kirby,scproof}. Only the length restriction is
+important for the minimal-counterexample argument.
+
+Let $k$ be the real algebraic numbers, let $L\subseteq\R$ be finitely
+generated over $k$, and let $s_1,\ldots,s_l$ be rationally independent,
+with $s_i,v_i=e^{s_i}$ in $L$. We use $\SC$ only through length $l$.
+In the vector space of K\"ahler differentials $\Omega_{L/k}$ set
+\[
+ \omega_i=\dd v_i/v_i-\dd s_i,\qquad W=\operatorname{span}_L\{\omega_i\}.
+\]
+Write $\Delta$ for all $k$-derivations of $L$ annihilating $W$ and
+$C$ for their common constant field. The chain rule $Dv_i/v_i=Ds_i$
+is imposed only for $D\in\Delta$.
+
+\paragraph{Logarithmic differentials.}
+Suppose $\sum_j b_j\dd U_j/U_j=\dd v$ in $\Omega_{L/C}$ with
+$U_j\in L^*$ and rationally independent $b_j\in C$.
+We claim that each $U_j$ belongs to $C$. Otherwise some $U_1$
+is transcendental over $C$, since all elements algebraic over $C$
+are killed by $\Delta$. Extend $z=U_1$ to a transcendence basis
+$(z,T)$ over $C$ and put $L_0=C(T)(z)$. The extension $L/L_0$ is
+finite separable. The derivative $\partial_z$ extends uniquely, and
+trace gives
+\[
+  \sum_j b_j\frac{(N_{L/L_0} U_j)'}{N_{L/L_0}U_j}
+                       =(\operatorname{Tr}_{L/L_0}v)' .
+\]
+This follows by extending the derivative to a normal closure and
+summing over embeddings. In the Laurent expansion at $z=0$, the
+right side has zero coefficient of $z^{-1}$. On the left that
+coefficient is an integer linear combination of the $b_j$ with
+first coefficient $[L:L_0]$. This contradicts their independence.
+
+\paragraph{Separating the constant part.}
+Let $c=\dim_\Q(\operatorname{span}_\Q(s_i)\cap C)$. Choose $l-c$
+entries independent modulo $C$. Their forms remain independent in
+$\Omega_{L/C}$. Otherwise take a minimal relation there, with one
+coefficient normalized to one. For $D\in\Delta$ the induced Lie
+derivative of $\omega_i$ equals $\dd(Dv_i/v_i-Ds_i)=0$.
+Differentiating the relation thus gives a shorter one unless every
+coefficient is in $C$. Express these coefficients in a rational basis
+of their span and clear denominators. We obtain the logarithmic
+identity of the preceding paragraph, with $U_j$ nontrivial integer
+monomials in the selected $v_i$. Since each $U_j$ lies in $C$,
+applying $D$ to it gives a nontrivial rational combination of the
+selected $s_i$ in $C$, a contradiction.
+
+Choose $c$ independent integer combinations of the $s_i$ lying in $C$.
+Their exponentials also lie in $C$ by the defining property of $\Delta$.
+The length-$c$ inequality yields $\trd_k C\ge c$, with the case $c=0$
+immediate. Since derivations are dual to differentials, double
+annihilation gives $\dd C\subseteq W$. Extending a transcendence basis
+in characteristic zero shows that these differentials span at least
+$c$ dimensions in the kernel of $\Omega_{L/k}\to\Omega_{L/C}$.
+Its image on $W$ has dimension at least $l-c$. Thus $\dim W=l$,
+as needed.

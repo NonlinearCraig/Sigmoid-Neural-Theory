@@ -1,206 +1,182 @@
-\section{A Converse for Two Hidden Layers Without Skips}\label{sec:converse}
+\section{What Can Finite Cuts Prove?}\label{sec:converse}
 
-Can one prove termination of this particular algorithm by exploiting
-the restricted form of network specifications alone? We give a converse
-that keeps the output scalar and affine. The construction is a reduction
-between mathematical statements. It requires no algorithm for finding a
-counterexample to $\SC$.
+For a fixed network, can we recognize the existence of a finite
+certificate in a familiar proof system? For a whole class of networks,
+which mathematical principle guarantees that certificates always
+exist? We answer the first question without using~\eqref{eq:schanuel}.
+The second question leads back to that inequality.
 
-\begin{theorem}[Characterization]\label{thm:equiv}
-The following assertions are equivalent.
+\subsection{A proof system for a single specification}
+Let $\Ttwo$ be the theory of ordered fields $K$ with an increasing
+group isomorphism $E:(K,+)\to(K_{>0},\cdot)$ and the axioms
+\[
+                 \forall s\quad E(s)\ge T_h(s)
+                     \qquad(h=1,3,5,\ldots)
+\]
+of Kovalyov~\cite[Defs.~2.16--2.17]{kov}. The intended model is
+the real field with $E=\exp$. Each cut is an instance of an axiom
+at a linear combination of gate arguments. The question is whether
+these instances capture every proof of safety in $\Ttwo$.
+
+Let $\Phi(t,u,z)$ be a rational semialgebraic violation condition
+including $u_i>0$ and rational bounds on each $t_i$. The auxiliary
+variables $z$ may be unbounded. Write
+\[
+  \mathsf{Safe}_\Phi(E)=
+  \neg\exists t,u,z\ \Bigl(\Phi(t,u,z)\land\bigwedge_i u_i=E(t_i)\Bigr).
+\]
+For a network, substitute $y_i=u_i/(1+u_i)$ in $\ebox\land F>0$
+and clear positive denominators. Bounds on $t$ follow from the
+affine rows, the input box and $0<y_i<1$.
+
+\begin{theorem}[One specification]\label{thm:instance}
+The following are equivalent for each $\Phi$.
 \begin{enumerate}
-\item The real Schanuel inequality holds.
-\item The finite exclusion assertion of Theorem~\ref{thm:exclusion} holds.
-\item Every network with $M=0$ has a finite cut certificate for $F\le0$.
-\item Item 3 holds for layered networks with two hidden layers, even if we add $\crit$ and one-sided derivative
-conditions at maximizers to the violation query.
+\item $\Ttwo\vdash\mathsf{Safe}_\Phi(E)$.
+\item Finitely many cuts $U_a\ge T_h(s_a)$ with odd $h>0$ exclude
+$\Phi$ over the reals.
+\item Finitely many two-sided bounds with integer $h\ge0$ exclude $\Phi$,
+\[
+       (h+1)!\,|U_a-T_h(s_a)|\le (1+U_a)|s_a|^{h+1}.
+\]
 \end{enumerate}
-These statements are also equivalent to termination of Algorithm~1 on all inputs, or just on layered networks with two hidden layers.
+In item~3 one may also allow rational bounds
+$t_i\le q\Rightarrow y_i\le H_q$ and $t_i\ge q\Rightarrow y_i\ge L_q$
+with $L_q\le\sigma(q)\le H_q$.
 \end{theorem}
 
-Theorems~\ref{thm:exclusion} and~\ref{thm:algorithm} give the forward
-implications. An algorithm that terminates at a tie must have obtained
-a finite certificate. We prove the difficult implication from item 4
-to item 1. First we obtain a scalar network with input skips that
-admits a positive perturbation. We then remove the skips while
-preserving the perturbation. The projection equivalence
-in~\eqref{eq:project} alone says nothing about spurious solutions.
+\begin{proof}
+Both families are valid in every model of $\Ttwo$. For item~2
+use the group law. For item~3 apply Kovalyov's single-variable
+result~\cite[Thm.~3.1(i)]{kov} to the real Taylor remainder bound
+with $U_a=\exp(s_a)$, and to the bounds at $q$ using monotonicity.
+A rational polynomial contradiction over the reals persists over
+every ordered field by passage to its real closure. Thus either
+finite certificate gives item~1.
 
-\subsection{An isolated contact from an arithmetic counterexample}
-Suppose $\SC$ fails. Choose a rationally independent witness of least length
-$t^*\in\R^l$ and put $p=(t^*,\sigma(t^*))$. The field $\Q(p)$ has
-transcendence degree $l-1$ by minimality, using the first $l-1$ entries.
-Let $P$ be rational polynomial generators of the vanishing ideal of $p$.
-Its real locus $V$ is smooth of dimension $l-1$ at $p$ and
-$T_pV=\ker \dd P(p)$. Here and below, smoothness is local. Passing to
-the real algebraic base field preserves the tangent rank by separability.
+Conversely, if every finite list from either family leaves a
+violation, compactness gives a single assignment satisfying the
+whole family in an elementary extension of the real exponential
+field. The key step is to change the exponential on this field so
+that $E(t_i)=u_i$ while preserving every odd Taylor axiom.
+Appendix~\ref{app:model} constructs the change. This gives a model
+of $\Ttwo$ refuting item~1. The construction uses no grid bounds.\qed
+\end{proof}
 
-Lemma~\ref{lem:diff} applied to the first $l-1$ coordinates uses only
-shorter tuples. Their $\dd H_i$ form a basis of the cotangent space
-of $V$ at $p$. By the inverse function theorem, in a small closed
-rational box $B$ about $p$,
-\begin{equation}
-      V\cap B\cap\Gamma_{[l-1]}=\{p\}.                          \label{eq:iso}
-\end{equation}
-In particular, the Jacobian of
-$(t,\eta)\mapsto P(t,\sigma(t+\eta e_l))$ has full column rank at
-$(t^*,0)$. Indeed, a kernel vector $(v,\xi)$ induces the tangent vector
-$(v,\operatorname{diag}(\sigma'(t^*))(v+\xi e_l))$ in $T_pV$.
-All the first $l-1$ differentials kill it. It is therefore zero,
-forcing $v=0$ and $\xi=0$.
-
-\subsection{Compiling the contact into a network}
-We first allow affine input skips and give the algebra of the gadgets
-in Appendix~\ref{app:gadget}. Auxiliary variables are new, independent
-\emph{inputs} of the constructed network. No equations on these inputs
-are part of its specification. They will be enforced at a maximizer by
-the readout itself.
-
-\paragraph{First layer.}
-Write $Y_z=\sigma(z)$ for a gate reading an input coordinate. One can
-express a multiplication as a list of affine residuals in inputs and
-first-layer outputs. For instance, for an affine value $v$ choose
-a small rational $\lambda>0$, introduce seven new inputs and use the
-differences between the two sides of
-\begin{equation}
-\begin{aligned}
- Y_a&=1/4+\lambda v,& Y_b&=1/4-\lambda v,& c&=a+b,\\
- Y_d&=1/2-3Y_c,&Y_h&=2/3,&e&=d+h,\\
- w&=(3Y_e-1)/(16\lambda^2).
-\end{aligned}                                                    \label{eq:square}
-\end{equation}
-At zero residuals $w=v^2$. The auxiliary Jacobian is triangular and
-invertible locally. Polarization gives multiplication. Compiling $P$
-in this way gives residuals $L$ in $d_0$ inputs $X$, with $L(X^*)=0$.
-
-\paragraph{A compatible perturbation.}
-Choose a $\Q$-linear functional $\ell$ on the span of the reference
-preactivations, with $\ell(t_i^*)=0$ for $i<l$ and $\ell(t_l^*)=1$.
-Extend it as more gates are introduced. In a perturbed network, a gate
-with reference preactivation $\tau$ evaluates $\sigma(t+\eta\ell(\tau))$.
-The formal $t$ is still computed by the original affine row from the
-perturbed predecessors. The additions $c=a+b$ and $e=d+h$ in
-\eqref{eq:square} are preserved in the shifted arguments by linearity.
-Consequently elimination of the auxiliary inputs gives exactly the
-perturbed polynomial map of Sect.~\ref{sec:converse}. Writing
+In particular, the finite-stage argument in Sect.~\ref{sec:algo}
+gives a direct interpretation of the safety branch without assuming
+termination on all inputs.
 \[
-       J=\partial_X L_0(X^*),\qquad b=\partial_\eta L_\eta(X^*)|_{\eta=0},
+ \text{Algorithm~1 returns $\safe$ on this network}
+ \quad\Longleftrightarrow\quad
+ \Ttwo\vdash\mathsf{Safe}_\Phi(E).
 \]
-we have $\operatorname{rank}[J\ b]=d_0+1$.
+For example, the four cuts in Sect.~\ref{sec:example} give a proof
+in $\Ttwo$ without naming $\log 2$. The equivalence concerns the
+existence of proofs. It gives no bound on the cost of translating them.
 
-\paragraph{A readout that detects the perturbation.}
-Select $d_0+1$ rows with nonzero augmented determinant. Their signed
-cofactors in the last column form a vector $c$ with
-$c^\top J=0$ and $c^\top b\ne0$, extending it by zero elsewhere.
-The cofactors are rational polynomials in first-layer values because
-$\sigma'=Y(1-Y)$. Compile them as before and add new inputs
-$h_i^\pm$ with residuals defining $Y_{h_i^\pm}=1/4\pm\mu c_i$ for
-a small rational $\mu>0$. Let $Z$ include all inputs, and $R$ all
-first-layer residuals, including $L$. The Jacobian $R_Z$ has full
-column rank by triangular elimination.
+\subsection{Completeness across all specifications}
+A \emph{bounded universal sentence} has the form
+$\forall x\in B\ \varphi(x)$ for a compact rational box $B$ and
+a quantifier-free ordered-ring formula with $E$, allowing nesting
+and strict comparisons. This is the bounded case of the question
+about universal consequences of $\Ttwo$ in~\cite[Question~5.3]{kov}.
 
-Using only second-layer gates, set
-\begin{align}
- D(h,L)&=\sigma(h+L)-\sigma(h-L),\nonumber\\
- B_0&=\sum_i\big[D(h_i^+,L_i)-D(h_i^-,L_i)\big],\nonumber\\
- Q_0&=\sum_j\big[\sigma(1+R_j)+\sigma(1-R_j)-2\sigma(1)\big],
- &F&=B_0+KQ_0 .                                               \label{eq:pen}
-\end{align}
-At the reference point $\dd B_0=2\mu c^\top\dd L$, including the
-perturbation parameter. The two shifted gates in each difference have
-identical reference arguments. Their direct shifts cancel. Moreover,
-$\dd Q_0=0$ and
-$\nabla_Z^2Q_0=2\sigma''(1)R_Z^\top R_Z\prec0$.
-Thus $F=0$, $\nabla_ZF=0$ and $\partial_\eta F\ne0$ there.
-The perturbed readout has a nonzero first variation even though
-all input derivatives vanish. A sufficiently large integer $K$
-makes the true Hessian negative definite. On a small rational box the reference input is the unique
-maximizer, in its interior. All parameters of the actual network are
-rational. Neither $\ell$ nor the reference input is a network parameter.
+\begin{theorem}[Arithmetic characterization]\label{thm:equiv}
+The following assertions are equivalent.
+\begin{enumerate}
+\item The real Schanuel inequality~\eqref{eq:schanuel} holds.
+\item Finite exclusion holds as stated in Theorem~\ref{thm:exclusion}.
+\item Every network with $M=0$ has a finite cut certificate.
+\item Item~3 holds for layered networks with two hidden layers, even
+if certificates may also use $\crit$ and one-sided derivative
+conditions at maximizers.
+\item Algorithm~1 terminates on all inputs.
+\item $\Ttwo$ proves every bounded universal sentence true in
+the real exponential field.
+\end{enumerate}
+In item~5 it suffices to require termination on layered networks
+with two hidden layers.
+\end{theorem}
 
-\paragraph{Perturbation at a contact.}
-Choose the sign of $\eta$ giving positive output at the reference input.
-Any direction $a$ tight at the reference satisfies $a^\top\tau=0$,
-hence $\sum_i a_i\ell(\tau_i)=0$. The perturbed odds still satisfy
-its exponential identity. All other fixed cuts have strict slack in
-the limit. We now apply this argument to an ordinary layered network.
+\begin{proof}
+Section~\ref{sec:finite} gives $1\Rightarrow2$. The unary bounds
+in Sect.~\ref{sec:algo} first keep the gate values away from $0$
+and $1$. Item~2 then excludes all remaining violations at a tie,
+giving item~3. Restriction gives item~4. Item~3 implies item~5
+because both nonzero margins are settled by unary bounds alone.
+Even restricted termination gives item~4 by reading off the cuts
+returned at a tie.
 
-\subsection{Transferring the perturbation through depth reduction}\label{sec:transport}
-The new gates create new integer relations. We identify a limiting
-point of the compiled graph and preserve every relation tight there.
+\emph{From exclusion to proofs ($2\Rightarrow6$).}
+Flatten the negation of a true sentence by naming each exponential
+argument $t_i$ and value $u_i$ in evaluation order. We can impose
+rational bounds on all terms in every model of $\Ttwo$.
+Arithmetic operations preserve boundedness. If $|t|\le B$, choose
+an integer $m>2B$. The first Taylor axiom gives
+$E(\pm t/m)\ge1\pm t/m\ge1/2$, hence $2^{-m}\le E(t)\le2^m$.
+The resulting violation set in $y_i=u_i/(1+u_i)$ has compact
+closure inside $0<y_i<1$ and misses the graph. Item~2 gives a
+finite exclusion. Theorem~\ref{thm:instance} proves the original
+sentence in $\Ttwo$.
 
-\paragraph{Encoding raw inputs.}
-Write the preceding network in $T=\tanh$ coordinates. A preactivation
-$\tau$ becomes $\tau/2$, and its shift becomes
-$\eta\ell(\tau/2)$ by rational linearity. Replace every raw coordinate
-$Z_j$ by $B\,T(w_j)$ for a rational $B>\|Z^*\|_\infty+1$.
-Let $w_j^*=\operatorname{arctanh}(Z_j^*/B)$ and take a small rational box around
-$w^*$ mapped inside the old box. This is possible since $Z^*$ was
-interior. The resulting network $f$ has a unique maximum zero at $w^*$.
-All raw inputs now enter through the first layer $h(w)=T(w)$.
-The remaining rows may use $h$ and any predecessors, as permitted in
-Sect.~\ref{sec:depth}. Apply that construction. The output $G$ has
-two ordinary hidden layers and maximum zero. Our reference input is
+\emph{From proofs to exclusion ($6\Rightarrow2$).}
+Enclose $\cl S$ in a rational box keeping the gate values strictly
+between zero and one. The assertion that no point of $S$ satisfies
+$y_j=(1-y_j)E(t_j)$ for every $j\in J$ is a true bounded universal
+sentence. Apply item~6 and Theorem~\ref{thm:instance}, changing
+to odds only on $J$. This yields cuts supported on $J$, even
+when $S$ is open.
+
+\emph{From two layers to the inequality ($4\Rightarrow1$).}
+Suppose a shortest independent tuple $t^*$ violates~\eqref{eq:schanuel}.
+Its algebraic relations with $\sigma(t^*)$ isolate the point locally
+once all but the last gate equation are imposed. We encode those
+relations by residuals in a rational network. A penalty with negative
+definite Hessian makes the contact a strict maximum of value zero. A second
+term distinguishes a shift of the last gate from a change of input.
+
+To see why cuts miss the shift, let $\tau_i$ be the gate arguments
+at the contact. Replace the response at gate $i$ by
+$\sigma(t_i+\eta\ell(\tau_i))$ for a common $\Q$-linear functional
+$\ell$ that selects the last tuple entry. Whenever a cut is tight,
+$a^\top\tau=0$, so the added terms cancel in $\log U_a$.
+Every other cut in a fixed finite list has strict slack at the limit.
+The readout increases for one sign of $\eta$.
+
+The projection property~\eqref{eq:project} alone concerns genuine
+violations. Appendix~\ref{app:transfer} proves that the perturbation
+survives compilation into two hidden layers without skips. For any finite
+list, a sufficiently small shift yields a maximizer passing all
+cuts and derivative tests with positive output, contradicting
+item~4.\qed
+\end{proof}
+
+This characterization concerns rule~\eqref{eq:rule} and Algorithm~1.
+It makes no claim about other decision procedures. The proof of
+item~6 uses boundedness to keep every intermediate value in a rational
+interval. The argument does not cover the unbounded question.
+
+\begin{corollary}[A fixed number of exponentials]\label{cor:length}
+For every $r\ge1$, items 1, 2 and 6 of Theorem~\ref{thm:equiv}
+remain equivalent when restricted, respectively, to tuples of length
+at most $r$, to $|J|\le r$, and to sentences with at most $r$ distinct
+exponential terms after sharing identical subterms.
+\end{corollary}
+\begin{proof}
+Section~\ref{sec:finite} never increases $|J|$, and flattening
+introduces one graph equation per distinct exponential term.
+The sentence used for $6\Rightarrow2$ uses only $|J|$ exponentials.
+For $2\Rightarrow1$, a shortest counterexample of length $l\le r$
+gives the isolated point $p$ in~\eqref{eq:iso}. In the notation of
+Appendix~\ref{app:transfer}, consider the rational semialgebraic set
 \[
-                    \xi^*=(w^*,t^*(w^*),0).
+ (t,z)\in V\cap B,\quad (t,y)\in B,\quad
+ y_i=z_i\ (i<l),\quad y_l\ne z_l .
 \]
-
-\paragraph{Shifts commute with the differences.}
-Extend $\ell$ rationally to the span of all reference preactivations,
-including the new ones. At each $T$ gate of the compiled network
-add $\eta\ell(\tau)$ to its formal argument, with $\tau$ its
-\emph{fixed} argument at $\xi^*$. Denote the resulting function by
-$G_\eta$. Use the resulting gate values with the original formal affine rows. Put $d_i=\ell(t_i^*(w^*))$.
-At the reference, $t_i,t_i+s,t_i-s$ and all arguments
-of the $i$th second-layer difference block equal $t_i^*(w^*)$.
-Thus~\eqref{eq:gates} is evaluated with centers
-$t_i+\eta d_i$ and $z_i+\eta d_i$, where $z_i$ uses the shifted
-parents. All scale generators and the last penalty have reference
-argument zero. Both output differences have reference center $U$,
-since the reference readout is zero. They use the same shift
-$\eta\ell(U)$. Consequently, uniformly for small $\eta$,
-\begin{equation}
- G_\eta=-s^5S_\eta+s^6\psi_\eta(\hF_\eta)+O(s^7),\qquad S_\eta\ge0,
-                                                               \label{eq:shift}
-\end{equation}
-where $\hF_\eta$ is the readout on shifted parents,
-$S_\eta=\sum_i J(t_i+\eta d_i,z_i+\eta d_i)$ and
-$\psi_\eta$ uses $U+\eta\ell(U)$ in place of $U$.
-It is still increasing on $[-R,R]$ and vanishes at zero.
-The uniform remainder follows from the same strip estimate as
-in Appendix~\ref{app:compiler}.
-
-Choose the sign of $\eta$ as above. At
-$w_j=w_j^*-\eta\ell(w_j^*)$, the shifted first layer supplies
-exactly $Z^*/B$. Choose $t_i=z_i$ recursively with the shifted
-parents, so $S_\eta=0$ and $\hF_\eta$ is the positive perturbed
-source value at $Z^*$. The scale $s$ can now be chosen sufficiently
-small and positive to make $G_\eta>0$.
-
-\paragraph{Locating the perturbed maximizers.}
-Let $\xi_\eta$ maximize $G_\eta$. Every limit point as $\eta\to0$
-has $s=0$, by uniform convergence and the strict upper bound
-in~\eqref{eq:sand} at $s>0$. Since $G_\eta=0$ at scale zero,
-the maximizing scales are positive. Divide~\eqref{eq:shift} first
-by $s^5$ to get $S_\eta\to0$, then by $s^6$ and use $S_\eta\ge0$
-to get $\liminf\psi_\eta(\hF_\eta)\ge0$. At a limit point all
-guesses are therefore correct and $f(w)\ge0$. Uniqueness forces
-$w=w^*$ and $t=t^*(w^*)$, so $\xi_\eta\to\xi^*$.
-The strict choice of $R$ ensures interior guesses at the limit.
-As $w^*$ is interior and the maximizing scales tend to zero through
-positive values, all maximizing inputs are eventually interior.
-
-Finally translate back to logistic gates. Each argument doubles, and
-its shift still equals $\eta\ell$ applied to its doubled reference
-argument. Writing $\tau$ for the logistic reference arguments, we have
-$\log U_a=a^\top t_{\rm formal}+\eta\ell(a^\top\tau)$.
-Every direction tight at $\xi^*$ has total shift zero, and every
-other fixed cut retains strict slack. The maximizing
-assignments satisfy formal stationarity because all shifts are
-constant in the inputs. They pass any fixed finite list for sufficiently
-small $\eta$ while giving positive output. This contradicts item~4
-and proves Theorem~\ref{thm:equiv}. \hfill$\square$
-
-The converse is specific to~\eqref{eq:rule}. It imposes no necessity
-claim on other decision procedures. Appendix~\ref{app:logic} records
-an equivalent bounded universal statement for exponential fields.
+Take $B$ small enough to keep all gate values in $(0,1)$.
+If $(t,y)$ lay on the graph, \eqref{eq:iso} would force $(t,z)=p$
+and hence $y_l=z_l$. Yet at $(t,z)=p$ every cut on $(t,y)$ is
+strict at $y=z$ by rational independence. Moving $y_l$ alone
+therefore defeats any finite list. This contradicts item~2.\qed
+\end{proof}

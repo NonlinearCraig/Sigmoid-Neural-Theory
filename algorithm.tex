@@ -1,12 +1,73 @@
-\subsection{A refinement algorithm over real closed fields}\label{sec:algo}
+\section{A Complete Verification Algorithm}\label{sec:algo}
+Algorithm~1 runs two searches. One tries to prove a strict violation at
+a rational input. The other treats each proposed violation as a model
+to be checked against the cuts. A spurious model can suggest a useful
+direction even when its input is far from a real counterexample.
 
+\begin{theorem}[Soundness, termination, and completeness]\label{thm:algorithm}
+Algorithm~1 terminates on every instance defined in
+Sect.~\ref{sec:pre}, including those with $M=0$. It decides safety
+with the following guarantees.
+\[
+\begin{array}{lll}
+\text{returns }(\safe,P)\text{ for some }P&\Longleftrightarrow&
+                       \forall x\in X,\ f(x)\le0,\\
+\text{returns }(\unsafe,q,k)\text{ for some }q,k&\Longleftrightarrow&
+                       \exists x\in X,\ f(x)>0.
+\end{array}
+\]
+In the second case $q\in X\cap\Q^d$ satisfies $f(q)>0$.
+Each answer can be checked by a single rational polynomial
+infeasibility test after reconstructing the cuts.
+\end{theorem}
 
+\subsection{Searching for a certificate or a counterexample}
 At stage $k\ge1$, let $h_k=2k-1$ and
 $D_k=\{a\in\Z^m:0<\|a\|_1\le k\}$. Write $R_k$ for $\ebox$ conjoined
 with $C(a,h_k)$ for all $a\in D_k$. The relaxation $V_k$ keeps only
 $a=\pm e_i$. We use both orientations. A single orientation would lose
 upper bounds on the odds.
 
+Take an effective dense sequence $q_1,q_2,\ldots$ of rational inputs
+in $X$, for example successive dyadic grids including endpoints.
+Use $\se(p,k)$ to return a direction in $D_k$ whose order-$h_k$ cut
+fails at the current model $p$, or $\bot$ if none exists.
+A finite search implements this specification. Appendix~\ref{sec:sep} shows how
+to group directions with like signs and test one representative per
+group. Either choice gives exact separation.
+
+\begin{figure}[htb]
+\hrule
+\smallskip
+\phantomsection\label{alg:main}\textbf{Algorithm 1}\quad Exact threshold verification on a rational box
+\smallskip\hrule\smallskip
+\begin{tabbing}
+\qquad\=\quad\=\quad\=\quad\=\kill
+1\> $P\gets\ebox$\\
+2\> \textbf{for} $k=1,2,\ldots$ \textbf{do}\\
+3\>\> \textbf{for} $j=1,\ldots,k$ \textbf{do}\\
+4\>\>\> \textbf{if} $\un(V_k\land x=q_j\land F\le0)$ \textbf{return} $(\unsafe,q_j,k)$\\
+5\>\> $P\gets P\land V_k$\\
+6\>\> \textbf{loop}\\
+7\>\>\> \textbf{if} $\un(P\land F>0)$ \textbf{return} $(\safe,P)$\\
+8\>\>\> $p\gets$ an algebraic model of $P\land F>0$\\
+9\>\>\> $a\gets\se(p,k)$\\
+10\>\>\> \textbf{if} $a=\bot$ \textbf{break} \quad\emph{advance to the next stage}\\
+11\>\>\> $P\gets P\land C(a,h_k)$
+\end{tabbing}
+\hrule
+\end{figure}
+
+
+\paragraph{Checking an answer.}
+For $(\unsafe,q,k)$ the checker verifies $q\in X\cap\Q^d$,
+reconstructs $V_k$, and tests the query on line~4. This query
+considers \emph{all} relaxed gate assignments over $q$. For
+$(\safe,P)$ the checker takes a list of directions and odd orders,
+rebuilds $P$ from $\ebox$ and those cuts, and tests the query on
+line~7. It need not replay the choices of models or cuts.
+
+\subsection{Correctness of the search}
 \begin{lemma}\label{lem:basic}
 The sets $R_k$ are nested and contain the true graph. On $V_k$ the
 maximum absolute local error $|y_i-\sigma(t_i)|$ tends uniformly to zero.
@@ -29,56 +90,64 @@ $|\sigma'|\le1/4$ and the fixed affine weights propagates it to $F$.
 \qed
 \end{proof}
 
-Take an effective dense sequence $q_1,q_2,\ldots$ of rational inputs
-in $X$, for example successive dyadic grids including endpoints.
-Use $\se(p,k)$ to return a direction in $D_k$ whose order-$h_k$ cut
-fails at the current model $p$, or $\bot$ if none exists.
-A finite search implements this specification. Appendix~\ref{sec:sep}
-gives a cheaper test in terms of the number of polynomial evaluations.
 
-\begin{figure}[tb]
-\hrule
-\smallskip
-\textbf{Algorithm 1}\quad Exact threshold verification
-\smallskip\hrule\smallskip
-\begin{tabbing}
-\qquad\=\quad\=\quad\=\quad\=\kill
-1\> $P\gets\ebox$\\
-2\> \textbf{for} $k=1,2,\ldots$ \textbf{do}\\
-3\>\> \textbf{for} $j=1,\ldots,k$ \textbf{do}\\
-4\>\>\> \textbf{if} $\un(V_k\land x=q_j\land F\le0)$ \textbf{return} $(\unsafe,q_j,k)$\\
-5\>\> $P\gets P\land V_k$\\
-6\>\> \textbf{loop}\\
-7\>\>\> \textbf{if} $\un(P\land F>0)$ \textbf{return} $(\safe,P)$\\
-8\>\>\> $p\gets$ an algebraic model of $P\land F>0$\\
-9\>\>\> $a\gets\se(p,k)$\\
-10\>\>\> \textbf{if} $a=\bot$ \textbf{break} \quad\emph{advance to the next stage}\\
-11\>\>\> $P\gets P\land C(a,h_k)$
-\end{tabbing}
-\hrule
-\end{figure}
+\begin{proof}[Theorem~\ref{thm:algorithm}]
+\emph{Soundness.}
+Throughout the search $P$ contains the entire network graph, by
+validity of~\eqref{eq:rule}. Thus line~7 can succeed only if $M\le0$.
+The exact evaluation at $q_j$ belongs to $V_k$, so line~4 can succeed
+only if $f(q_j)>0$. In particular, the algorithm never returns the
+relaxed model from line~8 as evidence of unsafety.
 
-The input test on line 4 certifies the entire fiber over $q_j$.
-For a real violation, continuity gives a rational witness with positive
-margin, and Lemma~\ref{lem:basic} eventually certifies it. A model on line 8 is used solely to find a cut. At any fixed stage
-each added cut removes the current model, and a cut already present
-cannot be violated again. Hence the loop terminates after finitely
-many additions. If it exits on line 10, the model satisfies the full
-$R_k$. If $M<0$, uniform convergence alone precludes such an exit for
-large $k$. Sections~\ref{sec:shallow} and~\ref{sec:finite} address $M=0$.
+\emph{Progress within a stage.}
+Every satisfiable rational semialgebraic query has an algebraic
+model, obtainable by CAD~\cite{bpr}. A cut added at line~11 is
+violated by this model, so it was absent from $P$. There are only
+$|D_k|$ choices. Hence every stage finishes. On leaving the inner
+loop at line~10, the current model belongs to $R_k$ and has $F>0$.
 
+\emph{Nonzero margin.}
+For $M>0$, continuity gives a relatively open subset of $X$ on
+which $f>0$. It contains some $q_j$, including when coordinates
+of the box are fixed. For large $k\ge j$, the uniform error in
+Lemma~\ref{lem:basic} is smaller than $f(q_j)$. Line~4 then succeeds.
+For $M<0$ the error eventually falls below $-M$, so even the unary
+relaxation excludes $F>0$.
 
-\paragraph{Certifying a tie.}
-We can also return the sign of $M$. Let $\crit$ require that, on
-some closed face containing $x$, every free partial derivative
-vanishes. Formal differentiation uses $\sigma'(t_i)=y_i(1-y_i)$.
-For a negative answer test $\un(R_k\land F\ge0)$. For zero, fairly
-try rational $L<0$ and samples $q\in X\cap\Q^d$ until both
-\begin{equation}
- V_k\land x=q\land F\le L,\qquad
- R_k\land\crit\land F\ge L\land F\ne0                         \label{eq:tie}
-\end{equation}
-are unsatisfiable. The first proves $M>L$. The second forces the
-maximizer to have value zero. Keep testing the positive branch
-in parallel. Appendix~\ref{sec:tie} gives the full schedule and a
-six-cut proof for~\eqref{eq:small}.
+\emph{Zero margin.}
+For $M=0$, termination is equivalent to the existence of a finite
+cut certificate. One direction follows from soundness and the form
+of line~7. Conversely, given a finite list, choose $k$ at least as
+large as every direction norm with $2k-1$ at least every order.
+Nesting implies that $R_k$ enforces the whole list. Line~10 cannot
+then be reached, so the finite inner loop must return safety.
+
+It remains to obtain this list. Fix a unary stage $k_0$ so large
+that the closure of $V_{k_0}$ lies in $0<y_i<1$ for every $i$.
+Such a stage exists by Lemma~\ref{lem:basic} and boundedness of
+the preactivations. The set
+\[
+                    S=V_{k_0}\cap\{F>0\}
+\]
+is rational semialgebraic, has compact closure, and is disjoint
+from the true graph. Theorem~\ref{thm:exclusion} gives finitely
+many cuts excluding $S$. Together with the initial unary cuts
+they form the required certificate.\qed
+\end{proof}
+
+\paragraph{How much refinement is needed?}
+For the example in~\eqref{eq:small}, the four directions have norms
+at most three and Taylor order one suffices. Thus Algorithm~1 returns
+safety by stage three, even though its order at that stage is five.
+There is no fixed support bound in general. Section~\ref{sec:degree}
+constructs a family with $3n+1$ gates where some cut must involve at
+least $n$ gates and the optimal maximum degree is exactly $2^n$.
+
+\paragraph{Recognizing equality.}
+The binary test treats a tie as safe. To distinguish a tie from
+strict safety, let $\crit$ require each input coordinate to be at
+an endpoint or have zero partial derivative of the output.
+The chain rule with $\sigma'(t_i)=y_i(1-y_i)$ makes this predicate
+polynomial. Every maximizer satisfies it. Appendix~\ref{sec:tie}
+shows how to use $\crit$ to compute the sign of $M$ with the same
+termination guarantees.

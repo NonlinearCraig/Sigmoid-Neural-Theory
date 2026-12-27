@@ -1,131 +1,89 @@
-# Exact Verification of Sigmoid Networks at Zero Margin
+# Complete Verification of Sigmoid Networks by Joint Polynomial Cuts
 
-[**Read the paper (PDF, 34 pages)**](paper.pdf) · [LaTeX source](main.tex) · [Main results](#main-results) · [Build instructions](#build-the-paper)
+[**Read the preprint (PDF, 34 pages)**](paper.pdf) · [Algorithm 1](algorithm.tex) · [LaTeX source](main.tex) · [BibTeX](citation.bib)
 
-**Yuxiang Zhao¹ · Tianqi Zhao² · Ting Gan¹**
-
-¹ School of Computer Science, Wuhan University, Wuhan, China — [yuxiangzhao@whu.edu.cn](mailto:yuxiangzhao@whu.edu.cn), [ganting@whu.edu.cn](mailto:ganting@whu.edu.cn)<br>
-² Zhongguancun Laboratory, Beijing, China — [zhaotq@zgclab.edu.cn](mailto:zhaotq@zgclab.edu.cn)
-
-Can a verifier prove that a sigmoid network never exceeds a threshold when it **attains the threshold exactly**? Write $f(x)$ for the output minus the threshold and $M=\max_{x\in X} f(x)$. Safety means $M\le 0$. At $M=0$, a sequence of intervals straddling zero can converge to the right answer without ever proving it.
-
-We give a procedure that searches for a rational violating input or a finite safety proof. **The procedure always terminates for one hidden layer with no input skip to the readout.** Two hidden layers already capture strict reachability at arbitrary depth. Even for two layers without skips, completeness of the polynomial proof rule is equivalent to the real Schanuel inequality.
-
-## Main results
-
-We study logistic sigmoid networks with rational parameters and a scalar affine readout on compact boxes with rational endpoints. Depth counts hidden layers. Unless stated otherwise, each layer reads only its predecessor and the readout uses only the final hidden layer. $N$ is the binary input size.
-
-| Question | Result | Where to look |
+| Author | Affiliation | Email |
 | --- | --- | --- |
-| How hard is reachability with one hidden layer? | Existence of an input satisfying $f(x)>0$, $f(x)\ge 0$ or $f(x)=0$ is, in each case, $\exists\mathbb R$-complete. Safety is $\mathrm{co}$-$\exists\mathbb R$-complete. | [Theorem 1, p. 6](shallow.tex) |
-| How small can a nonzero margin be? | With one layer, the minimum nonzero absolute margin for size at most $N$ is $2^{-2^{\Theta(N)}}$. A shortest explicit rational violation can require $2^{\Theta(N)}$ bits. | [§3.4, p. 8](shallow.tex) · [Proposition 2, p. 24](fixed.tex) |
-| What survives a reduction to two layers? | A polynomial-time construction preserves the entire set of strict violations under projection, hence also safety. | [Theorem 4, p. 11](depth.tex) |
-| When do finite cuts suffice at every tie? | Exactly when the real Schanuel inequality holds. The converse already holds for two layers without skips. | [Theorems 2–3, pp. 9–11](finite.tex) · [Theorem 5, p. 13](converse.tex) |
-| How costly can a safety proof be? | One family forces a cut of degree $2^n$. A separate family gives a sharp degree bound for direct sum-of-squares proofs. | [Theorem 6, p. 16](cost.tex) · [Theorem 7, p. 32](sos.tex) |
+| Yuxiang Zhao | School of Computer Science, Wuhan University, Wuhan, China | [yuxiangzhao@whu.edu.cn](mailto:yuxiangzhao@whu.edu.cn) |
+| Tianqi Zhao | Zhongguancun Laboratory, Beijing, China | [zhaotq@zgclab.edu.cn](mailto:zhaotq@zgclab.edu.cn) |
+| Ting Gan | School of Computer Science, Wuhan University, Wuhan, China | [ganting@whu.edu.cn](mailto:ganting@whu.edu.cn) |
 
-## Four cuts prove safety. Six certify an exact tie.
+We give a **sound, complete, and terminating decision procedure** for exact threshold verification of feedforward sigmoid networks of arbitrary depth. It handles skip connections and **terminates even at zero margin**, when the network attains the threshold exactly. To the best of our knowledge, this is the first algorithm designed specifically for sigmoid networks to provide all three guarantees in this setting.
 
-In the [four-gate example](problem.tex) on $[0,1]$, the network reaches zero only at $x=\log 2$. Every finite set of single-gate Taylor cuts leaves a spurious positive output, even if the first two gates are constrained exactly. The missing information is how gates vary together.
+## What the algorithm decides
 
-For a gate $y_i=\sigma(t_i)$, its odds are $u_i=y_i/(1-y_i)=e^{t_i}$. For an integer direction $a$ and odd Taylor order $h$, we use
+The network has rational parameters and a scalar affine readout. Inputs range over a compact real box $X$ with rational endpoints. Subtract the rational threshold from the output to obtain $f(x)$, and let $M=\max_{x\in X}f(x)$.
 
-$$
-\prod_i u_i^{a_i} = \exp(a^\top t)
-\;\ge\; T_h(a^\top t), \qquad T_h(s)=\sum_{j=0}^{h}\frac{s^j}{j!}.
-$$
+[Theorem 1, p. 5](algorithm.tex) guarantees that Algorithm 1 always stops with exactly one of two answers.
 
-Clearing positive denominators gives a polynomial inequality in the original gate variables. When $a^\top t=0$, the cuts for $a$ and $-a$ force an exact product identity. In the example, the preactivations $x$ and $2x$ force $u_2=u_1^2$. Four first-order cuts prove $M\le 0$. Two more, together with stationarity and endpoint conditions, prove $M=0$ without evaluating the network at the irrational maximizer.
-
-[Algorithm 1](algorithm.tex) checks rational samples and adds cuts violated by candidate solutions of the polynomial relaxation. A safety certificate consists of the cuts and a proof that the relaxed violation query is empty. The general procedure also allows skip connections. **Every answer is sound, and the algorithm terminates at any depth whenever $M\ne 0$.** The [three-way test](sign.tex) distinguishes $M<0$, $M=0$ and $M>0$. It terminates unconditionally for one ordinary hidden layer and under the real Schanuel inequality in general.
-
-<details>
-<summary>How many cuts must be evaluated at one candidate?</summary>
-
-For $m$ gates and direction radius $k$, [Proposition 1, p. 21](sign.tex) bounds the number of cut evaluations in one separation call by
-
-$$
-2(4m+1)^m\bigl(1+\lceil\log_2 k\rceil\bigr).
-$$
-
-The test groups directions by scale and sign, then selects representatives for the current candidate. The bound counts evaluations involving powers. Selecting representatives can still require visiting every integer direction in the search region.
-
-</details>
-
-## Short formulas and long counterexamples at one layer
-
-Without an input skip to the readout, a small **common scaling** of all preactivations preserves strict, weak and equality reachability. Even for equality, the witnessing input may change while the answer stays the same.
-
-- **Decision.** A [polynomial-size existential formula](precision.tex) confines the exponential base to the stable interval using arithmetic–geometric means. A [reduction from quartic positivity](shallow.tex) gives matching hardness.
-- **Certification.** One can compute a fixed list of joint directions before refinement. All multigate cuts can use Taylor order one. Only single-gate orders need to increase. Every safe instance admits a certificate with at most $2^{O(N)}$ cuts of degree at most $2^{O(N)}$. These bounds cover the cuts alone.
-
-A [five-gate family on one input](shallow.tex) attains both worst-case scales in the table. Even **a fixed finite set of rational parameters** allows the following examples, each with $O(n)$ gates and $O(n)$ nonzero connections.
-
-| Family | Positive maximum | Minimum denominator bits for one coordinate |
+| Answer | Returned if and only if | Evidence |
 | --- | --- | --- |
-| [One layer, hidden fan-in at most three](fixed.tex) | $2^{-\Theta(2^n)}$ | $\Theta(2^n)$ bits |
-| [Two layers, Appendix D.5](compiler.tex) | Below $2^{-3^n}$ | At least $3^n$ bits |
+| **SAFE** | $M\le 0$ | A finite list of joint polynomial cuts that rules out every strict violation. |
+| **UNSAFE** | $M>0$ | A rational input $q$ with $f(q)>0$ and a refinement stage $k$ certifying the violation. |
 
-Here $n$ indexes each family. The last column minimizes over all rational violations for a designated coordinate. The bounds concern explicit fractions.
+**Each answer can be checked with one polynomial infeasibility test over the reals using rational coefficients.** The checker reconstructs the cuts from the evidence. It never needs to evaluate a sigmoid or replay the search. The extension in [Proposition 2, p. 22](sign.tex) also distinguishes strict safety ($M<0$) from an exact tie ($M=0$).
 
-## What the two-layer reduction preserves
+## Why the search terminates at zero margin
 
-[Theorem 4](depth.tex) constructs one ordinary two-hidden-layer network $G$ in polynomial time. For every original input $x$,
+In the [four-gate example, §2.1](problem.tex), the output reaches zero only at $x=\log 2$. Every finite collection of single-gate Taylor cuts still permits a spurious positive output. **Four first-order cuts prove safety. Six cuts plus derivative conditions certify the exact tie.** Neither proof needs to name the irrational maximizer.
 
-$$
-f(x)>0 \quad\Longleftrightarrow\quad
-\exists(t,s)\in[-R,R]^m\times[0,2^{-20}]\quad G(x,t,s)>0.
-$$
-
-If the first layer has width $n_1$ and the source has $m$ further gates, the new widths are at most $n_1+3m+4$ and $26m+7$. The auxiliary inputs guess later preactivations and a scale. Inconsistent guesses incur a penalty. At $s=0$ the output is always zero, so even strictly safe sources become zero-margin instances. This explains why the reduction covers strict reachability and safety but does not preserve weak or equality reachability.
-
-**Open problem.** Does $M>0$ imply $M\ge 2^{-2^{p(N)}}$ for some fixed polynomial $p$ at depth two? [Appendix D.4, p. 27](compiler.tex) proves that this bound at two layers is equivalent to such a bound at arbitrary layered depth. A positive answer would establish $\exists\mathbb R$-completeness of strict reachability at arbitrary layered depth. Bounding the directions and orders needed for a two-layer zero-margin proof also remains open.
-
-## Why completeness is an arithmetic question
-
-The real Schanuel inequality says that for any $\mathbb Q$-linearly independent real tuple $t_1,\ldots,t_\ell$,
+The key is to compare several gates at once. For a logistic gate $y_i=\sigma(t_i)$, the odds $u_i=y_i/(1-y_i)$ equal $e^{t_i}$. For an integer vector $a$ and an odd Taylor order $h$, we have
 
 $$
-\operatorname{trdeg}_{\mathbb Q}\mathbb Q(t_1,\ldots,t_\ell,e^{t_1},\ldots,e^{t_\ell})\ge\ell.
+\prod_i u_i^{a_i}=\exp(a^\top t)\ge \sum_{j=0}^{h}\frac{(a^\top t)^j}{j!}.
 $$
 
-[Theorem 5](converse.tex) and [Proposition 3](proofs.tex) connect this inequality to four equivalent statements.
+Clearing positive denominators gives a polynomial cut. Where $a^\top t=0$, the opposite cuts for $a$ and $-a$ force an exact identity. For example, preactivations $x$ and $2x$ give $u_2=u_1^2$.
 
-1. **Finite exclusion.** A rational semialgebraic set disjoint from the relevant sigmoid graph can be excluded by finitely many cuts if its closure is compact and all gate values in the closure lie strictly between zero and one. The set itself may approach the graph arbitrarily closely.
-2. **Zero-margin certificates.** Every network with $M=0$ admits a finite safety proof using these cuts.
-3. **Termination.** Algorithm 1 halts on every input. Requiring this only for ordinary two-hidden-layer networks gives the same equivalence.
-4. **Bounded universal statements.** In the theory $T_2$, the exponential is an order-preserving isomorphism from addition to positive multiplication and satisfies every odd Taylor lower bound. This theory proves every true universal sentence over closed bounded rational boxes, including formulas with nested exponentials.
+For $M\ne 0$, uniform convergence of single-gate bounds suffices. At $M=0$, [Theorem 2, p. 7](finite.tex) proves that finitely many joint cuts exclude all remaining spurious violations, even when they approach a true threshold contact arbitrarily closely. This finite exclusion argument uses the real case of [Schanuel’s inequality](https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/build/main.tex). The algorithm itself searches over integer directions and odd orders using rational polynomial constraints.
 
-The [forward proof](finite.tex) covers all points of contact by finitely many integer relations. The [converse](converse.tex) transfers perturbations through the depth reduction. It still holds when the verifier adds stationarity and one-sided derivative tests. Its scope is this proof rule, with no necessity claim for other decision procedures.
+[Proposition 1, p. 21](sign.tex) also bounds the work of finding a violated cut at a candidate. For $m$ gates and direction radius $k$, at most $2(4m+1)^m(1+\lceil\log_2 k\rceil)$ cut evaluations suffice. This count excludes linear comparisons and the cost of selecting representatives.
 
-## Two different costs of a proof
+## Reachability, depth, and precision
 
-**How large must a single cut be?** A cut has total degree $\lVert a\rVert_1+h$ before eliminating variables. For each $n\ge 3$, [Theorem 6](cost.tex) constructs a two-layer network with input skips, $3n+1$ gates and a unique nondegenerate interior maximum of zero. Every finite certificate must use a direction whose first $n$ coordinates are a nonzero integer multiple of $(1,2,4,\ldots,2^{n-1})$. Raising the Taylor order cannot compensate for a fixed cap on the number of gates per cut. The optimal maximum degree in the original variables is exactly $2^n$. Allowing additional inequalities based on the log-odds function gives the same example a quadratic certificate of polynomial bit length.
+Depth counts hidden layers. The following results hold for ordinary layered networks without skips. Strict, weak, and equality reachability ask whether some input satisfies $f(x)>0$, $f(x)\ge 0$, or $f(x)=0$, respectively.
 
-**How hard is it to combine low-degree inequalities?** [Theorem 7](sos.tex) studies a separate one-layer family with $2n+6$ gates, odd $n\ge3$, penalty $\delta\ge0$ and maximum $-\varepsilon$ for $0\le\varepsilon\le1/2$. For $\delta+\varepsilon>0$, the minimum degree of a direct sum-of-squares representation in the specified quadratic module modulo a Boolean equality is
+| Architecture | Each of the three reachability problems | Safety |
+| --- | --- | --- |
+| [One hidden layer, Theorem 3, p. 9](shallow.tex) | $\exists\mathbb{R}$-complete | $\mathrm{co}$-$\exists\mathbb{R}$-complete |
+| [Every fixed depth $L\ge 1$ and unrestricted depth, Corollary 1, p. 12](shallow.tex) | $\exists\mathbb{R}$-hard | $\mathrm{co}$-$\exists\mathbb{R}$-hard |
+
+**One hidden layer.** For instances of binary size at most $N$, the smallest nonzero absolute margin is $2^{-2^{\Theta(N)}}$. A shortest explicit rational counterexample can require $2^{\Theta(N)}$ bits. On the safe side, one can fix all joint directions before refinement. First-order multigate cuts suffice alongside higher-order single-gate bounds. Both the number and the maximum degree of the cuts can be bounded by $2^{O(N)}$. [Proof and precision bounds](precision.tex)
+
+**Two hidden layers.** [Theorem 4, p. 12](depth.tex) reduces strict reachability at arbitrary layered depth to two hidden layers in polynomial time. For every original input $x$,
 
 $$
-\Theta\!\left(n+(\delta+\sqrt{\varepsilon})^{-1/2}\right).
+f(x)>0 \quad\Longleftrightarrow\quad \exists z\in Z\;\; G(x,z)>0,
 $$
 
-At $\delta=\varepsilon=0$ the network is safe, yet no such representation exists. Allowing products of different generators removes the obstruction.
+where $Z$ is a bounded auxiliary box. Projecting away $z$ recovers the entire set of violating inputs. The construction can map a strictly safe network to one with maximum zero, so the same reduction does not preserve weak or equality reachability.
 
-## Build the paper
+[Corollary 2, p. 14](depth.tex) reduces an open question to two layers. Does some fixed polynomial $p$ guarantee $M\ge 2^{-2^{p(N)}}$ whenever $M>0$? Such a bound holds at arbitrary layered depth if and only if it holds at depth two.
 
-Open [main.tex](main.tex) in Overleaf with pdfLaTeX, or run the following command from the repository root.
+## What finite certificates can prove
+
+Let $\mathsf{T}_2$ denote the theory of ordered exponential fields with odd Taylor lower bounds.
+
+- **For one specification**, [Theorem 5, p. 14](converse.tex) shows that Algorithm 1 returns a safety certificate exactly when $\mathsf{T}_2$ proves the safety formula. Finite lists of two-sided Taylor remainder bounds have the same proving power. This equivalence is independent of Schanuel’s inequality.
+- **Across all specifications**, [Theorem 6, p. 15](converse.tex) proves that the real Schanuel inequality, finite exclusion, certification at every tie, termination on every input, and completeness of $\mathsf{T}_2$ for bounded universal sentences are equivalent. [Two hidden layers without skips](transport.tex) already suffice for the converse, even with derivative conditions at maximizers.
+- **For a fixed number of exponentials**, [Corollary 3, p. 16](converse.tex) preserves the equivalence between the arithmetic inequality, finite exclusion, and bounded universal completeness when the tuple length, number of graph equations, and number of distinct exponential terms are each limited to $r$. The bounded universal result permits nested exponentials and addresses the bounded case of [Kovalyov’s Question 5.3](https://arxiv.org/abs/2612.01938).
+
+## How large must a cut be?
+
+[Theorem 7, p. 17](degree.tex) gives a two-hidden-layer family with skips and $3n+1$ gates. For every $n\ge 3$, each certificate using the original cuts must include a direction whose first $n$ entries are a nonzero integer multiple of $(1,2,4,\ldots,2^{n-1})$. Increasing the Taylor order alone cannot make up for a fixed limit on how many gates a cut may involve.
+
+The optimal maximum cut degree in the original variables is **exactly $2^n$**. With two additional rules for log-odds and paired gates, the same networks admit **quadratic certificates of polynomial bit size**. [Matching upper and lower bounds](cost.tex)
+
+## Build and cite
+
+This repository contains the theoretical paper and its proofs. [Algorithm 1](algorithm.tex) is pseudocode. The build needs no solver or dataset.
+
+Open [main.tex](main.tex) in Overleaf with pdfLaTeX, or run the following command from the repository root with TeX Live and BibTeX installed.
 
 ~~~sh
-latexmk -pdf main.tex
+latexmk -pdf -halt-on-error main.tex
 ~~~
 
-For a manual build, run pdfLaTeX, BibTeX and two further pdfLaTeX passes.
+The build produces **main.pdf**. The supplied preprint is [paper.pdf](paper.pdf). The diagram is drawn in TikZ. See the [Springer license](Springer-license.md) for the bundled LNCS class and bibliography style.
 
-~~~sh
-pdflatex -halt-on-error main.tex
-bibtex main
-pdflatex -halt-on-error main.tex
-pdflatex -halt-on-error main.tex
-~~~
-
-The build produces `main.pdf`. The [repository PDF](paper.pdf) is a copy of that output. The paper uses AMS math, PSNFSS, booktabs, TikZ and hyperref. The bundled LNCS class and bibliography style are covered by the [Springer license](Springer-license.md).
-
-This is a theoretical draft. See [related work](related.tex) and the [conclusion](closing.tex) for context, open questions, review status and the AI disclosure.
+[Download the BibTeX entry](citation.bib) · [Comparison with Verisig](related.tex) · [Open questions and AI disclosure](closing.tex)

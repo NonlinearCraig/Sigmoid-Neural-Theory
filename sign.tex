@@ -61,19 +61,44 @@ running time. One can always use the smaller of the shell bound and
 $|D_k|$, or try inexpensive directions first.
 
 \subsection{Distinguishing strict safety from a tie}\label{sec:tie}
-For a strict specification, a maximum of zero is a violation.
-The predicate $\crit$ in~\eqref{eq:tie} can be written by requiring
-for each coordinate either an endpoint or a zero formal derivative.
-Every true maximizer satisfies it, even on a lower-dimensional box.
 
-At stage $k$, keep the positive test of Algorithm~1. Return negative
-if $R_k\land F\ge0$ is unsatisfiable. Enumerate negative rational
-numbers $L$ and samples $q\in X\cap\Q^d$ fairly, retrying all earlier pairs.
-Return zero if both queries in~\eqref{eq:tie} are unsatisfiable for one pair.
-The first test forces $f(q)>L$, so the maximum must occur above $L$.
-The second forces every such maximum to equal zero. The first query
-must omit $\crit$ since $q$ need not be stationary. Full-stage queries
-can use the same finite separation loop with their respective predicates.
+For a strict specification $f<0$, a maximum of zero is a violation.
+At stage $k$ retain the positive test on line~4 of Algorithm~1 and
+return negative if $R_k\land F\ge0$ is unsatisfiable. Enumerate pairs
+$(q,L)$ with $q\in X\cap\Q^d$ and $L\in\Q_{<0}$, testing the first
+$k$ pairs at stage $k$. Return zero if both
+\begin{equation}
+ V_k\land x=q\land F\le L,\qquad
+ R_k\land\crit\land F\ge L\land F\ne0                         \label{eq:tie}
+\end{equation}
+are unsatisfiable for the same pair. Use these three tests in place
+of the binary stopping rule. The full-stage queries can each use the
+finite separation loop with their respective predicates.
+
+\begin{proposition}\label{prop:tie}
+The sign test terminates on every input and returns the sign of
+$M$. For one hidden layer without skips, the proof uses only the
+common scaling argument of Sect.~\ref{sec:shallow} in place of
+finite exclusion.
+\end{proposition}
+\begin{proof}
+The first query in~\eqref{eq:tie} proves $M\ge f(q)>L$. The second
+forces every maximizer to have value zero. We omit $\crit$ in the
+first query since $q$ need not be stationary. For $M\ne0$, the
+proof of Theorem~\ref{thm:algorithm} applies.
+
+At $M=0$, consider the true stationary points on each closed face
+of the box, using derivatives only in free coordinates. They form a
+compact semianalytic set. It has finitely many connected analytic
+strata~\cite{bm}. On each such stratum the derivative along any path
+is zero, so there are only finitely many stationary values over all
+faces. Choose a rational $L<0$ above every negative stationary value,
+then a rational $q$ with $f(q)>L$. Uniform convergence eventually
+settles the first query. Theorem~\ref{thm:exclusion} settles the
+second after the initial unary bounds keep all gate values away
+from zero and one. For the one-layer case, Appendix~\ref{app:precision}
+gives a direct argument for the second query.\qed
+\end{proof}
 
 \paragraph{Returning to the irrational tie.}
 In~\eqref{eq:tie} we may strengthen $\crit$ by requiring at a lower

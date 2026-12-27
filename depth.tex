@@ -1,7 +1,7 @@
 \section{Reducing Strict Reachability to Two Hidden Layers}\label{sec:depth}
-We next ask how much depth the strict query needs. The construction
-will also let us transfer the obstruction to finite proofs in
-Sect.~\ref{sec:converse}.
+How many layers are needed to express a strict reachability query?
+We show that two suffice. Preserving each violating input will let
+us track perturbations through the reduction in Sect.~\ref{sec:converse}.
 
 \begin{theorem}[Projection of violations]\label{thm:depth}
 Given a layered network $f$ of first width $n_1$ with $m$ further gates,
@@ -86,4 +86,16 @@ are polynomial-time equivalent. The same holds for safety by taking
 complements. Yet $G(x,t,0)=0$ for every $x,t$. Even a strictly safe
 source network becomes a zero-margin instance. This rules out using
 this construction directly for weak or equality reachability.
-Appendix~\ref{app:scale} quantifies the positive maximum after reduction.
+
+\begin{corollary}[Positive margins]\label{cor:gap}
+The bound $M>0\Rightarrow M\ge 2^{-2^{p(N)}}$ holds for some
+polynomial $p$ on all layered networks if and only if it holds
+for some polynomial on those with two hidden layers.
+\end{corollary}
+\begin{proof}
+Restriction gives one direction. For $M>0$ let $H=\max G>0$.
+At a maximizer, \eqref{eq:sand} and $0<\psi'\le1$ give
+$s<4\psi(M)/D\le4M/D$. Thus $H\le(4/D)^6 M^7$.
+A lower bound for $H$ transfers to $M$ by taking seventh roots,
+since the size of $G$ is polynomial in $N$.\qed
+\end{proof}

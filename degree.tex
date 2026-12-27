@@ -1,0 +1,59 @@
+\section{How Large Must a Joint Cut Be?}\label{sec:degree}
+
+Restricting directions to a fixed number of gates can destroy
+completeness, regardless of the Taylor order.
+Measure the degree of a certificate here by the maximum total degree
+of a cut~\eqref{eq:rule} as written in independent $t,y$ variables,
+before using the affine equations or introducing product variables.
+It equals $\|a\|_1+h$. This measure excludes the subsequent cost of
+proving polynomial infeasibility. We minimize over arbitrary finite
+certificates. Algorithm~1 can use a higher degree because its schedule
+increases the direction radius and Taylor order together.
+
+\begin{theorem}[Sharp cut degree]\label{thm:degree}
+For every $n\ge3$ there is a rational two-hidden-layer network with skips, $3n+1$
+gates and $O(n^2)$ parameter bits. Its maximum is zero, attained at
+a unique nondegenerate interior point. Every finite safety certificate
+contains a direction restricting on the first $n$ gates to a nonzero
+integer multiple of $(2^{i-1})_{i=1}^n$. The minimum possible maximum cut degree is
+exactly $2^n$. If the two rules below are admitted as primitives,
+the same family has degree-two certificates of polynomial bit size.
+\end{theorem}
+
+\paragraph{Why a long direction is necessary.}
+Write $a_i=2^{i-1}$. We choose rational first-layer values $r_i$
+so that the only integer relations among $x_i^*=\log\odds(r_i)$
+are multiples of $a$. For example, at $n=3$ choose odds
+$4,9/2,1/3$. Cancelling powers of $2$ and $3$ forces
+$b_2=2b_1$ and $b_3=2b_2$. Appendix~\ref{sec:cost} extends this
+construction to $n$ gates. Perturbing one gate at $x^*$ raises the
+output while preserving every tight cut that ignores the first
+layer. Every finite proof must therefore use a cut of degree at least
+$\|a\|_1+1=2^n$. The appendix gives a matching certificate.
+
+\paragraph{What changes with two additional rules.}
+The first layer has
+$y_i=\sigma(x_i)$ on $[-R,R]^n$. Put $v_i=y_i-r_i$,
+$d=2^{-2R-2}$, $z_i^\pm=\sigma(2\pm v_i)$ and $c=\sigma(2)$.
+For $K=128\max_i a_i/d^3$ the readout is
+\[
+ B=a^\top x-\sum_i\frac{a_i v_i}{r_i(1-r_i)},\qquad
+ F=B+K\sum_i(z_i^++z_i^--2c).
+\]
+The two new rules authorize the inequalities
+\[
+ G=d^{-2}\sum_i a_i v_i^2-B\ge0,\qquad
+ G_i=2c-z_i^+-z_i^--v_i^2/128\ge0 .
+\]
+For the first rule, $g(y)=\log\odds(y)$ has $|g''|\le2/d^2$
+on $[d,1-d]$, which contains $r_i$ and all true $y_i$.
+Expand $g(y_i)=x_i$ at $r_i$ and use $\sum_i a_i g(r_i)=0$.
+This last identity is checked by cancelling prime exponents.
+The second rule follows from the paired-gate estimate~\eqref{eq:pair}.
+The certificate is the identity
+\[
+       -F=G+K\sum_i G_i+\sum_i(K/128-a_i/d^2)v_i^2 .
+\]
+All multipliers are nonnegative and have polynomial bit length.
+Here degree counts the inequalities supplied to the polynomial
+checker. The validity proofs of the two extra rules are separate.

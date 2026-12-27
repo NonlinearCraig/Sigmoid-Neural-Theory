@@ -1,0 +1,100 @@
+\section{A Model from a Failure of Finite Exclusion}\label{app:model}
+We prove the remaining implication in Theorem~\ref{thm:instance}.
+Fix either the odd lower bounds or the two-sided bounds without
+grids. Suppose each finite subfamily is compatible with $\Phi$ over
+the reals. By compactness, adjoining constants for the unknowns to
+the elementary diagram of the real exponential field gives an
+elementary extension $K$ with a single tuple $(t,u,z)$ satisfying
+$\Phi$ and the entire family. Write $\exp,\log$ for the inherited
+functions. We will retain the ordered field and replace $\exp$.
+Call an element finite if its absolute value has a standard integer
+bound. Write $\mathfrak m$ for the infinitesimals, elements smaller
+in absolute value than every positive standard rational. Every finite
+element has a real standard part by completeness of $\R$.
+
+\paragraph{The discrepancy on the given arguments.}
+Set $V=\operatorname{span}_{\Q}\{t_1,\ldots,t_m\}$. A rational
+linear map $L:V\to K$ is specified by
+$L(t_i)=\log u_i-t_i$. Indeed, $s_a=0$ forces $U_a=1$ for either
+family, using both $a$ and $-a$ in the one-sided case. Clear
+denominators in a rational relation to obtain well-definedness.
+We claim that
+\begin{equation}
+ L(V)\subseteq\mathfrak m,\qquad
+ \frac{L(s)}{s^j}\in\mathfrak m
+ \quad(0\ne s\in V\cap\mathfrak m,\ j=1,2,\ldots).
+ \label{eq:flat}
+\end{equation}
+It suffices to consider $s=s_a$, since $V$ consists of rational
+multiples of such elements and zero. All these arguments are finite
+by the bounds in $\Phi$.
+
+For the one-sided family, take odd orders $h$ sufficiently large
+that $T_h(-s)$ has positive standard part. Then
+\[
+                   T_h(s)\le U_a\le1/T_h(-s).
+\]
+The standard parts of the endpoints converge to the same positive
+real number $\exp(\operatorname{st}s)$. For the two-sided family put
+$\epsilon_h=|s|^{h+1}/(h+1)!$. Its standard part tends to zero.
+Once $\epsilon_h<1/2$, the bound
+$(1-\epsilon_h)U_a\le T_h(s)+\epsilon_h$ gives finiteness of $U_a$.
+Letting the order grow in the two-sided estimates gives the same
+standard part as before. Taking logarithms proves $L(s)\in\mathfrak m$.
+
+For nonzero infinitesimal $s$ and any fixed odd $h$, Taylor's
+estimate gives $U_a-\exp(s)=O(|s|^{h+1})$ for either family. In
+the first case both endpoints satisfy the estimate since
+$T_h(-s)$ is near one. The logarithm is Lipschitz near one, so
+$h\ge j$ gives the second part of~\eqref{eq:flat}.
+
+\paragraph{Extending the map to the field.}
+Choose a rational basis $d_1,\ldots,d_r$ of $V$ in decreasing
+order of magnitude, grouping elements whose absolute ratios are
+finite with finite reciprocals. To construct the first group in a
+nonzero remaining subspace $W$, take a largest element $d$ in
+absolute value of any finite basis of $W$. Every element of $W$
+is a finite multiple of $d$. Choose a basis of a complement of
+$W\cap d\mathfrak m$ in $W$ and then recurse on
+$W\cap d\mathfrak m$. All members of the complement basis have
+the magnitude of $d$.
+
+The $i$th coordinate functional on $V$ vanishes on
+$V\cap d_i\mathfrak m$. It therefore induces a functional on the
+image of $V$ in $K/(d_i\mathfrak m)$. Extend it by rational
+linearity on this quotient and pull back to $\ell_i:K\to\Q$.
+Define
+\[
+                      A(x)=\sum_{i=1}^r\ell_i(x)L(d_i).
+\]
+Then $A|_V=L$ and $A(K)\subseteq\mathfrak m$. When
+$\ell_i(x)\ne0$, we have $|d_i|\le C|x|$ for some standard $C$.
+For nonzero infinitesimal $x$, each contributing $d_i$ is thus
+infinitesimal. Applying~\eqref{eq:flat} to each term shows that
+$A(x)/x^j\in\mathfrak m$ for every standard $j\ge1$.
+
+In addition $L(d_i)\in d_i\mathfrak m$, including for
+noninfinitesimal $d_i$. Hence $\ell_k(L(d_i))$ vanishes unless
+$d_k$ has strictly smaller magnitude than $d_i$. Successive
+applications of $A$ move to strictly later groups, so $A^{r+1}=0$.
+This also holds for the empty basis.
+
+\paragraph{Checking the axioms.}
+The map $I+A$ is invertible by the finite geometric series. It
+preserves signs since $A(x)$ is infinitesimal and, for nonzero
+infinitesimal $x$, so is $A(x)/x$. Consequently
+\[
+                       E(x)=\exp(x+A(x))
+\]
+is an increasing group isomorphism and $E(t_i)=u_i$. Fix any
+standard odd $h>0$. At a finite argument with nonzero standard
+part, $\exp(x)-T_h(x)$ has positive standard part. At a nonzero
+infinitesimal, the ratio of this difference to $x^{h+1}$ has
+standard part $1/(h+1)!$, whereas the ratio of
+$E(x)-\exp(x)$ to $x^{h+1}$ is infinitesimal. At zero equality
+holds. For negative infinite $x$, $T_h(x)<0$. For positive
+infinite $x$, $E(x)\ge\exp(x-1)>T_h(x)$ by transfer of eventual
+exponential domination. This verifies every axiom. The tuple still
+satisfies $\Phi$ in the unchanged ordered field, so
+$(K,E)$ is a model of $\Ttwo$ refuting $\mathsf{Safe}_\Phi(E)$.
+\hfill$\square$

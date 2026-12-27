@@ -1,22 +1,14 @@
 \section{Why Finite Refinement Suffices at Zero Margin}\label{sec:finite}
 
-For a deeper network, changing the exponential base also changes the
-inputs of later layers. We replace the polytope argument of
-Sect.~\ref{sec:shallow} by a local analysis of the points where a
-strict violation can approach the graph.
-
-Write $\SC$ for the following real form of Schanuel's inequality.
-For every $\Q$-linearly independent tuple $(s_1,\ldots,s_l)$ in $\R$,
-\[
-       \trd_{\Q}\Q(s_1,\ldots,s_l,e^{s_1},\ldots,e^{s_l})\ge l .
-\]
-Here transcendence degree is the maximum number of algebraically
-independent elements. We first state the result for a set of candidate
-assignments. It is important that this set can be open on part of its
-boundary.
+When $M=0$, relaxed violations can converge to genuine graph points
+with $F=0$. At such a point the verifier must exploit inequalities
+that are tight. The next theorem applies to the set $S$ in the proof
+of Theorem~\ref{thm:algorithm}. We state it for an arbitrary subset
+$J$ of the graph equations so that we can drop one equation at a time.
+The set $S$ itself need not be closed.
 
 \begin{theorem}[Finite exclusion]\label{thm:exclusion}
-Assume $\SC$. Let $S$ be rational semialgebraic, with coordinates
+Let $S$ be rational semialgebraic, with coordinates
 $(t,y)$ and possibly further real coordinates. Suppose $\cl S$ is
 compact and contained in $0<y_i<1$ for all indexed gates. If
 $S\cap\Gamma_J=\varnothing$, finitely many cuts~\eqref{eq:rule}
@@ -32,7 +24,21 @@ $S$ approaching those contacts.
 
 \subsection{Finding the directions}
 
-We use a differential consequence of $\SC$. Let $k$ be the real
+The arithmetic result we use is the real case of Schanuel's
+inequality, proved over the complex numbers in~\cite{scproof}.
+We denote the following statement by $\SC$. For every
+$\Q$-linearly independent tuple $s_1,\ldots,s_l\in\R$,
+\begin{equation}
+ \trd_{\Q}\Q(s_1,\ldots,s_l,e^{s_1},\ldots,e^{s_l})\ge l .
+ \label{eq:schanuel}
+\end{equation}
+In other words, at least $l$ of the $2l$ numbers are algebraically
+independent over $\Q$. The proof uses this result to locate the
+integer relations needed at a contact. The verifier itself never
+tests algebraic independence or evaluates an exponential.
+
+We need a differential consequence of~\eqref{eq:schanuel}.
+Let $k$ be the real
 algebraic numbers. The algebraic locus of a tuple $p$ over $k$ is the
 zero set of all $k$-polynomials vanishing at $p$. It is smooth at its
 generic point $p$ in characteristic zero. In the following lemma one
@@ -154,26 +160,9 @@ cover nor $\theta$ needs to be computed by the algorithm.
 \qed
 \end{proof}
 
-\begin{theorem}[Exact verification]\label{thm:algorithm}
-Under $\SC$, Algorithm~1 terminates on every network in
-Sect.~\ref{sec:pre}. The extension in~\eqref{eq:tie} terminates
-and returns the sign of $M$. Every answer is sound independently of $\SC$.
-\end{theorem}
-\begin{proof}
-A finite initial unary stage confines the gate values to a compact
-subinterval of $(0,1)$, by Lemma~\ref{lem:basic}. For $M\le0$, take
-$S$ to be the assignments at this stage with $F>0$. Apply
-Theorem~\ref{thm:exclusion} to all gates. By nesting, some stage includes
-or implies all required cuts. The separation loop cannot exit with a
-model at that stage. The strict cases were proved in Sect.~\ref{sec:algo}.
 
-For the three-way test, the true stationary points on each closed face
-form a compact semianalytic set. On each connected smooth stratum the
-derivative along any path is zero. Hence there are only finitely many
-stationary values, even if there are infinitely many stationary points.
-When $M=0$, choose a rational $L<0$ above all negative stationary values
-and then a rational input $q$ with $f(q)>L$. Uniform convergence proves
-the first test of~\eqref{eq:tie} eventually. Finite exclusion applies to
-the second after the same initial trimming. Both tests then succeed.
-\qed
-\end{proof}
+Applying the theorem to all $m$ gates completes the zero-margin
+argument. In fact, for a given network the proof uses $\SC$ only
+for tuples of length at most $m$. The next section identifies a
+class where one can find suitable directions directly from the
+affine equations.
