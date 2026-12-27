@@ -1,5 +1,7 @@
 # Exact Verification of Sigmoid Networks at Zero Margin
 
+**Yuxiang Zhao, Tianqi Zhao, and Ting Gan**
+
 [**Read the paper (PDF)**](paper.pdf) · [LaTeX source](main.tex) · [Four-gate example](problem.tex) · [Verification algorithm](algorithm.tex) · [Build instructions](#build-the-paper)
 
 Can a classifier ever give a competing label a higher score than the designated label? Let $f(x)$ be the competitor's advantage. Safety means $M=\max_{x\in X} f(x)\le 0$. If the labels tie at just one input, then $M=0$. Even arbitrarily narrow bounds that straddle zero leave the question open.
