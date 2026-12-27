@@ -86,4 +86,4 @@ latexmk -pdf -halt-on-error main.tex
 
 The build produces **main.pdf**. The supplied preprint is [paper.pdf](paper.pdf). The diagram is drawn in TikZ. See the [Springer license](Springer-license.md) for the bundled LNCS class and bibliography style.
 
-[Download the BibTeX entry](citation.bib) · [Comparison with Verisig](related.tex) · [Open questions and AI disclosure](closing.tex)
+[Download the BibTeX entry](citation.bib) · [Comparison with Verisig](related.tex) · [Open questions](closing.tex)
