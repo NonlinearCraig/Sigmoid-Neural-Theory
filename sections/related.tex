@@ -1,20 +1,15 @@
 \section{Related Work}\label{sec:related}
 \paragraph{Decidability and verification in Verisig.}
 Ivanov et al.~\cite[Prop.~3.1 and Cor.~3.2]{verisig} reduce deep
-sigmoid verification to the real exponential field. Their
-decidability result follows from Macintyre and Wilkie~\cite{mw}
-and the Schanuel inequality proved in~\cite{scproof}. Composing
-the reduction with the general decision procedure covers exact
-ties as well.
+sigmoid verification to the real exponential field. Combined with
+Macintyre and Wilkie~\cite{mw}, this gives decidability under Schanuel's
+conjecture, including ties. The arithmetic input is given in~\cite{scproof}.
 
-The algorithm implemented in Verisig follows a different route.
-It uses Flow* to overapproximate reachable sets~\cite[Sect.~4.4]{verisig}.
-Verisig~2.0 uses preconditioned Taylor models. Both tools can return
-\emph{Unknown} in closed-loop verification when the enclosure is too
-coarse~\cite[Table~2]{verisig2}. For the network threshold problem
-studied here, Algorithm~1 always terminates with a checkable
-$\safe$ or $\unsafe$ answer. Its termination proof establishes that
-a finite set of cuts suffices at zero margin.
+Verisig uses Flow*~\cite[Sect.~4.4]{verisig} and Verisig~2.0 uses
+preconditioned Taylor models. Coarse enclosures can yield
+\emph{Unknown} in closed-loop verification~\cite[Table~2]{verisig2}.
+For our network threshold problem, Algorithm~1 terminates under
+$\SC$ with a checkable answer even at zero margin.
 
 \paragraph{Complexity.}
 Isac et al.~\cite[Thm.~1]{isac} establish an equivalence of decision
@@ -33,6 +28,14 @@ completeness~\cite{ising} or satisfiability of a weakened
 formula~\cite{delta,dreal} can leave the tie in~\eqref{eq:small}
 unresolved. Theorem~\ref{thm:exclusion} explains why a finite
 relaxation can exclude all strict violations at such a tie.
+
+\paragraph{Exact zero tests.}
+Regular exponential systems occur in the decidability arguments of
+Macintyre and Wilkie~\cite{mw} and their presentation by Servi~\cite{servi}.
+Main Theorem~\ref{thm:zero} uses the passage from recursively enumerable
+existential truth to full decidability~\cite[Thm.~4.6.8 and Cor.~4.6.9]{servi}.
+The network construction encodes a regular-root test by one strongly
+concave safety query.
 
 \paragraph{Proof rules.}
 Kovalyov~\cite[Thm.~3.1(i)]{kov} proves completeness for universal

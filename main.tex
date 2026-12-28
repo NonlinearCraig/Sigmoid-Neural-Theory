@@ -1,20 +1,51 @@
-% Compile with pdfLaTeX, BibTeX, pdfLaTeX, pdfLaTeX.
-\documentclass[runningheads]{llncs}
+% !TeX program = pdflatex
+% Build from the repository root with latexmk -pdf main.tex.
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{mathptmx}
-\usepackage{amsmath,amssymb,graphicx}
-\usepackage{tikz}
+\usepackage{lmodern}
+\usepackage[margin=28mm,top=27mm,bottom=28mm,headheight=15pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,graphicx,booktabs,enumitem}
+\usepackage{microtype,xcolor,fancyhdr,titlesec,tikz}
 \usetikzlibrary{arrows.meta}
-\usepackage[hidelinks,bookmarksdepth=2]{hyperref}
-\hypersetup{pdfauthor={Yuxiang Zhao, Tianqi Zhao, Ting Gan},
-  pdftitle={Complete Verification of Sigmoid Networks by Joint Polynomial Cuts},
-  pdfsubject={Exact threshold verification of feedforward sigmoid networks},
-  pdfkeywords={sigmoid networks, verification, real arithmetic, polynomial cuts}}
-\urlstyle{same}
-\setlength{\emergencystretch}{1.1em}
-\definecolor{ink}{HTML}{183C56}
-\definecolor{accent}{HTML}{006B65}
+\usepackage[unicode,colorlinks=true,bookmarksnumbered=true,bookmarksdepth=2]{hyperref}
+\definecolor{ink}{HTML}{182F49}
+\definecolor{accent}{HTML}{146761}
+\definecolor{slate}{HTML}{486079}
 \definecolor{pale}{HTML}{EEF6F6}
+\hypersetup{allcolors=accent,pdfauthor={Yuxiang Zhao, Tianqi Zhao, Ting Gan},
+ pdftitle={The Decidability, Computational Complexity, and Complete Verification of Sigmoid Neural Networks},
+ pdfsubject={Exact threshold verification on compact rational boxes},
+ pdfkeywords={sigmoid networks, decidability, Schanuel, real arithmetic, computational complexity}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Verification of Sigmoid Neural Networks}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}Y. Zhao, T. Zhao and T. Gan}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{accent}\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{3ex plus .5ex minus .3ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{2.3ex plus .4ex minus .2ex}{.9ex}
+\titlespacing*{\paragraph}{0pt}{1.7ex plus .3ex}{.55em}
+\setlist{itemsep=.22em,topsep=.35em,parsep=0pt,leftmargin=*}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{.12em}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{maintheorem}[theorem]{Main Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conjecture}{Conjecture}
+\newcommand{\Gap}{\mathsf{Gap}}
+\newcommand{\Reg}{\mathsf{RegZero}}
+\newcommand{\pos}[1]{(#1)_+}
+\setcounter{tocdepth}{1}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\Z}{\mathbb Z}
@@ -31,76 +62,42 @@
 \newcommand{\unsafe}{\mathsf{unsafe}}
 \newcommand{\ebox}{\mathcal B}
 \newcommand{\se}{\mathsf{Sep}}
-\renewcommand{\qed}{\hfill$\square$}
 \newcommand{\ER}{\exists\mathbb R}
 \newcommand{\coER}{\mathrm{co}\text{-}\exists\mathbb R}
 \newcommand{\calD}{\mathcal D}
 \newcommand{\hF}{\widehat F}
 \newcommand{\Reach}{\mathsf{Reach}}
 \begin{document}
-\title{Complete Verification of Sigmoid Networks\texorpdfstring{\\}{} by Joint Polynomial Cuts}
-\titlerunning{Complete Verification of Sigmoid Networks}
-\author{Yuxiang Zhao\inst{1} \and Tianqi Zhao\inst{2} \and Ting Gan\inst{1}}
-\authorrunning{Y. Zhao, T. Zhao, and T. Gan}
-\institute{School of Computer Science, Wuhan University, Wuhan, China\\
-\email{\normalfont\href{mailto:yuxiangzhao@whu.edu.cn}{yuxiangzhao@whu.edu.cn},
-\href{mailto:ganting@whu.edu.cn}{ganting@whu.edu.cn}}
-\and Zhongguancun Laboratory, Beijing, China\\
-\email{\normalfont\href{mailto:zhaotq@zgclab.edu.cn}{zhaotq@zgclab.edu.cn}}}
-\maketitle
-\begin{abstract}
-We study exact threshold verification for feedforward sigmoid neural
-networks with rational parameters, a scalar affine readout and a
-compact rational input box. To the best of our knowledge, we propose the first sound and
-complete verification algorithm specifically designed for sigmoid
-neural networks of arbitrary depth, with guaranteed termination
-even at zero margin.
-The algorithm returns either a rational input at which the output
-exceeds the threshold or a finite set of polynomial inequalities
-proving that no such input exists. Both answers can be checked using
-only rational polynomial constraints.
-
-At a threshold tie, single-gate Taylor bounds can admit spurious
-violations at every finite order. Our cuts relate several gates at
-once. We prove that completeness of these cuts, even for two hidden
-layers without skips, is equivalent to the real Schanuel inequality.
-It is also equivalent to the ability of the exponential field axioms
-with odd Taylor lower bounds to prove every true bounded universal
-sentence.
-
-For networks of arbitrary depth, strict, weak and equality
-reachability are each $\ER$-hard, and safety is $\coER$-hard.
-The bounds hold at every fixed positive depth. With one hidden
-layer and no skips, reachability is $\ER$-complete for all three
-comparisons and safety is $\coER$-complete.
-For layered networks, we also reduce strict reachability to two
-hidden layers in polynomial time while preserving the set of
-violating inputs under projection.
-\keywords{Neural network verification \and Polynomial cuts \and Real arithmetic}
-\end{abstract}
-\input{intro}
-\input{problem}
-\input{algorithm}
-\input{finite}
-\input{shallow}
-\input{depth}
-\input{converse}
-\input{degree}
-\input{related}
-\input{closing}
+\input{sections/front}
+\input{sections/intro}
+\input{sections/problem}
+\input{sections/algorithm}
+\input{sections/finite}
+\input{sections/depth}
+\input{sections/converse}
+\input{sections/degree}
+\input{sections/zero}
+\input{sections/shallow}
+\input{sections/affine}
+\input{sections/gap}
+\input{sections/rank}
+\input{sections/related}
+\input{sections/closing}
 \clearpage
-\bibliographystyle{splncs04}
+\phantomsection\addcontentsline{toc}{section}{References}
+\bibliographystyle{plain}
 \bibliography{references}
 \clearpage
 \appendix
 \renewcommand{\theHsection}{app.\arabic{section}}
 \renewcommand{\theHsubsection}{\theHsection.\arabic{subsection}}
-\input{sign}
-\input{diff}
-\input{precision}
-\input{compiler}
-\input{logicproof}
-\input{transport}
-\input{gadget}
-\input{cost}
+\input{appendices/sign}
+\input{appendices/diff}
+\input{appendices/compiler}
+\input{appendices/logicproof}
+\input{appendices/transport}
+\input{appendices/gadget}
+\input{appendices/cost}
+\input{appendices/precision}
+\input{appendices/oneexp}
 \end{document}

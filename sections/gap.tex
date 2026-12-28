@@ -1,0 +1,167 @@
+\section{Positive Gaps and a Single Algebraic Query}\label{sec:gap}
+A complete search can stop when it discovers a proof. A different
+possibility is to know in advance how small a positive value can be.
+This requires information on only one side of the threshold.
+
+\begin{conjecture}[Doubly exponential positive gap]\label{conj:gap}
+There is an effective nonnegative integer-valued polynomial $p$
+such that for every list of rational affine forms of binary length $N$,
+\[
+              H(A)>0\quad\Longrightarrow\quad H(A)\ge2^{-2^{p(N)}}.
+\]
+\end{conjecture}
+
+\subsection{Equivalent families of objectives}
+For a family of optimization problems, write $\Gap$ for the same
+implication with $H(A)$ replaced by the optimum in that family.
+The polynomial may change between families. A quadratic $Q(Z,Y)$
+is \emph{formally concave} if its Hessian in the independent variables
+$(Z,Y)$ is negative semidefinite. Its restriction to $Y=e^Z$ need
+not be concave.
+
+\begin{theorem}[Transfer of positive gaps]\label{thm:gaptransfer}
+Conjecture~\ref{conj:gap} is equivalent to $\Gap$ for each of the following.
+\begin{enumerate}
+\item Rational sigmoid networks as in Sect.~\ref{sec:pre}, or just
+layered networks with two hidden layers.
+\item Explicit rational polynomials $P(z,e^z)$ of total formal
+degree at most four on a unit cube.
+\item Formally concave quadratics on the same graph.
+\item Objectives of the following form, with $s$ a coordinate of $z$,
+$R_j$ rational affine, and any fixed integer $K\ge4$,
+\begin{equation}
+       \Delta(s)-K\sum_jR_j(z,e^z)^2,\qquad
+                  \Delta(s)=e^s-1-s .\label{eq:quadratic}
+\end{equation}
+\end{enumerate}
+The associated strict positivity problems are polynomial-time
+many-one equivalent.
+\end{theorem}
+\begin{proof}
+For networks use Theorems~\ref{thm:affine} and~\ref{thm:back}
+and Sect.~\ref{sec:noskips}. In particular, a positive lower bound
+for the target of Theorem~\ref{thm:back} gives a positive lower
+bound for $h$ by its \emph{upper} estimate on $\max J$.
+
+For the reduction from affine rows use the normalization $a_i,h$
+of Theorem~\ref{thm:back}. Introduce unit variables $s,b_i$ and set
+\[
+ G=\Delta(s)-K\sum_i(a_i(z,e^z)-s-b_i)^2 .
+\]
+Since $s^2/2\le\Delta(s)\le s^2$ on $[0,1]$, exact slack choices at
+a positive optimum give $\max G\ge h^2/2$. Conversely $G>0$ implies
+$s>0$ and every row exceeds $s/2$. Thus
+\[
+                \tfrac12h_+^2\le(\max G)_+\le4h_+^2 .
+\]
+The reward is formally affine and the penalty is a negative sum of
+affine squares. This establishes the inclusions from item 4 to 3 to 2.
+
+To close the cycle, build each quartic monomial separately by at most
+three products. Every exact intermediate lies in $[0,81]$.
+Apply the product construction of Theorem~\ref{thm:affine} with
+$b=512$, so $2\log(1+81/b)<1$. If the incoming proxies have errors
+$E_Vr,E_Wr$ and the new residuals are at most $r$, the errors in the
+three arguments are at most $E_\alpha r,E_\beta r,E_c r$, where
+\[
+ E_\alpha=1+E_V/b,\qquad E_\beta=1+E_W/b,\qquad
+ E_c=1+E_\alpha+E_\beta.
+\]
+The outgoing error is at most $3b^2(E_\alpha+E_\beta+E_c)r$.
+The weighted sum of the monomials has a polynomial-bit error
+constant. Subtract that constant times the maximum absolute residual
+by using both signs as in~\eqref{eq:affine}. This preserves the value
+at each original input. All transformations have polynomial size.
+Polynomial-bit scale factors and fixed powers preserve $\Gap$.
+\end{proof}
+
+\subsection{How small can a positive optimum be?}
+\begin{proposition}[A fixed-coefficient family]\label{prop:tiny}
+There are lists with $O(n)$ nonzero coefficients from a fixed finite
+set and optima $H_n$ satisfying
+\[
+              2^{-(2^{n+1}-1)}\le H_n\le 2^{-2^n}.
+\]
+\end{proposition}
+\begin{proof}
+Take $t_0,\ldots,t_n\in[0,1]$, residuals $R_0=t_0-1/2$ and
+$R_{i+1}=t_{i+1}-\Delta(t_i)$ for $0\le i<n$. Use both rows
+$t_n\pm64R_j$ for each $j$. Write $u_0=1/2$ and
+$u_{i+1}=\Delta(u_i)$. We claim $H_n=u_n$.
+
+The true chain attains $u_n$. Write $r=\max_j|R_j|$. If
+$r\ge1/64$ the minimum is at most zero. Otherwise $t_0<17/32$,
+and $(17/32)^2+1/64<17/32$ keeps every $t_i$ in the same interval.
+There $\Delta'<3/4$, so the geometric sum gives
+$|t_i-u_i|\le4r$. Hence $t_n-64r\le u_n$. Iterating
+$u_i^2/2\le u_{i+1}\le u_i^2$ proves both estimates.
+\end{proof}
+The explicit indices cost at most $O(n\log(n+2))$ bits. Even with
+this cost the example rules out $2^{-\mathrm{poly}(N)}$ as a uniform
+lower bound. It places no such lower bound on the running time of
+a symbolic algorithm.
+
+\subsection{A decision procedure with a prescribed precision}
+For $A_i(z,Y)=c_i+u_i^\top z+v_i^\top Y$, put
+$C=\max(1,\max_i\|v_i\|_1)$. Appendix~\ref{app:agm} constructs an
+existential real formula $\mathcal A_q(t,y)$ of polynomial size in
+$q\ge4$ with the following guarantees for $0\le t\le1$ and
+$\delta=2^{-2^q}$,
+\[
+  \mathcal A_q(t,e^t),\qquad
+  \mathcal A_q(t,y)\ \Longrightarrow\
+      1\le y\le3\ \land\ |y-e^t|\le18\delta .
+\]
+The latter follows by applying the mean value theorem to the logarithm.
+With fresh auxiliary variables for each copy, write $\mathcal E_q$
+for their conjunction on $z\in[0,1]^m$. The error of every row is at
+most $18C\delta$, independent of the number of rows.
+
+\begin{figure}[htb]
+\hrule\smallskip
+\phantomsection\label{alg:gap}\textbf{Algorithm 2}\quad Strict reachability given a valid gap polynomial $p$
+\smallskip\hrule\smallskip
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item Construct $A$ by Theorem~\ref{thm:affine}. Let $N$ be its binary length.
+\item Choose an integer $b\ge0$ of polynomial magnitude with $C\le2^b$.
+Put $q=p(N)+b+8$ and construct $\eta=2^{-2^{p(N)}}$ by repeated squaring.
+\item Ask whether the following existential real formula is satisfiable,
+\[
+ \exists z,Y\qquad
+      \mathcal E_q(z,Y)\ \land\ \bigwedge_i A_i(z,Y)>\eta/2 .
+\]
+\item Return $\unsafe$ if satisfiable and $\safe$ otherwise.
+\end{enumerate}
+\hrule
+\end{figure}
+
+\begin{theorem}[One-query criterion]\label{thm:onequery}
+Conjecture~\ref{conj:gap} holds if and only if there is a polynomial
+choice of $p$ making the test in lines 2--4 exact on every affine
+instance. Under this conjecture, strict reachability is $\ER$-complete
+and safety is $\coER$-complete at unrestricted depth and at every
+fixed positive depth.
+\end{theorem}
+\begin{proof}
+The choice of $q$ ensures $18C\delta<\eta/4$.
+If the conjecture holds, a positive instance passes by taking an
+optimizer with its true exponentials. Conversely every passing
+assignment gives $\min_i A_i(z,e^z)>\eta/4$. Thus even a zero
+maximum is rejected by the existential test. If the test is exact
+for some $p$, every positive optimum exceeds $\eta/4$, yielding
+the conjecture with $p+2$. This proves the converse only for the
+specified test. The construction takes polynomial time for fixed $p$,
+with no expansion of the dyadic denominator. Now apply
+Theorem~\ref{thm:affine} and Corollary~\ref{cor:hard}.
+\end{proof}
+
+\paragraph{What can be used without the conjecture?}
+For any $q\ge4$ set $E=18C\delta$. If $\mathcal E_q$ with all proxy
+rows strictly positive is infeasible, the instance is safe. If all
+proxy rows can simultaneously exceed $E$, the instance is unsafe.
+Otherwise keep searching by Algorithm~1. Finitely many preliminary
+tests, or fair interleaving, preserve its termination guarantee.
+The preliminary tests give decisions. Producing the particular cut
+list or explicit rational counterexample of Algorithm~1 may require
+a separate search. An implementation of Algorithm~2 as a complete
+standalone procedure would require an explicit valid $p$.

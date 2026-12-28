@@ -1,0 +1,159 @@
+\begin{thebibliography}{10}
+
+\bibitem{bpr}
+Saugata Basu, Richard Pollack, and Marie-Fran{\c c}oise Roy.
+\newblock {\em Algorithms in Real Algebraic Geometry}.
+\newblock Springer, 2nd edition, 2006.
+
+\bibitem{bm}
+Edward Bierstone and Pierre~D. Milman.
+\newblock Semianalytic and subanalytic sets.
+\newblock {\em Publ. Math. IH{\'E}S}, 67:5--42, 1988.
+
+\bibitem{bdj}
+Markus Bl{\"a}ser, Sagnik Dutta, and Gorav Jindal.
+\newblock Problems from optimization and computational algebra equivalent to
+  {Hilbert}'s {Nullstellensatz}.
+\newblock In {\em ACM-SIAM Symposium on Discrete Algorithms (SODA)}. SIAM,
+  2026.
+\newblock Full version at
+  \href{https://arxiv.org/abs/2510.19704}{arXiv:2510.19704}.
+
+\bibitem{taylor}
+Taha Entesari and Mahyar Fazlyab.
+\newblock Hierarchical end-to-end {Taylor} bounds for complete neural network
+  verification.
+\newblock In {\em Learning for Dynamics and Control (L4DC)}, volume 331 of {\em
+  PMLR}, pages 1070--1087, 2026.
+
+\bibitem{gm}
+Jorge Gallego-Hern{\'a}ndez and Alessio Mansutti.
+\newblock On the existential theory of the reals enriched with integer powers
+  of a computable number.
+\newblock {\em Logical Methods in Computer Science}, 22(4):14:1--14:54, 2026.
+
+\bibitem{delta}
+Sicun Gao, Jeremy Avigad, and Edmund~M. Clarke.
+\newblock $\delta$-complete decision procedures for satisfiability over the
+  reals.
+\newblock In {\em Automated Reasoning (IJCAR)}, pages 286--300. Springer, 2012.
+
+\bibitem{dreal}
+Sicun Gao, Soonho Kong, and Edmund~M. Clarke.
+\newblock {dReal}: An {SMT} solver for nonlinear theories over the reals.
+\newblock In {\em Automated Deduction (CADE)}, pages 208--214. Springer, 2013.
+
+\bibitem{isac}
+Omri Isac, Yoni Zohar, Clark Barrett, and Guy Katz.
+\newblock {DNN} verification, reachability, and the exponential function
+  problem.
+\newblock In {\em International Conference on Concurrency Theory (CONCUR)},
+  volume 279 of {\em LIPIcs}, pages 26:1--26:18. Schloss Dagstuhl, 2023.
+
+\bibitem{verisig2}
+Radoslav Ivanov, Taylor Carpenter, James Weimer, Rajeev Alur, George Pappas,
+  and Insup Lee.
+\newblock {Verisig} 2.0: Verification of neural network controllers using
+  {Taylor} model preconditioning.
+\newblock In {\em Computer Aided Verification (CAV)}, pages 249--262. Springer,
+  2021.
+
+\bibitem{verisig}
+Radoslav Ivanov, James Weimer, Rajeev Alur, George~J. Pappas, and Insup Lee.
+\newblock {Verisig}: Verifying safety properties of hybrid systems with neural
+  network controllers.
+\newblock In {\em Hybrid Systems: Computation and Control (HSCC)}, pages
+  169--178. ACM, 2019.
+
+\bibitem{reluplex}
+Guy Katz, Clark Barrett, David~L. Dill, Kyle Julian, and Mykel~J. Kochenderfer.
+\newblock {Reluplex}: An efficient {SMT} solver for verifying deep neural
+  networks.
+\newblock In {\em Computer Aided Verification (CAV)}, volume 10426 of {\em
+  LNCS}, pages 97--117. Springer, 2017.
+
+\bibitem{kirby}
+Jonathan Kirby.
+\newblock Exponential algebraicity in exponential fields.
+\newblock {\em Bull. Lond. Math. Soc.}, 42(5):879--890, 2010.
+
+\bibitem{kov}
+Konstantin Kovalyov.
+\newblock On a fragment of the universal theory of the real exponential field
+  and {$x^y$}-integer parts of its models.
+\newblock arXiv:2612.01938, 2026.
+
+\bibitem{ising}
+Wenxin Li, Wenchao Liu, Anzhe Jiang, Weihao Li, Qi~Gao, Yin Ma, Hai Wei, and
+  Kai Wen.
+\newblock Exact and asymptotically complete robust verifications of neural
+  networks via quantum optimization.
+\newblock arXiv:2603.00408, 2026.
+
+\bibitem{mw}
+Angus Macintyre and Alex~J. Wilkie.
+\newblock On the decidability of the real exponential field.
+\newblock In Piergiorgio Odifreddi, editor, {\em Kreiseliana: About and Around
+  Georg Kreisel}, pages 441--467. A K Peters, Wellesley, 1996.
+
+\bibitem{cpp}
+Tomaz Mascarenhas, Harun Khan, Abdalrhman Mohamed, Andrew Reynolds, Haniel
+  Barbosa, Clark Barrett, and Cesare Tinelli.
+\newblock Formalization of a proof calculus for incremental linearization for
+  satisfiability modulo nonlinear arithmetic and transcendental functions.
+\newblock In {\em Certified Programs and Proofs (CPP)}. ACM, 2026.
+
+\bibitem{nist}
+{National Institute of Standards and Technology}.
+\newblock {NIST} digital library of mathematical functions, ch.~19, elliptic
+  integrals.
+\newblock \href{https://dlmf.nist.gov/19.8}{Sec.~19.8(i)} and
+  \href{https://dlmf.nist.gov/19.12}{Sec.~19.12}.
+
+\bibitem{nw}
+Yuri~V. Nesterenko and Michel Waldschmidt.
+\newblock On the approximation of the values of exponential function and
+  logarithm by algebraic numbers.
+\newblock \href{https://arxiv.org/abs/math/0002047}{arXiv:math/0002047}, 2000.
+
+\bibitem{scproof}
+{OpenAI}.
+\newblock {Schanuel's} conjecture.
+\newblock Preprint, December 2026.
+  \href{https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/build/main.tex}{Manuscript}
+  and
+  \href{https://github.com/openai/math/blob/main/lean/docs/382.md}{formalization,
+  family 382}, 2026.
+
+\bibitem{servi}
+Tamara Servi.
+\newblock {\em On the First Order Theory of Real Exponentiation}.
+\newblock PhD thesis, Scuola Normale Superiore di Pisa, 2006.
+\newblock
+  \href{https://ricerca.sns.it/retrieve/e3aacdfd-ef33-4c98-e053-3705fe0acb7e/Servi_Tamara.pdf}{Thesis},
+  Chapter 4.
+
+\bibitem{genbab}
+Zhouxing Shi, Qirui Jin, Zico Kolter, Suman Jana, Cho-Jui Hsieh, and Huan
+  Zhang.
+\newblock Neural network verification with branch-and-bound for general
+  nonlinearities.
+\newblock In {\em Tools and Algorithms for the Construction and Analysis of
+  Systems (TACAS)}, pages 315--335. Springer, 2025.
+
+\bibitem{wu}
+Haoze Wu, Teruhiro Tagomori, Alexander Robey, Fengjun Yang, Nikolai Matni,
+  George Pappas, Hamed Hassani, Corina P{\u a}s{\u a}reanu, and Clark Barrett.
+\newblock Toward certified robustness against real-world distribution shifts.
+\newblock In {\em IEEE Conference on Secure and Trustworthy Machine Learning
+  (SaTML)}, pages 537--553, 2023.
+
+\bibitem{wurm}
+Adrian Wurm.
+\newblock Complexity of reachability problems in neural networks.
+\newblock In {\em Reachability Problems (RP)}, volume 14235 of {\em LNCS},
+  pages 15--27. Springer, 2023.
+\newblock Extended version at
+  \href{https://arxiv.org/abs/2306.05818}{arXiv:2306.05818}.
+
+\end{thebibliography}

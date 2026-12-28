@@ -1,0 +1,142 @@
+\section{Introduction}\label{sec:intro}
+Consider a classifier whose predicted label must score at least as
+high as a competing label throughout an input box. Write $f(x)$ for
+the competitor's advantage and $M$ for its maximum. A single input
+with $f(x)>0$ refutes the specification. If $M<0$, a sufficiently
+accurate upper bound proves it. But what if the scores tie at exactly
+one input and the competitor loses everywhere else? An upper bound
+of $2^{-k}$ is compatible with a violation for every finite $k$.
+
+This difficulty arises even in a network of four sigmoid gates.
+In Sect.~\ref{sec:example} the two final gates receive equal
+preactivations at $x=\log 2$. At that input, every finite collection
+of the individual Taylor bounds we study allows one output to increase
+slightly while the other stays fixed. Four inequalities suffice to
+prove safety once we allow comparisons between gates. The proof uses
+only rational coefficients, even though the maximizing input is
+irrational.
+
+The tie raises three questions. What arithmetic must \emph{any} decision
+procedure be able to settle? Can we give a verifier whose answers have
+finite, independently checkable proofs? And how expensive is the decision
+if we allow the verifier to choose its own proof method?
+
+\paragraph{Decidability.}
+Each sigmoid gate is definable using real exponentiation. This gives a
+direct route from a decision procedure for the real exponential field to
+a verifier~\cite{verisig,mw}. The converse is less apparent. A network
+uses a fixed activation, its inputs lie in a bounded box, and its safety
+specification compares one scalar with a rational threshold. A sentence
+about the real exponential field can have arbitrarily many alternating
+quantifiers over unbounded variables.
+
+\medskip
+\noindent\textbf{Main Theorem~\ref{thm:zero} (Sect.~\ref{sec:zero}, informal).}
+\emph{The following problems are equivalent with respect to decidability.}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Exact safety of rational sigmoid networks on compact rational boxes.
+\item The same problem with only two hidden layers, input skips and a
+strongly concave output satisfying $\nabla^2 f\preceq-I$.
+\item Testing whether an exponential polynomial vanishes at a designated
+regular root of a square system of exponential polynomials.
+\item Deciding the full first-order theory of the real exponential field.
+\end{enumerate}
+
+The second problem has a unique maximizer. Nevertheless, we can encode
+a regular-root equality test in a single such instance. We first build a
+penalty that vanishes at the designated root and has positive definite
+Hessian there. Subtracting a large multiple of this penalty creates a
+strongly concave objective. The objective is safe exactly when the test
+vanishes at the root. In the other direction, regular sampling and a
+theorem on real exponentiation~\cite{servi} recover first-order
+decidability. These implications use no Schanuel assumption.
+
+\paragraph{Complete verification.}
+The equivalence leaves the choice of verifier open. We want a checker
+that can validate an answer using only rational polynomial constraints.
+A ReLU verifier can split each gate into finitely many linear
+phases~\cite{reluplex}. The logistic function $\sigma(t)=e^t/(1+e^t)$
+has no semialgebraic graph on a nontrivial interval. Otherwise a
+polynomial relation~\cite{bpr} and clearing denominators would give
+$\sum_j p_j(t)e^{jt}=0$ with some $p_j$ nonzero. Analytic continuation
+and division by the largest exponential contradict this as $t\to+\infty$.
+
+Instead, for $y_i=\sigma(t_i)$ and $u_i=y_i/(1-y_i)$ we use
+\[
+       \prod_i u_i^{a_i}=\exp(a^\top t)\ge T_h(a^\top t)
+       \qquad(a\in\Z^m,\ h\text{ odd and positive}),
+\]
+where $T_h$ is the order-$h$ Taylor polynomial at zero.
+Clearing positive denominators gives a \emph{joint polynomial cut}.
+When $a^\top t=0$, opposite directions force the product to equal one.
+In the opening example, one such relation holds only at the maximizer.
+
+Algorithm~1 searches for a rational counterexample or a finite list
+of cuts excluding every violation. Both answers can be checked over
+real closed fields (Theorem~\ref{thm:algorithm}). For termination at
+a tie, the real Schanuel inequality~\eqref{eq:schanuel} lets us cover
+the contact set by finitely many integer relations. Increasing the
+Taylor order then removes one graph equation at a time
+(Theorem~\ref{thm:exclusion}).
+
+The converse uses a reduction preserving each violating input under
+projection to two hidden layers (Theorem~\ref{thm:depth}). Even
+without skips at that depth, completeness of the cuts implies the
+real Schanuel inequality. We also characterize which individual safety
+statements have finite cut proofs (Theorems~\ref{thm:instance}
+and~\ref{thm:equiv}). These results concern a specific proof system.
+Main Theorem~\ref{thm:zero} allows every decision procedure.
+
+\paragraph{Computational complexity.}
+For a family with $3n+1$ gates the smallest possible maximum cut degree
+in the original variables is $2^n$ (Theorem~\ref{thm:degree}).
+Does deciding safety require writing such a cut? We study the decision
+problem directly, counting the binary encoding of the network and box.
+
+For a single hidden layer without skips we answer Wurm's complexity
+question~\cite{wurm} for this architecture. We obtain matching bounds for
+strict, weak and equality reachability, including binary rational biases
+and box endpoints (Theorem~\ref{thm:one}). The lower bounds persist at
+every fixed positive depth. The obstacle to extending the upper bound is
+quantitative. The graph of a deep network involves many interdependent
+exponentials. How accurately must these relations be enforced to decide
+the sign of the maximum?
+
+We show that the score itself has an exact representation using affine
+forms on a unit exponential graph (Theorem~\ref{thm:affine}).
+In particular, with $e^z$ interpreted coordinatewise, strict reachability becomes
+\[
+              \exists z\in[0,1]^m \qquad Az+Be^z+c>0 .
+\]
+The inequality is componentwise. This formulation suggests a single
+algebraic query with a strictly positive threshold. If one uniform doubly
+exponential lower bound on positive optima holds, the query decides all
+instances, including ties. We prove a converse for this specific test
+(Theorem~\ref{thm:onequery}). Even fixed coefficients can produce
+doubly exponentially small positive maxima (Proposition~\ref{prop:tiny}).
+We also isolate the role of the number of independent exponential
+equations in the upper-bound argument (Sect.~\ref{sec:rank}).
+
+\begin{table}[ht]
+\centering\small
+\caption{Complexity in the binary Turing model. Safety means $M\le0$.
+The last row assumes Conjecture~\ref{conj:gap}. A dash indicates that
+the positive-gap argument gives no additional upper bound.}
+\label{tab:results}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Network class & $\Reach_>$ & $\Reach_{\ge},\Reach_=$ & Safety\\
+\midrule
+One layer, no skips & $\ER$-complete & $\ER$-complete & $\coER$-complete\\
+Any fixed depth $\ge2$ & $\ER$-hard & $\ER$-hard & $\coER$-hard\\
+Unrestricted depth & $\ER$-hard & $\ER$-hard & $\coER$-hard\\
+Under the gap bound & $\ER$-complete & --- & $\coER$-complete\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The last distinction matters even on the four-gate example. An exact
+cut can prove that the maximum is at most zero. A sufficiently accurate
+enclosure can instead prove that it is smaller than any possible positive
+maximum. The second argument decides safety without identifying the
+input at which the scores tie.

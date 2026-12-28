@@ -1,0 +1,108 @@
+\clearpage
+\section{One Exponential Equation with Arbitrary Sign Tests}\label{app:oneexp}
+We prove Theorem~\ref{thm:oneexp}. Let $S$ consist of $(t,y)$ in
+$[0,1]\times[1,3]$ satisfying the polynomial part of the instance
+for some ordinary real witnesses. We must decide whether $S$ meets
+$y=e^t$. The set $S$ need not be closed. For instance, the arc
+$y=1+t$, $0<t\le1$, misses the graph but comes arbitrarily close
+to it. We treat zero separately before estimating a distance.
+
+Call a bound singly exponential if it is at most $2^{p(N)}$ for an
+effective polynomial in the original binary length. Flatten arithmetic
+into bounded-degree equations. Single-block quantifier elimination
+over the reals~\cite[Thm.~14.16]{bpr} gives a planar sign description
+with singly exponential size, degrees and coefficient bit lengths.
+The reduction itself never constructs this description.
+
+\paragraph{A punctured interval of constant truth.}
+For a nonzero integer sign polynomial $A(t,y)$ of degree at most
+$D\ge1$ and coefficient bit length at most $H$, write
+\[
+       g(t)=A(t,e^t)=\sum_{j=0}^D a_j(t)e^{jt},\qquad r=(D+1)^2 .
+\]
+Distinct rates are linearly independent over polynomials, by division
+by the largest rate as $t\to+\infty$. The operator
+$\prod_{j=0}^D(\partial_t-j)^{D+1}$ annihilates $g$.
+Uniqueness for this order-$r$ equation gives a first nonzero derivative
+$g^{(k)}(0)$ with $k<r$. It is an integer. On $[0,1]$, for $0\le j\le r$,
+Leibniz's rule gives
+\[
+      |g^{(j)}(t)|\le B=(D+1)^2\,2^H e^D(2D+2)^r .
+\]
+For $0<t\le1/(2B)$ the leading term dominates the remainder of
+Taylor's formula through order $k$. The logarithm of $B$ is singly
+exponential, so there is an effective polynomial $p_0$ for which
+membership of $(t,e^t)$ in $S$ is constant on $(0,\tau]$ with
+$\tau=2^{-2^{p_0(N)}}$. Thus we can test $(0,1)$ exactly and
+otherwise restrict to $S_\tau=S\cap\{t\ge\tau\}$.
+
+\paragraph{A separation bound away from zero.}
+Suppose $S_\tau$ is nonempty and misses the graph. On a connected
+component $C$ the function $L(t,y)=\log y-t$ has constant strict sign.
+Choose $\epsilon\in\{-1,1\}$ accordingly. The minimum of $\epsilon L$
+on $\cl C$ occurs at some $b=(\beta,\alpha)$ with $\beta\ge\tau$.
+We show that both coordinates are algebraic with singly exponential
+degrees and logarithmic heights.
+
+Factor the sign polynomials and the rectangle boundaries, including
+$t-\tau$, into distinct rational irreducibles after clearing
+denominators. Degrees and coefficient bit lengths remain singly
+exponential. Indeed use primitive integer factors and substitute
+$t=X,y=X^{D+1}$ with $D$ bounding the degrees before factorization.
+This encodes every coefficient of each factor injectively. The univariate
+factor bound follows from the root bound and the elementary symmetric
+functions. The binary length of the cleared boundary for $\tau$ is also
+singly exponential.
+
+If no factor vanished at $b$, a neighborhood would be sign invariant.
+It would lie in $C$ since it meets $C$, contradicting
+$\nabla L=(-1,1/y)\ne0$. If two distinct factors vanish, they are
+coprime. If exactly one vanishes and is singular there, pair it with
+a nonzero partial derivative, also coprime. In the remaining case
+one smooth branch $A=0$ passes through $b$. In a small coordinate
+chart its arc and the two sides are connected sign-invariant pieces.
+At least one such piece meets $C$ arbitrarily close to $b$, hence
+lies entirely in $C$. Its closure contains an open subarc about $b$.
+Stationarity of $L$ along the arc gives
+\[
+                      A=0,\qquad A_t+yA_y=0.
+\]
+The two polynomials are coprime. Otherwise $A_t+yA_y=cA$ for some
+constant $c$ by the total degree bound. Writing $A=\sum a_j(t)y^j$
+gives $a'_j=(c-j)a_j$. Every nonzero coefficient is constant and
+requires $j=c$, leaving only a multiple of $y$ by irreducibility.
+This is impossible for $\alpha\ge1$.
+
+In each case the coordinate resultants are nonzero and vanish on
+the respective coordinates. Their Sylvester determinants have singly
+exponential dimensions, entry degrees and bit lengths. Expanding the
+determinants bounds both the degrees and coefficient bit lengths
+by singly exponential quantities. The joint field degree is at most
+the product of the two degrees. The same estimates hold for the
+absolute logarithmic heights by the usual univariate root bounds.
+
+The estimate of Nesterenko and Waldschmidt~\cite[Thm.~1]{nw},
+with $\theta=\beta$, $E=e$, $\log A=\max(1,h(\alpha))$ and
+$\log B=\max(1,h(\beta))$ in their notation, gives
+\[
+ |e^\beta-\alpha|\ge
+ \exp\big(-\mathrm{poly}([\Q(\alpha,\beta):\Q],1+h(\alpha),1+h(\beta))\big).
+\]
+Here $0<\beta\le1$ and $1\le\alpha\le3$. The mean value theorem gives
+$|\log\alpha-\beta|\ge|e^\beta-\alpha|/3$. The bounds are uniform over
+components, so $|L|\ge\eta=2^{-2^{p_1(N)}}$ throughout $S_\tau$ for
+an effective polynomial $p_1$.
+
+\paragraph{The actual reduction.}
+Let $\Phi(t,y,z)$ denote the original polynomial part, including
+the rectangle. Use the disjunction
+\[
+ (\exists z\,\Phi(0,1,z))\quad\lor\quad
+ \exists t,y,z\ \bigl(t\ge\tau\land\Phi(t,y,z)\land\mathcal A_q(t,y)\bigr)
+\]
+with $q\ge4$ polynomial and $6\cdot2^{-2^q}<\eta$.
+Use repeated squaring for $\tau$. The punctured interval preserves every
+yes instance, and the separation bound with Appendix~\ref{app:agm}
+excludes false positives. Hardness follows by adding $t=0,y=1$
+to an arbitrary existential real formula. This proves
+Theorem~\ref{thm:oneexp}.\hfill$\square$

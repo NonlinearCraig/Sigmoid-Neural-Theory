@@ -4,6 +4,10 @@ a rational input. The other treats each proposed violation as a model
 to be checked against the cuts. A spurious model can suggest a useful
 direction even when its input is far from a real counterexample.
 
+Soundness needs only the cut inequality. For termination at $M=0$
+we use the real Schanuel inequality as an external input in
+Sect.~\ref{sec:finite}. Section~\ref{sec:converse} proves the converse.
+
 \begin{theorem}[Soundness, termination, and completeness]\label{thm:algorithm}
 Algorithm~1 terminates on every instance defined in
 Sect.~\ref{sec:pre}, including those with $M=0$. It decides safety
@@ -87,11 +91,11 @@ constant. Eventually $T_{h_k}$ is positive throughout this interval and
 Both endpoints converge uniformly to $e^{t_i}$. Applying
 $u\mapsto u/(1+u)$ proves the local claim. Topological induction using
 $|\sigma'|\le1/4$ and the fixed affine weights propagates it to $F$.
-\qed
+
 \end{proof}
 
 
-\begin{proof}[Theorem~\ref{thm:algorithm}]
+\begin{proof}[Proof of Theorem~\ref{thm:algorithm}]
 \emph{Soundness.}
 Throughout the search $P$ contains the entire network graph, by
 validity of~\eqref{eq:rule}. Thus line~7 can succeed only if $M\le0$.
@@ -132,7 +136,7 @@ the preactivations. The set
 is rational semialgebraic, has compact closure, and is disjoint
 from the true graph. Theorem~\ref{thm:exclusion} gives finitely
 many cuts excluding $S$. Together with the initial unary cuts
-they form the required certificate.\qed
+they form the required certificate.
 \end{proof}
 
 \paragraph{How much refinement is needed?}

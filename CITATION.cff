@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these results."
+title: "The Decidability, Computational Complexity, and Complete Verification of Sigmoid Neural Networks"
+authors: &authors
+  - family-names: Zhao
+    given-names: Yuxiang
+    affiliation: "School of Computer Science, Wuhan University"
+  - family-names: Zhao
+    given-names: Tianqi
+    affiliation: "Zhongguancun Laboratory"
+  - family-names: Gan
+    given-names: Ting
+    affiliation: "School of Computer Science, Wuhan University"
+preferred-citation:
+  type: unpublished
+  title: "The Decidability, Computational Complexity, and Complete Verification of Sigmoid Neural Networks"
+  authors: *authors
+  year: 2026
+  notes: "Preprint"

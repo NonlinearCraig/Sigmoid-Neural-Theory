@@ -1,0 +1,185 @@
+\clearpage
+\section{The Decidability of Sigmoid Network Verification}\label{sec:zero}
+Theorem~\ref{thm:equiv} fixes the permitted cuts and asks when they suffice.
+Here we allow \emph{any} decision procedure. A sigmoid gate is definable
+in the real exponential field
+$\R_{\exp}=(\R,0,1,+,-,\cdot,<,\exp)$, so a decision procedure for its
+first-order theory decides safety. The substance of the converse is that
+even a very restricted safety oracle suffices. We connect the two problems
+through an equality at a single regular root.
+
+A \emph{simple exponential polynomial} is $P(x)=p(x,e^x)$ with
+$p$ a rational polynomial and exponentiation coordinatewise.
+An instance of $\Reg$ consists of $n$ such equations $P=0$ in $n$
+variables, one more such function $g$, and a certified compact rational
+box containing a unique interior root $\alpha$ of $P$ with nonsingular
+Jacobian. The question is whether $g(\alpha)=0$.
+For definiteness, certify a root by a rational invertible matrix $L$
+such that $x\mapsto x-LP(x)$ maps the box strictly inside itself
+and has derivative of norm less than one there. Strict rational interval
+bounds suffice. Every regular root admits arbitrarily small boxes of
+this kind. In the maximum norm, choose $L$ so that the derivative
+norm of this map is below $1/2$ near the root. A sufficiently small
+rational cube of radius $r$ with center within $r/4$ of the root
+then maps strictly inside itself, since $(r+r/4)/2+r/4<r$.
+
+\begin{maintheorem}[Decidability of sigmoid verification]\label{thm:zero}
+The following four statements are equivalent.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Safety is decidable for rational feedforward sigmoid networks of
+arbitrary depth on compact rational boxes.
+\item Safety is decidable for networks with two hidden layers and input
+skips on the same boxes, under the promise $\nabla^2 f(x)\preceq-I$
+throughout the box.
+\item Given a certified regular root $\alpha$ of a square system of
+simple exponential polynomials and another such polynomial $g$, one
+can decide whether $g(\alpha)=0$ ($\Reg$).
+\item The full first-order theory $\operatorname{Th}(\R_{\exp})$ is decidable.
+\end{enumerate}
+The equivalence uses no Schanuel assumption. It concerns the existence
+of algorithms, with no bound on their running times.
+\end{maintheorem}
+
+\begin{proof}
+We prove $(1)\Rightarrow(2)\Rightarrow(3)\Rightarrow(4)\Rightarrow(1)$.
+Restriction gives the first implication. In the next one, we construct
+a network satisfying the Hessian promise on every instance, including
+those where the equality test fails.
+
+\paragraph{From strongly concave safety to a regular zero test, $(2)\Rightarrow(3)$.}
+Write $e^{x_i}=\odds(\sigma(x_i))$ and clear positive denominators
+separately in the equations and the test. This rescales the Jacobian
+rows of $P$ by positive factors at the root. Implement polynomial
+arithmetic by affine operations and squares using
+$4uv=(u+v)^2-(u-v)^2$. We describe a shortened version of the construction
+in Appendix~\ref{app:gadget} that will also be useful in Sect.~\ref{sec:affine}.
+
+Share an auxiliary input $t$ with equation $\sigma(t)=2/3$. For the
+square of an affine expression $v$ in inputs and first-layer outputs,
+add fresh inputs $a,b,d$ and use residuals of
+\begin{equation}
+ \sigma(a)=1/4+\lambda v,\qquad
+ \sigma(b)=1/4-\lambda v,\qquad
+ \sigma(d)=1/2-3\sigma(a+b).
+ \label{eq:shortsquare}
+\end{equation}
+At zero residual, putting $\zeta=16\lambda^2v^2$ and multiplying odds gives
+\[
+ \sigma(a+b)=\frac{1-\zeta}{10-2\zeta},\qquad
+ \sigma(d)=\frac{1+\zeta}{5-\zeta},\qquad
+ \sigma(d+t)=\frac{1+\zeta}{3}.
+\]
+Thus $(3\sigma(d+t)-1)/(16\lambda^2)$ represents $v^2$. Choose a
+rational $\lambda>0$ with $|\lambda v|<1/4$ near the reference value,
+using interval enclosures of the computable root. There is no equality
+test in this choice. Every displayed sigmoid reads an affine function
+of independent inputs.
+
+Write $X$ for all inputs, $R$ for the auxiliary residuals and the
+compiled equations $P$, and $q$ for the compiled test. At the lifted
+root $A$, we have $R(A)=0$ and $q(A)=0$ precisely if $g(\alpha)=0$.
+The auxiliary Jacobian is triangular with positive diagonal derivatives.
+Its Schur complement is the rescaled Jacobian of $P$, so $J=DR(A)$
+is invertible. All of $A$ is computable by contraction and evaluation
+of elementary functions, including the inverse sigmoid at interior values.
+
+\paragraph{A single strongly concave query.}
+For $D(s)=2\sigma(1)-\sigma(1+s)-\sigma(1-s)$ put
+\begin{equation}
+          f_K(X)=D(q(X))-K\sum_j D(R_j(X)). \label{eq:reward}
+\end{equation}
+This is a two-hidden-layer network with input skips. Since $\sigma'$
+is even and strictly decreasing on the positive half-line, $D(s)>0$
+for $s\ne0$. Also $D(0)=D'(0)=0$ and $D''(0)>0$.
+At $A$ the sum of penalties has Hessian $D''(0)J^\top J\succ0$.
+Dovetail over positive integers $K$ and shrinking rational boxes
+containing $A$ in their interior. For large enough fixed $K$ the
+strict Hessian bound holds at $A$. Continuity and convergent interval
+bounds eventually certify $\nabla^2 f_K\preceq-I$ on one box.
+For example, one can test the leading principal minors of
+$-I-\nabla^2 f_K$ for strict positivity.
+
+If $q(A)\ne0$ then $f_K(A)>0$. Otherwise $f_K(A)=0$ and
+$\nabla f_K(A)=0$, giving $f_K(X)\le-\|X-A\|^2/2$ throughout the box.
+Hence the answer is safe exactly when $g(\alpha)=0$.
+
+\paragraph{From a regular zero test to the full theory, $(3)\Rightarrow(4)$.}
+Assume a decision procedure for $\Reg$. We show that the true
+existential sentences of $\R_{\exp}$ form a recursively enumerable set.
+The passage from this claim to the full theory is a separate step.
+
+Given an existential sentence, name the arguments and values of every
+nested exponential in evaluation order. Push negations down to atoms
+and rewrite signs as equations with fresh real witnesses, for instance
+\[
+ p>0\ \Longleftrightarrow\ \exists u\;pu^2=1,\qquad
+ p\ge0\ \Longleftrightarrow\ \exists u\;p=u^2,\qquad
+ p\ne0\ \Longleftrightarrow\ \exists u\;pu=1 .
+\]
+Use sums of squares for conjunctions and products for disjunctions.
+After moving witnesses to the front the question is whether one simple
+exponential polynomial $G$ vanishes somewhere in $\R^n$. Variables
+may be unbounded and every zero of $G$ may be singular.
+
+For clarity, we give the regular sampling argument behind this last
+test, following the principle in~\cite[Prop.~2.5.6 and Thm.~4.6.8]{servi}.
+Suppose $G$ has a zero in $\R^n$. Choose a point $b$ with $G(b)=0$
+and a list of simple exponential polynomials vanishing at $b$ with
+independent gradients, of maximum length $k$ over all such choices.
+If $k<n$, the list defines a local analytic manifold of positive
+dimension. In free coordinates, derivatives of the restriction of $G$
+are quotients of simple exponential polynomials with locally nonzero
+denominators, by implicit differentiation.
+If this restriction has a nonzero germ, choose a nonzero derivative
+of least order at $b$. Its predecessor vanishes with a nonzero
+tangential derivative. Clearing the denominator yields another
+independent equation. If the germ is zero, move within the manifold
+to a nearby rational value of a free coordinate and append this coordinate
+equation. Both alternatives contradict maximality. Thus $k=n$.
+
+In particular, some zero of $G$ is a regular zero of an
+\emph{auxiliary} square system of simple exponential polynomials.
+The argument establishes existence without computing that system.
+
+Enumerate all rational descriptions of such systems, rational boxes
+and candidate contraction certificates. Dovetail the interval checks
+so a failed or inconclusive test cannot block the search. Whenever a
+certificate succeeds, query $\Reg$ at its designated root with test
+function $G$. Accept on the first affirmative answer. Every acceptance
+witnesses a zero of $G$. Conversely, the sampling argument gives a
+regular root for which a strict certificate exists, so a true sentence
+is eventually accepted.
+
+This proves recursive enumerability of the true existential fragment
+of the \emph{unrestricted} real exponential field. By Servi's
+Theorem~4.6.8, item~1, and Corollary~4.6.9~\cite{servi}, this
+property implies decidability of $\operatorname{Th}(\R_{\exp})$.
+This theorem about real exponentiation supplies the step from
+semidecision of existential truth to decision for arbitrary quantifier
+alternations.
+
+\paragraph{From the full theory to safety, $(4)\Rightarrow(1)$.}
+Given a network, form the sentence
+\[
+ \neg\exists x,t,y\;\Bigl(
+ x\in X\ \land\
+ \bigwedge_{i=1}^m
+ \bigl(t_i=\ell_i(x,y_{<i})\ \land\
+       (1+\exp(t_i))y_i=\exp(t_i)\bigr)
+ \ \land\ F(x,y)>0\Bigr).
+\]
+All rational coefficients can be cleared. For each input, the
+topological order and positivity of $1+\exp(t_i)$ uniquely determine
+the gate values. The sentence is true precisely when the network is
+safe, completing the cycle.
+\end{proof}
+
+The two directions have different computational costs. One sentence
+expresses safety. The converse uses an enumeration of auxiliary systems
+and a theorem about the existential fragment. This proof gives no
+polynomial-time reduction of arbitrary first-order sentences to networks.
+
+The strong concavity promise guarantees a unique maximizer. What
+survives this restriction is the need to decide whether an exact value
+vanishes. To measure the cost of deciding a threshold comparison we
+now return to polynomial-time reductions in the binary Turing model.

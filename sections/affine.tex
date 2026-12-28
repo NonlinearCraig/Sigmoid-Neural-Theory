@@ -1,0 +1,182 @@
+\section{An Affine Normal Form for Arbitrary Depth}\label{sec:affine}
+The shallow upper bound exploits a single common base. In a deeper
+network the output of a gate enters another exponent, so a change
+of base no longer describes all errors. We instead separate evaluation
+of the network from the choice of a precision. In the following
+construction there is no tolerance parameter to guess.
+
+Let $A=(A_i)_{i=1}^s$ be a nonempty list of rational affine forms in
+two blocks of $m$ variables. Set
+\[
+ h_A(z)=\min_i A_i(z,e^z),\qquad H(A)=\max_{z\in[0,1]^m} h_A(z).
+\]
+The test $H(A)>0$ requires a common solution of strict inequalities
+on the graph of coordinatewise exponentiation. The inputs $z$ can
+appear outside exponentials as well.
+
+\begin{theorem}[Pointwise representation]\label{thm:affine}
+Normalize the input box of a network to a unit cube by rational affine
+substitution. In polynomial time one can construct $A$ with
+\begin{equation}
+       f(x)=\max_{w\in[0,1]^k}\min_i A_i(x,w,e^x,e^w)
+                     \qquad\text{for every }x .\label{eq:affine}
+\end{equation}
+In particular $M=H(A)$, including when the maximum is negative.
+\end{theorem}
+\begin{proof}
+We first simulate the network with bounded variables and quadratic
+residuals. We then express each product using affine residuals on a
+larger exponential graph. The error bounds allow exact recovery by a
+maximum over extensions.
+
+\paragraph{Bound the exponential arguments.}
+For each affine preactivation $a$ on the input and earlier guessed
+gate outputs, take a power of two $B=2^k\ge1$ bounding $|a|$ on
+the entire relaxed cube. The absolute row sum suffices to choose $k$.
+Using new unit coordinates, record residuals of
+\[
+ u=(1+a/B)/2,\qquad v=1-u,\qquad p(e^u+e^v)=e^u.
+\]
+At equality $p=\sigma(a/B)$. To double the argument use
+\[
+            d=p^2,\qquad p'(1-2p+2d)=d .
+\]
+Here $p'$ denotes the next variable. Exact evaluation gives
+$p'=p^2/(p^2+(1-p)^2)$. Repeat $k$ times and use the last result
+as the gate output. The number of steps is polynomial in the binary
+size even when the original argument is exponentially large.
+
+\paragraph{Control arbitrary guesses.}
+Suppose all absolute residuals are at most $r_0$. Bound the error
+of each wire relative to the exact evaluation at the same input by
+$C_i r_0$. Start inputs at zero error. For an affine assignment
+with weights $w_j$ use $1+\sum_j |w_j|C_j$. For the exponential ratio
+use $1+C_u+C_v$ since its denominator is at least two and
+$\sigma$ is 1-Lipschitz. With $D_0(p)=p^2+(1-p)^2$,
+\[
+ |p'D_0(p)-p^2|\le r_0+|2p'-1|\,|d-p^2|\le2r_0.
+\]
+We have $D_0\ge1/2$ and $(p^2/D_0)'=2p(1-p)/D_0^2\le2$.
+Thus $4+2C_p$ suffices for $p'$, without a lower bound on the
+guessed denominator. The affine readout $F$ on guesses satisfies
+$|F-f(x)|\le C r_0$. Rounding bounds upward at each step gives
+polynomial bit length, since the logarithm of the largest bound
+grows by at most a polynomial at each of polynomially many steps.
+
+\paragraph{Replace products by affine residuals.}
+Expand each row. Its nonlinear products $VW$ have factors that
+are individual unit variables or their exponentials, so $0\le V,W\le3$.
+Take $b=16$ and new unit coordinates $\alpha,\beta,c$. Record
+\[
+     e^\alpha-1-V/b,\qquad e^\beta-1-W/b,\qquad c-\alpha-\beta .
+\]
+Replace $VW$ by the affine expression
+$T=b^2(e^c-e^\alpha-e^\beta+1)$.
+At fixed old guesses the reference choices
+$\alpha_*=\log(1+V/b)$, $\beta_*=\log(1+W/b)$,
+$c_*=\alpha_*+\beta_*$ belong to the cube and give $T=VW$.
+If all three residuals are bounded by $r$, the argument errors
+are at most $r,r,3r$ because the inverse exponential is 1-Lipschitz
+on $[1,e]$. It follows that $|T-VW|\le15b^2r$.
+
+Let $R_j$ be all resulting rows, including the modified old rows,
+and put $r=\max_j|R_j|$. Include a dummy zero row if needed.
+If $S$ is the largest sum of absolute product coefficients in an
+old row, we can take $r_0=(1+15b^2 S)r$. All rows are now affine
+in the unit coordinates and their individual exponentials.
+
+\paragraph{Recover the score.}
+Choose a polynomial-bit integer $L\ge\max(1,C(1+15b^2S))$. Take
+both signs for each residual. Then
+\[
+       \min_{j,\,\epsilon\in\{-1,1\}}(F+\epsilon L R_j)
+                      =F-Lr\le f(x).
+\]
+The exact guesses give equality for each $x$. Maximizing over all
+guesses proves~\eqref{eq:affine}.
+\end{proof}
+
+Compactness gives a useful companion statement. An input satisfies
+$f(x)\ge0$ exactly when some extension satisfies every row weakly.
+For $f(x)=0$ use separate extensions for $f$ and $-f$ at the same
+$x$. This explains why a procedure for strict inequalities alone
+may leave the other comparisons unresolved.
+
+\subsection{Returning to a network}
+To transfer lower bounds on positive optima we also need the reverse
+map. For any list $A$ choose a common rational $B\ge1$ of polynomial
+bit length such that $a_i=A_i/B$ has absolute value at most one
+on $[0,1]^m\times[1,3]^m$. Put $h=H(A)/B$ and $v_+=\max(v,0)$.
+
+\begin{theorem}[Reverse simulation]\label{thm:back}
+In polynomial time one can construct a two-hidden-layer network $J$
+with input skips and a polynomial-bit integer $L\ge1$ such that
+\[
+           h_+^2/512\le\pos{\max J}
+                       \le (L+2)^2h_+^2 .
+\]
+Every strict solution extends to a positive network input and every
+positive input projects to a strict solution.
+\end{theorem}
+\begin{proof}
+Guess $Y_j\in[1,3]$. To impose $Y_j=e^{z_j}$ use the residual of
+$(1+Y_j)\sigma(z_j)=Y_j$. Implement the product by polarization
+using~\eqref{eq:shortsquare} with $\lambda=1/128$ for the squares
+of $1+Y_j\pm\sigma(z_j)$. The arguments have modulus at most five.
+The reference inputs $t,a,b,d$ of that construction lie in $[-8,8]$,
+which we take as their common box. Indeed $1/4\pm\lambda v$ is between
+$1/5$ and $3/10$, and the formula for $\sigma(d)$ gives
+the same bounds. Use the shared equation for $t$ as before.
+
+Introduce $s,b_i\in[0,1]$ and add the residuals
+$a_i(z,Y)-s-b_i$ to the proxy product equations and the auxiliary
+residuals. Each row $R_j$ is affine in inputs and first-layer outputs.
+Let $r=\max_j|R_j|$. At fixed $z,Y$, an inverse assignment with
+right-side error $Er$ has input error at most $2^{16}(1+E)r$,
+since $\sigma'\ge2^{-16}$ on $[-8,8]$. Propagating through affine
+rows and 1-Lipschitz forward gates bounds the product errors.
+Indeed the ideal product residual has magnitude
+$(1-\sigma(z_j))|Y_j-e^{z_j}|\ge |Y_j-e^{z_j}|/4$. Row sums give a computable
+polynomial-bit $L\ge1$ with $|a_i(z,Y)-a_i(z,e^z)|\le Lr$.
+
+Choose a rational $0<\gamma\le1$ by absolute row sums so
+$|\gamma R_j|\le1$. For $D$ from~\eqref{eq:reward} we have
+$u^2/512\le D(u)\le u^2$ on $[-1,1]$. Indeed $D$ is even and
+$D(0)=D'(0)=0$. For $0\le u\le1$ the summand $-\sigma''(1+u)$
+in $D''(u)$ exceeds $1/256$, the other summand is nonnegative,
+and $D''\le2$. Take the second-layer readout
+\[
+       J=D(s)-512(L+2)^2\gamma^{-2}\sum_jD(\gamma R_j).
+\]
+When $J>0$, we have $s>0$ and $r<s/(L+2)$. Every true row is
+then at least $s-(L+1)r>s/(L+2)$. Thus $J\le s^2\le(L+2)^2h^2$.
+Conversely, at a strict solution take exact guesses, $s=\min_i a_i$
+and $b_i=a_i-s$. This makes all residuals zero. At an optimizer
+with $h>0$ it gives $J\ge h^2/512$.
+\end{proof}
+
+For weak feasibility, omit the reward and $s$ and use residuals
+$a_i(z,Y)-b_i$. A maximum of zero for the negative sum of the
+penalties is equivalent to weak feasibility. The resulting network
+has input skips. No strict depth reduction is used here.
+
+\subsection{Removing skips for strict reachability}\label{sec:noskips}
+The tie in Sect.~\ref{sec:example} gives a useful change of variables.
+For $u\in[-1,1]$ put
+\[
+ \rho(u)=1+\tfrac13(4-36\sigma(u)+25\sigma(2u)).
+\]
+Equation~\eqref{eq:factor} gives $\rho(u)\le1$ since $e^u>1/7$,
+and $\rho(-u)=1-\rho(u)$ gives the other bound.
+The values at $\pm\log2$ are one and zero. Hence a new first layer
+can parametrize the entire input box, one coordinate at a time.
+Replace each raw input by its affine rescaling of $\rho$.
+All subsequent gates and the readout may use this first layer and
+earlier outputs. This is exactly the dependency pattern allowed by
+the construction of Theorem~\ref{thm:depth}. Applying it gives a
+two-hidden-layer network without skips. The parametrization preserves
+the maximum, and the bound in Corollary~\ref{cor:gap} transfers a
+lower bound for positive maxima back to the source. Consequently
+the strict decision problem and the positive-gap question both
+reduce to two hidden layers without skips. The projection onto the
+original input now includes the map $\rho$.

@@ -57,3 +57,18 @@ The certificate is the identity
 All multipliers are nonnegative and have polynomial bit length.
 Here degree counts the inequalities supplied to the polynomial
 checker. The validity proofs of the two extra rules are separate.
+
+\paragraph{Keeping the same cuts with auxiliary variables.}
+Even without changing the proof rules, an algebraic solver need not expand
+a cut. Name the positive odds by $(1-y_i)u_i=y_i$. Build the products
+$P_\pm=\prod_i u_i^{a_i^\pm}$ by repeated squaring and multiplication.
+For $s=a^\top t$ put $b_h=1$ and impose
+\[
+ b_{j-1}=1+(s/j)b_j\quad(j=h,\ldots,1),\qquad P_+\ge P_- b_0 .
+\]
+Then $b_0=T_h(s)$. Every new wire is uniquely determined. Projection
+gives exactly the original cut using only linear and quadratic constraints,
+with $O(h+\sum_{a_i\ne0}\log(1+|a_i|))$ arithmetic operations after
+forming $s$ and the odds. This changes neither the available certificates
+nor the termination argument. The number of cuts and their Taylor orders
+remain separate costs.

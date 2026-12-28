@@ -8,7 +8,7 @@ $J$ of the graph equations so that we can drop one equation at a time.
 The set $S$ itself need not be closed.
 
 \begin{theorem}[Finite exclusion]\label{thm:exclusion}
-Let $S$ be rational semialgebraic, with coordinates
+Let $S$ be a rational semialgebraic set with coordinates
 $(t,y)$ and possibly further real coordinates. Suppose $\cl S$ is
 compact and contained in $0<y_i<1$ for all indexed gates. If
 $S\cap\Gamma_J=\varnothing$, finitely many cuts~\eqref{eq:rule}
@@ -25,7 +25,9 @@ $S$ approaching those contacts.
 \subsection{Finding the directions}
 
 The arithmetic result we use is the real case of Schanuel's
-inequality, proved over the complex numbers in~\cite{scproof}.
+inequality. We use the complex statement in the recent preprint
+\cite{scproof} as an external result and record the precise real
+statement needed here.
 We denote the following statement by $\SC$. For every
 $\Q$-linearly independent tuple $s_1,\ldots,s_l\in\R$,
 \begin{equation}
@@ -64,7 +66,7 @@ $L$ by the differential independence argument for exponential
 fields~\cite{kirby,scproof}. For clarity, Appendix~\ref{app:diff}
 proves the precise finite-length version needed here. Duality with
 derivations supplies tangent vectors with independent images.
-\qed
+
 \end{proof}
 
 \begin{lemma}[Finite contact cover]\label{lem:contact}
@@ -107,11 +109,11 @@ analytic manifolds~\cite[Prop.~2.10 and Cor.~2.11]{bm}. On each
 manifold, Baire's theorem gives a hyperplane with nonempty relative
 interior. The analytic identity principle extends its equation to the
 entire manifold. Collect one direction per piece.
-\qed
+
 \end{proof}
 
 \subsection{Trading order for one fewer graph equation}
-\begin{proof}[Theorem~\ref{thm:exclusion}]
+\begin{proof}[Proof of Theorem~\ref{thm:exclusion}]
 Induct on $|J|$. If $J=\varnothing$, then $S$ is empty. If $K$ is
 empty, compactness and unary convergence suffice. Otherwise obtain
 $A$ from Lemma~\ref{lem:contact}. Cover $S$ by the rational
@@ -157,12 +159,12 @@ exclude it. Intersect $S_a$ with all cuts just chosen. The result is
 rational semialgebraic and disjoint from $\Gamma_{J'}$. Apply induction
 and take the union of the finitely many cut lists. Neither the contact
 cover nor $\theta$ needs to be computed by the algorithm.
-\qed
+
 \end{proof}
 
 
 Applying the theorem to all $m$ gates completes the zero-margin
 argument. In fact, for a given network the proof uses $\SC$ only
-for tuples of length at most $m$. The next section identifies a
-class where one can find suitable directions directly from the
-affine equations.
+for tuples of length at most $m$. We next reduce the depth of a strict violation
+query. The reduction will also let us test whether the arithmetic
+input can be dispensed with for this particular proof system.

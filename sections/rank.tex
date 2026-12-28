@@ -1,0 +1,132 @@
+\section{Counting Independent Exponential Equations}\label{sec:rank}
+The representation in Sect.~\ref{sec:affine} eliminates nesting.
+Its number of exponential equations can still grow with the network.
+We now give a complementary reduction that exploits low rank.
+
+Write $\mathcal L_k$ for existential real formulas with a rational
+polynomial Boolean part and $k$ designated equations
+$Y_i=e^{t_i}$, $0\le t_i\le1$. Other variables may be unbounded.
+We count the binary description and allow arithmetic circuits by naming
+their intermediate values. Even $\mathcal L_0$ is $\ER$-complete.
+
+\begin{theorem}[One exponential equation]\label{thm:oneexp}
+The language $\mathcal L_1$ is $\ER$-complete, with no restriction on
+the number of ordinary real variables or the Boolean combinations of
+polynomial tests.
+\end{theorem}
+The proof in Appendix~\ref{app:oneexp} isolates the endpoint $t=0$.
+Away from this endpoint a false instance has a quantitative separation
+from the curve $y=e^t$. The decisive observation is that the differential
+of $\log y-t$ is rational. At a smooth boundary arc the equation for
+a stationary value reduces to a second polynomial equation.
+
+For example, consider $s\in[0,B]$, $\alpha_i s\le x_i\le\beta_i s$
+and outputs $c+ds+\sum_j c_j\sigma(b_js+W_jx)$, with rational data
+and $B>0$. Only $E=e^s$ needs an exponential equation, by writing
+$E=(e^{s/B})^B$. The other variables $X_i=e^{x_i}$ range independently
+between $E^{\alpha_i}$ and $E^{\beta_i}$. Gate odds are monomials in
+$E,X$ with rational powers, which are polynomially representable on
+positive arguments by binary powering. This works also at $s=0$.
+Allowing $s$ to range over a rational subinterval includes $s=1$,
+so all three reachability comparisons for this family are $\ER$-complete.
+
+\subsection{A network parameter}
+After scaling the input box to a unit cube write
+\[
+         t=b+Wx+Ly,\qquad y=\sigma(t),\qquad
+         F=d+v^\top y+\lambda^\top x .
+\]
+The strictly lower triangular matrix $L$ contains only gate-to-gate
+weights. The input matrix $W$ can have full rank.
+
+\begin{proposition}[Compression by rank]\label{prop:rank}
+If $\operatorname{rank}L=r$, each reachability query reduces in
+polynomial time to $\mathcal L_{r+2}$, or to $\mathcal L_{r+1}$ when
+$\lambda=0$. The reduction preserves the set of attainable readout values.
+\end{proposition}
+\begin{proof}
+Compute a rational rank factorization $L=UV$ and set $q=Vy$. Use
+one graph equation for $E=e^1$ and independent real variables
+$1\le X_i\le E$. They represent $e^{x_i}$, with $x_i=\log X_i$
+only in the proof. Use one graph equation for each $Q_a=e^{q_a}$.
+If $\lambda\ne0$, use one further graph equation for $R=e^s$
+where $s=\lambda^\top x$ must be retained in the readout.
+For a signed argument $u$ choose a polynomial-bit integer
+$B\ge\max(1,|u|)$ by row sums. Split on the sign, set $u=\pm Bt$
+and use $(e^t)^{\pm B}$ with $t\in[0,1]$.
+
+Let $D$ clear all relevant denominators. Impose $0<y_i<1$ and
+\[
+ \left(\frac{y_i}{1-y_i}\right)^D
+    =E^{Db_i}\prod_j X_j^{DW_{ij}}\prod_a Q_a^{DU_{ia}},
+       \qquad R^D=\prod_j X_j^{D\lambda_j}.
+\]
+Omit the last equation and set $s=0$ when $\lambda=0$.
+Move negative powers across the equations and use binary powering.
+All exponents have polynomial bit length by rational elimination
+and determinant bounds. Impose $q=Vy$ and test $d+v^\top y+s$.
+Taking real logarithms recovers the original equations, whose
+acyclicity ensures the intended gate values. Conversely every network
+evaluation yields such an assignment.
+\end{proof}
+
+If a second layer receives a first layer of arbitrary width only through
+a shared scalar $q=\sum_i c_i y_i$, then $r\le1$. Without a direct
+input readout, two graph equations suffice, even with raw input skips
+to the second layer. Counting the endpoint $E=e$ matters. It cannot
+be entered as a rational coefficient.
+
+\subsection{The separation needed beyond one graph}
+We give a precise sufficient condition for extending the classification.
+For fixed $k$, let $\mathsf S_k$ be the following assertion. Take a
+compact set defined by rational polynomial tests, existential real
+auxiliaries and $k$ unit exponential graph equations. For any designated
+coordinate $s\in[0,1]$, each positive minimum or maximum
+is at least $2^{-2^{p_k(N)}}$ for one polynomial $p_k$ in the
+description length. We require compactness of the set after projecting
+away the auxiliaries. This is a hypothesis in the following result.
+
+\begin{theorem}[Transfer from compact separation]\label{thm:fixed}
+For fixed $k$, $\mathsf S_k$ implies that $\mathcal L_k$ is
+$\ER$-complete. In particular, for fixed $r$, $\mathsf S_{r+2}$
+implies $\ER$-completeness for all three reachability comparisons
+on networks with $\operatorname{rank}L\le r$ and $\coER$-completeness
+for safety.
+\end{theorem}
+\begin{proof}
+For $k=0$ the language is ordinary existential real arithmetic.
+For $k\ge1$, encode the polynomial part by a system of equations
+in the graph variables $t,y$ and other variables $w$. Use auxiliary
+wires, Boolean selectors and square and inverse witnesses for signs.
+For example, $p>0$ becomes $p r^2=1$. Flatten to bounded degree.
+Substitute $w=u/s$ with $|u_i|\le1$ and a common $s\in(0,1]$.
+Homogenize each equation in $w$ and now allow $s=0$ on the closed
+box. A witness exists exactly if the compact system with the true
+graph equations admits $s>0$. The first use of $\mathsf S_k$ allows
+$s\ge\epsilon=2^{-2^{p_k(N')}}$ for the new size $N'$. Encode
+$\epsilon$ by repeated squaring.
+
+Keep this bound, treat $y\in[1,3]^k$ as independent, and consider the
+compact polynomial domain. An empty domain is already infeasible.
+Otherwise introduce true graph variables $Y_i=e^{t_i}$ for the analysis.
+The minimum of
+\[
+                    D=\frac1{4k}\sum_i(y_i-Y_i)^2
+\]
+is attained and vanishes exactly for a yes instance.
+Apply $\mathsf S_k$ to the minimum of $D\in[0,1]$ on this domain. A positive minimum is then at least a doubly exponential $\eta$.
+Choose polynomial $q$ with $(18\delta)^2/4<\eta$ and impose
+$\mathcal A_q(t_i,y_i)$ in place of the graph equations. Exact
+witnesses pass. A false witness would contradict the lower bound
+on the minimum. Hardness follows by adding dummy exponential equations
+at zero. Proposition~\ref{prop:rank} transfers membership, and the
+one-layer family gives hardness.
+\end{proof}
+
+This argument uses two different extrema. The first bounds witnesses
+away from the artificial face $s=0$. The second separates false instances
+from the exponential graph. A bound only on positive maxima in
+Conjecture~\ref{conj:gap} does not by this argument settle equality
+queries. For a fixed number of graphs the issue is how separation
+depends on the input length. A bound whose exponent depends on $k$
+can suffice here, even if it would be too weak when $k$ grows.

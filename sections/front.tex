@@ -1,0 +1,70 @@
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink}
+The Decidability, Computational Complexity,\\[2pt]
+and Complete Verification of\\[2pt]
+Sigmoid Neural Networks\par}
+\vspace{12pt}
+{\large Yuxiang Zhao\textsuperscript{1}\qquad Tianqi Zhao\textsuperscript{2}\qquad Ting Gan\textsuperscript{1}\par}
+\vspace{5pt}
+{\small \textsuperscript{1}School of Computer Science, Wuhan University, Wuhan, China\\
+\textsuperscript{2}Zhongguancun Laboratory, Beijing, China\par}
+\vspace{3pt}
+{\small\ttfamily
+\href{mailto:yuxiangzhao@whu.edu.cn}{yuxiangzhao@whu.edu.cn}\quad
+\href{mailto:zhaotq@zgclab.edu.cn}{zhaotq@zgclab.edu.cn}\quad
+\href{mailto:ganting@whu.edu.cn}{ganting@whu.edu.cn}\par}
+\vspace{7pt}
+{\small\sffamily\color{slate}Preprint \enspace$\cdot$\enspace 28 December 2026}
+\end{center}
+
+\vspace{4pt}
+\begin{center}\bfseries\color{ink}Abstract\end{center}
+\begingroup\setlength{\leftskip}{.8em}\setlength{\rightskip}{.8em}
+\setlength{\parskip}{.45em}\linespread{1.05}\selectfont
+\noindent
+A sigmoid network can attain a safety threshold at a single irrational
+input. Even a sequence of upper bounds converging to that threshold
+may never rule out a strict violation. We study exact safety for rational
+feedforward sigmoid networks on compact rational boxes.
+
+We prove that four problems are equivalent with respect to decidability.
+They are safety at arbitrary depth, safety for strongly concave networks
+with two hidden layers and input skips, testing equality at a certified
+regular zero of a square system of exponential polynomials, and deciding the full
+first-order theory of the real exponential field. The equivalence uses
+no Schanuel assumption. Even a unique maximizer with a uniform
+curvature bound retains the arithmetic difficulty of an exact tie.
+
+We give a verifier that returns a rational violating input or a finite
+polynomial proof of safety. Its cuts relate gates through integer
+combinations of their preactivations. Termination on all inputs is
+equivalent to the real Schanuel inequality, even for two hidden layers
+without skips. Using this inequality gives completeness at arbitrary
+depth. Both answers can be checked over real closed fields.
+
+Strict, weak and equality reachability are $\ER$-complete for one
+hidden layer without skips and $\ER$-hard at every larger fixed depth.
+For arbitrary networks we represent the score exactly by maximizing
+a minimum of affine forms in $z$ and $e^z$ over auxiliary unit variables.
+A conjectured doubly exponential lower bound on positive optima would
+give a single polynomial-size existential real query, making strict
+reachability $\ER$-complete and safety $\coER$-complete. We show that
+positive optima can indeed be doubly exponentially small.\par
+\endgroup
+
+\medskip
+\noindent{\small\textbf{Keywords.} Neural network verification, exponential fields,
+polynomial inequalities, existential theory of the reals.}
+\vfill
+\noindent{\color{accent}\rule{\linewidth}{.55pt}}
+\par\noindent{\small\sffamily\bfseries\color{ink}Reading guide}\par\smallskip
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\textbf{Decidability} & Four equivalent decision problems & \S\ref{sec:zero}, Main Theorem~\ref{thm:zero}\\
+\textbf{Verification} & Finite proofs at an exact tie & \S\S\ref{sec:pre}--\ref{sec:degree}\\
+\textbf{Complexity} & From shallow networks to positive gaps & \S\S\ref{sec:shallow}--\ref{sec:rank}
+\end{tabular*}\par}
+\clearpage
+\tableofcontents
+\clearpage

@@ -1,6 +1,7 @@
 \section{Reducing Strict Reachability to Two Hidden Layers}\label{sec:depth}
 How many layers are needed to express a strict reachability query?
-We show that two suffice. Preserving each violating input will let
+Two suffice. This fact has two uses. It transfers any upper bound
+for two layers to arbitrary layered depth. Preserving each violating input will let
 us track perturbations through the reduction in Sect.~\ref{sec:converse}.
 
 \begin{theorem}[Projection of violations]\label{thm:depth}
@@ -65,7 +66,7 @@ $s^2T''(t_i)$ and $s^3$ has leading term $s^5T''(z_i)T''(t_i)$.
 Parity postpones its error to order seven. The second layer uses
 at most 26 gates per residual and seven gates for the sign and remainder.
 
-\begin{proof}[Theorem~\ref{thm:depth}]
+\begin{proof}[Proof of Theorem~\ref{thm:depth}]
 Using $-S+s\sqrt S\le s^2/4$ in~\eqref{eq:three}, and taking
 the true continuation $t^*(x)$ for the lower bound, gives
 \begin{equation}
@@ -78,7 +79,7 @@ Since $\psi$ increases and vanishes at zero, every positive value of
 $G$ projects to a violation. For $\psi(f(x))=b>0$ take $s=b/(4D)$.
 This admissible scale gives $G\ge s^6 b/2>0$. Only the existence
 proof uses $b$. All network parameters are rational and the integers
-$R,K,U,D$ have polynomial bit length.\qed
+$R,K,U,D$ have polynomial bit length.
 \end{proof}
 
 Thus strict reachability at two layers and at arbitrary layered depth
@@ -97,5 +98,5 @@ Restriction gives one direction. For $M>0$ let $H=\max G>0$.
 At a maximizer, \eqref{eq:sand} and $0<\psi'\le1$ give
 $s<4\psi(M)/D\le4M/D$. Thus $H\le(4/D)^6 M^7$.
 A lower bound for $H$ transfers to $M$ by taking seventh roots,
-since the size of $G$ is polynomial in $N$.\qed
+since the size of $G$ is polynomial in $N$.
 \end{proof}
